@@ -3673,7 +3673,7 @@ window.addEventListener('hashchange', function () { var c = location.hash === '#
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.54.3</span>
+  <span id="app-version">الإصدار 8.54.5</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
   <a id="centers-link" href="#centers" onclick="location.href='index.html#centers'; location.reload(); return false;" style="font-size:12.5px;color:inherit;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px">🏥 بوابة المراكز</a>
@@ -23486,7 +23486,7 @@ new MutationObserver(() => autoWrapButtonsWithLoadingOverlay())
   .observe(document.body, { childList: true, subtree: true });
 
 // رابط خدمة المراكز (Google Apps Script Web app — ينتهي بـ /exec). ضعه هنا مرة واحدة.
-const CENTERS_API_URL = '';
+const CENTERS_API_URL = 'https://script.google.com/macros/s/AKfycbzIOnqdId0v7VxKE97phyS5m9FP7IMs6BuA03_pk6i8suT7CbLfOMPrrDUaYkjVksC_/exec';
 function initCentersPortal() {
   const tpl = document.getElementById('centers-doc').textContent.replace(/<\\\/script>/g, '<' + '/script>');
   const url = CENTERS_API_URL.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
