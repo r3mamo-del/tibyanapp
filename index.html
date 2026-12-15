@@ -2053,8 +2053,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 </head>
 <body>
 <!-- ═══ بوابة المراكز الصحية: تظهر وحدها عند فتح الرابط index.html#centers، ولا يُحمَّل معها أي جزء من راقيب ═══ -->
-<script>if (location.hash === '#centers') document.documentElement.classList.add('centers-only');
-window.addEventListener('hashchange', function () { var c = location.hash === '#centers'; if (c !== document.documentElement.classList.contains('centers-only')) location.reload(); });</script>
+<script>(function(){ var de = document.documentElement; function mode(){ var h = location.hash, q = location.search;  if (/[?&]centers=staff(&|$)/.test(q) || h === '#centers-staff') return 'staff';  if (/[?&]centers(=|&|$)/.test(q) || h === '#centers') return 'centers';  return ''; } var m = mode(); if (m) { de.classList.add('centers-only'); de.setAttribute('data-cmode', m); } window.addEventListener('hashchange', function(){ if (mode() !== (de.getAttribute('data-cmode') || '')) location.reload(); });})();</script>
 <div id="centers-portal"><iframe id="centers-frame" title="بوابة المراكز الصحية"></iframe></div>
 <script type="text/x-template" id="centers-doc">
 <!DOCTYPE html>
@@ -2088,19 +2087,28 @@ window.addEventListener('hashchange', function () { var c = location.hash === '#
   .muted { color:var(--muted); font-size:13px; }
   table { width:100%; border-collapse:collapse; font-size:14px; } th,td { padding:8px; border-bottom:1px solid var(--border); text-align:right; }
   .hidden { display:none !important; }
+  .ccard { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px 18px; text-align:right; font-size:15px; font-weight:700; color:var(--accent); box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:12px; width:100%; }
+  .ccard:hover { border-color:var(--gold); }
   .case h3 { margin:0 0 6px; font-size:15px; } .case .meta { color:var(--muted); font-size:13px; line-height:1.9; }
   .notice { font-size:12px; color:var(--muted); margin-top:16px; text-align:center; }
 </style></head><body>
 <div class="bar"><b>راقيب — بوابة المراكز الصحية</b></div>
 <div class="wrap">
 
-<div id="loginView" class="card" style="max-width:420px;margin:30px auto">
-  <h1>تسجيل الدخول</h1>
+<div id="pickView" class="hidden" style="max-width:520px;margin:24px auto">
+  <h1 style="text-align:center">اختر مركزك الصحي</h1>
+  <p class="muted" style="text-align:center">اضغط على اسم مركزك ثم أدخل رمز الدخول.</p>
+  <div id="centerCards" style="display:grid;gap:10px"></div>
+  <div id="pickMsg" class="msg err hidden"></div>
+</div>
+<div id="loginView" class="card hidden" style="max-width:420px;margin:30px auto">
+  <h1 id="loginTitle">تسجيل الدخول</h1>
   <p class="muted">أدخل رمز الدخول الخاص بك (مركز صحي، فني أشعة، أو مشرف).</p>
   <label for="code">رمز الدخول</label>
   <input id="code" type="password" autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:2px">
   <div id="loginMsg" class="msg err hidden"></div>
   <p><button id="loginBtn" style="width:100%">دخول</button></p>
+  <p id="backRow" class="hidden"><button class="ghost" id="backBtn" style="width:100%">رجوع إلى قائمة المراكز</button></p>
 </div>
 
 <!-- ═══ المركز الصحي ═══ -->
@@ -2138,6 +2146,12 @@ window.addEventListener('hashchange', function () { var c = location.hash === '#
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px"><h1 id="who"></h1><div><button class="ghost" id="refreshBtn">تحديث</button> <button class="ghost" data-logout>خروج</button></div></div>
   <div id="supCard" class="card hidden"><h2>ملخص المراكز (للمشرف)</h2>
     <table><thead><tr><th>المركز</th><th>أُرسلت</th><th>حضرن</th><th>لم يحضرن</th><th>بانتظار</th></tr></thead><tbody id="supBody"></tbody></table></div>
+  <div id="manageCard" class="card hidden"><h2>إدارة المراكز (للمشرف)</h2>
+    <table><thead><tr><th>المركز</th><th>الحالة</th><th></th></tr></thead><tbody id="centersBody"></tbody></table>
+    <div class="row" style="margin-top:10px"><div><label for="newCenter">إضافة مركز جديد</label><input id="newCenter" placeholder="اسم المركز"></div></div>
+    <p><button id="addCenterBtn">إضافة وتوليد رمز</button></p>
+    <div id="codeBox" class="msg info hidden"></div>
+  </div>
   <div class="card"><h2>الإحالات بانتظار الاعتماد <span id="pendCount" class="muted"></span></h2>
     <input id="q" placeholder="بحث بالهوية أو الاسم أو المركز"><div id="live" class="muted" style="margin-top:6px">يتحدّث تلقائيًا كل 30 ثانية.</div></div>
   <div id="actMsg" class="msg hidden"></div>
@@ -2174,14 +2188,24 @@ window.addEventListener('hashchange', function () { var c = location.hash === '#
   document.querySelectorAll('[data-logout]').forEach(function (b) { b.onclick = logout; });
 
   /* الدخول: الدور يحدد الصفحة */
-  var role = '', timer = null;
+  var role = '', timer = null, pickedCenter = '';
+  var STAFF = false; try { STAFF = parent.document.documentElement.getAttribute('data-cmode') === 'staff'; } catch (e) {}
+  function showLogin(title, withBack) { $('pickView').classList.add('hidden'); $('loginView').classList.remove('hidden'); $('loginTitle').textContent = title; $('backRow').classList.toggle('hidden', !withBack); $('code').value = ''; $('loginMsg').classList.add('hidden'); $('code').focus(); }
+  function showPick() {
+    $('loginView').classList.add('hidden'); $('pickView').classList.remove('hidden'); pickedCenter = '';
+    call('publicCenters').then(function (rows) {
+      $('centerCards').innerHTML = rows.length ? rows.map(function (r) { return '<button class="ccard" data-c="' + esc(r.centerId) + '" data-n="' + esc(r.name) + '"><span style="font-size:24px">🩺</span><span>' + esc(r.name) + '</span><span style="margin-right:auto;color:var(--gold)">←</span></button>'; }).join('') : '<div class="card muted">لا توجد مراكز مفعّلة.</div>';
+    }).catch(function (e) { showMsg($('pickMsg'), 'err', errText(e)); });
+  }
+  $('centerCards').onclick = function (e) { var b = e.target.closest('.ccard'); if (!b) return; pickedCenter = b.getAttribute('data-c'); showLogin(b.getAttribute('data-n'), true); };
+  $('backBtn').onclick = showPick;
   function login(code) {
     $('loginBtn').disabled = true; $('loginMsg').classList.add('hidden');
-    return call('apiLogin', code).then(function (info) {
-      setCode(code); role = info.role; $('loginView').classList.add('hidden');
+    return call('apiLogin', code, pickedCenter || '').then(function (info) {
+      setCode(code); role = info.role; $('loginView').classList.add('hidden'); $('pickView').classList.add('hidden');
       if (role === 'center') { $('centerView').classList.remove('hidden'); $('centerName').textContent = info.name; refreshStats(); }
-      else { $('techView').classList.remove('hidden'); $('who').textContent = info.name + (role === 'supervisor' ? ' (مشرف)' : ''); if (role === 'supervisor') $('supCard').classList.remove('hidden'); refresh(true); timer = setInterval(function () { refresh(false); }, 30000); }
-    }).catch(function (e) { clearCode(); showMsg($('loginMsg'), 'err', errText(e)); $('loginMsg').classList.remove('hidden'); })
+      else { $('techView').classList.remove('hidden'); $('who').textContent = info.name + (role === 'supervisor' ? ' (مشرف)' : ''); if (role === 'supervisor') { $('supCard').classList.remove('hidden'); $('manageCard').classList.remove('hidden'); loadCenters(); } refresh(true); timer = setInterval(function () { refresh(false); }, 30000); }
+    }).catch(function (e) { clearCode(); showMsg($('loginMsg'), 'err', errText(e)); if ($('loginView').classList.contains('hidden') && $('centerView').classList.contains('hidden') && $('techView').classList.contains('hidden')) { if (STAFF) showLogin('دخول الموظفين', false); else showPick(); } })
       .then(function () { $('loginBtn').disabled = false; });
   }
   $('loginBtn').onclick = function () { login($('code').value.trim()); };
@@ -2251,7 +2275,32 @@ window.addEventListener('hashchange', function () { var c = location.hash === '#
       showMsg($('actMsg'), 'ok', act === 'attended' ? 'تم اعتماد الحضور وتسجيله في الجدول.' : 'تم تسجيل عدم الحضور.'); delete newSet[id]; refresh(true);
     }).catch(function (err) { showMsg($('actMsg'), 'err', errText(err)); btns.forEach(function (x) { x.disabled = false; }); });
   };
-  if (getCode()) login(getCode());
+  /* إدارة المراكز (المشرف) */
+  ERR.DUP_NAME = 'يوجد مركز بنفس الاسم.';
+  function showCode(title, name, code) {
+    var box = $('codeBox'); box.className = 'msg info';
+    box.innerHTML = esc(title) + ' <b>' + esc(name) + '</b><br>الرمز: <b dir="ltr" style="font-size:18px;letter-spacing:2px">' + esc(code) + '</b><br><span class="muted">انسخه وسلّمه للمركز الآن، لن يظهر مرة أخرى.</span>';
+  }
+  function loadCenters() {
+    call('supervisorCenters', getCode()).then(function (rows) {
+      $('centersBody').innerHTML = rows.map(function (r) {
+        return '<tr data-c="' + esc(r.centerId) + '" data-n="' + esc(r.name) + '"><td>' + esc(r.name) + '</td><td>' + (r.active ? 'فعّال' : 'موقوف') + '</td><td>' +
+          '<button class="ghost" data-do="reset">رمز جديد</button> <button class="ghost" data-do="' + (r.active ? 'off' : 'on') + '">' + (r.active ? 'إيقاف' : 'تفعيل') + '</button></td></tr>';
+      }).join('');
+    }).catch(function () {});
+  }
+  $('addCenterBtn').onclick = function () {
+    var n = $('newCenter').value; $('addCenterBtn').disabled = true;
+    call('supervisorAddCenter', getCode(), n).then(function (r) { showCode('تمت إضافة', r.name, r.code); $('newCenter').value = ''; loadCenters(); })
+      .catch(function (e) { showMsg($('codeBox'), 'err', errText(e)); }).then(function () { $('addCenterBtn').disabled = false; });
+  };
+  $('centersBody').onclick = function (e) {
+    var b = e.target.closest('button[data-do]'); if (!b) return;
+    var tr = b.closest('tr'), id = tr.getAttribute('data-c'), name = tr.getAttribute('data-n'), act = b.getAttribute('data-do');
+    if (act === 'reset') { if (!confirm('توليد رمز جديد لـ ' + name + '؟ سيتوقف الرمز القديم.')) return; call('supervisorResetCode', getCode(), id).then(function (r) { showCode('الرمز الجديد لـ', r.name, r.code); }).catch(function (er) { showMsg($('codeBox'), 'err', errText(er)); }); }
+    else { if (!confirm((act === 'off' ? 'إيقاف ' : 'تفعيل ') + name + '؟')) return; call('supervisorSetActive', getCode(), id, act === 'on').then(loadCenters).catch(function (er) { showMsg($('codeBox'), 'err', errText(er)); }); }
+  };
+  if (getCode()) login(getCode()); else if (STAFF) showLogin('دخول الموظفين', false); else showPick();
 <\/script></body></html>
 
 </script>
@@ -2313,12 +2362,12 @@ window.addEventListener('hashchange', function () { var c = location.hash === '#
           <span style="margin-right:auto; color:#E9C783; font-size:16px">←</span>
         </div>
       </button>
-      <button type="button" id="gateway-centers-card" class="gateway-card gw-card" onclick="location.hash='#centers'" style="all:unset; cursor:pointer; position:relative; border-radius:18px; padding:2px; animation:gwRotateBorder 5s linear infinite">
+      <button type="button" id="gateway-centers-card" class="gateway-card gw-card" onclick="location.href='?centers=staff'" style="all:unset; cursor:pointer; position:relative; border-radius:18px; padding:2px; animation:gwRotateBorder 5s linear infinite">
         <div style="background:linear-gradient(160deg,#101d3a,#0e1830); border-radius:16.5px; padding:18px 20px; display:flex; align-items:center; gap:14px">
           <span style="font-size:28px; flex:none">🩺</span>
           <div>
-            <div style="font-weight:800; font-size:14.5px; color:#EDEFF5">بوابة المراكز الصحية</div>
-            <div style="font-size:12.5px; color:#A0A8C4; font-weight:600; margin-top:2px">إحالة المستفيدات واعتماد الحضور</div>
+            <div style="font-weight:800; font-size:14.5px; color:#EDEFF5">بوابة المراكز الصحية — الموظفون</div>
+            <div style="font-size:12.5px; color:#A0A8C4; font-weight:600; margin-top:2px">اعتماد الحضور وإدارة المراكز</div>
           </div>
           <span style="margin-right:auto; color:#E9C783; font-size:16px">←</span>
         </div>
@@ -3673,10 +3722,10 @@ window.addEventListener('hashchange', function () { var c = location.hash === '#
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.54.5</span>
+  <span id="app-version">الإصدار 8.54.8</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
-  <a id="centers-link" href="#centers" onclick="location.href='index.html#centers'; location.reload(); return false;" style="font-size:12.5px;color:inherit;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px">🏥 بوابة المراكز</a>
+  <a id="centers-link" href="#centers" onclick="location.href='?centers=staff'; return false;" style="font-size:12.5px;color:inherit;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px">🏥 بوابة المراكز</a>
 </footer>
 
 <!-- ═══ MASKED PASSWORD CONFIRM MODAL ═══ -->
