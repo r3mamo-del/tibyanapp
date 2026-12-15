@@ -2288,6 +2288,28 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   .off { opacity:.55; }
   .secret { font-size:15px; line-height:2.1; } .secret b { direction:ltr; unicode-bidi:embed; letter-spacing:1px; background:var(--surface); color:var(--accent); padding:2px 9px; border-radius:8px; border:1px solid var(--border); font-weight:800; }
 button.locked{opacity:.55;cursor:wait}
+  .seg{display:flex;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:6px}
+  .seg button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:14px;padding:10px 4px;border-radius:10px;cursor:pointer;box-shadow:none}
+  .seg button.on{background:var(--accent);color:var(--bg);box-shadow:var(--shadow-md)}
+  .segcust{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 2px} .segcust input{flex:1 1 130px;width:auto}
+  .drange{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin:6px 4px 14px;gap:8px;flex-wrap:wrap} .drange b{color:var(--text)}
+  .dgrid{display:grid;gap:14px} @media(min-width:880px){.dgrid{grid-template-columns:380px 1fr}.dcards{grid-template-columns:1fr 1fr}}
+  .dcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow-sm)}
+  .dhero{text-align:center;align-self:start} .dhero .hd{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .ring{position:relative;width:190px;height:190px;margin:6px auto 8px} .ring .c{position:absolute;inset:0;display:grid;place-content:center} .ring .c b{font-size:44px;line-height:1;font-weight:800} .ring .c small{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid;white-space:nowrap}
+  .chip.ok{color:var(--success);background:var(--successBg);border-color:var(--success)} .chip.warn{color:var(--warn);background:var(--warnBg);border-color:var(--warn)} .chip.bad{color:var(--danger);background:var(--dangerBg);border-color:var(--danger)} .chip.na{color:var(--muted);border-color:var(--border)}
+  .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px} .kp div,.mini div{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:9px 3px} .kp b{display:block;font-size:20px;font-weight:800} .kp span,.mini span{font-size:11px;color:var(--muted)}
+  .brk{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px} .brk b{color:var(--text);font-size:16px}
+  .dsec{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin:2px 2px 10px}
+  .dcards{display:grid;gap:12px;align-content:start}
+  .dc .top{display:flex;align-items:center;justify-content:space-between;gap:8px} .dc h3{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0} .dc .tag{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accentSoft);padding:2px 8px;border-radius:999px}
+  .tbar{position:relative;height:12px;background:var(--border);border-radius:7px;margin:12px 0 8px} .tbar i{position:absolute;top:0;bottom:0;inset-inline-start:0;border-radius:7px} .tbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--label);opacity:.7;border-radius:1px}
+  .nums{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)} .nums b{color:var(--text)} .nums .big{font-size:22px;font-weight:800}
+  .mini{display:flex;gap:6px;margin-top:12px} .mini div{flex:1;text-align:center} .mini b{display:block;font-size:16px}
+  .dleg{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;color:var(--muted);font-size:12px;margin-top:16px} .dleg span{display:inline-flex;align-items:center;gap:6px} .dleg i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .dfoot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:8px}
+  .dother{margin-top:12px;padding:10px 12px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:12.5px;text-align:center}
 </style>
 <body>
 <!-- ═══ شاشة الدخول ═══ -->
@@ -2388,8 +2410,11 @@ button.locked{opacity:.55;cursor:wait}
         <p><button id="postBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span data-i18n="postBtn"></span></button> <button id="postReload" class="ghost"><span data-i18n="reload"></span></button></p>
       </div></div>
       <div id="pageDash" class="hidden">
-        <div id="dPeriod" class="period card"></div>
-        <div class="card"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="dashTitle"></span></h2><p class="muted" id="dashNote"></p><div id="dashBody"></div></div>
+        <div id="dPeriod"></div>
+        <div id="dRange" class="drange"></div>
+        <div id="dashBody"></div>
+        <div class="dleg"><span><i style="background:var(--success)"></i><span data-i18n="dLegMet"></span></span><span><i style="background:var(--warn)"></i><span data-i18n="dLegNear"></span></span><span><i style="background:var(--danger)"></i><span data-i18n="dLegNot"></span></span></div>
+        <div class="dfoot" id="dashNote"></div>
       </div>
       <div id="pageExport" class="hidden"><div class="card">
         <h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="expTitle"></span></h2>
@@ -2446,7 +2471,7 @@ button.locked{opacity:.55;cursor:wait}
   var I18N = {
     ar: {
       username:'اسم المستخدم', password:'الرقم السري', signIn:'دخول', confidential:'بيانات المستفيدات سرّية',
-      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول الموظفين (المشرف / فني الأشعة)',
+      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة',
       subEmbed:'ربط لوحة المشرف ببوابة المراكز (مرة واحدة على هذا الجهاز)', signingIn:'جارٍ الدخول…', linkExpired:'انتهت صلاحية الربط، أدخل بيانات المشرف',
       changePw:'تغيير الرقم السري', signOut:'خروج', supervisor:'المشرف', tech:'فني الأشعة',
       statRef:'الإحالات المرسلة', statExam:'تم فحصهن', statPend:'لم تحضر بعد',
@@ -2478,15 +2503,15 @@ button.locked{opacity:.55;cursor:wait}
       eNOTES_REQUIRED:'اكتب سبب الإحالة في الملاحظات (العمر خارج 40–69).', eSCREENED_YEAR:'فُحصت خلال آخر سنة، لا يمكن إكمال التسجيل.',
       cvdTitle:'وضع ألوان آمن لعمى الألوان', back:'رجوع إلى لوحة المشرف', navExport:'تصدير Excel', expTitle:'تصدير بيانات المراكز', expPick:'اختر مركزًا أو أكثر:', expAll:'كل المراكز', expStatus:'الحالة', expStAll:'الكل', expBtn:'تنزيل ملف Excel', expNone:'اختر مركزًا واحدًا على الأقل.', expEmpty:'لا توجد بيانات للمراكز المحددة.', xCenter:'المركز', idAuditNoDate:'مرفوض: مسجّلة في ملف التدقيق (بدون تاريخ فحص). لا يمكن إكمال التسجيل.', auditOff:'(ملف التدقيق غير مفعّل بعد)', pToday:'اليوم (يومي)', subDash:'لوحة مؤشرات المراكز — دخول المشرف', dashLinkLbl:'رابط لوحة المؤشرات (صفحة مستقلة)', dTotalTarget:'إجمالي المستهدف', pAll:'كل الفترات', pWeek:'هذا الأسبوع (من الأحد)', pMonth:'هذا الشهر (من 1)', pLastMonth:'الشهر السابق', pCustom:'فترة محددة', pFrom:'من', pTo:'إلى', pLabel:'الفترة:',
       navPost:'الترحيل للملف الأساسي', navDash:'لوحة المؤشرات', selectAll:'تحديد الكل', resultLbl:'النتيجة', resultNone:'— بدون نتيجة الآن —', saveResult:'حفظ النتيجة', resultSaved:'تم حفظ النتيجة.', posted:'مُرحّلة',
-      postTitle:'اعتماد وترحيل الحالات للملف الأساسي', approvedPosted:'تم الاعتماد وتسجيل الحالة في ملف عفيف.', approvedDup:'تم الاعتماد (الحالة موجودة مسبقًا في ملف عفيف).', approvedNoPost:'تم الاعتماد، لكن تعذّر التسجيل في ملف عفيف — أعد المحاولة من صفحة «اعتماد وترحيل».', resultUpdatedMain:'تم حفظ النتيجة وتحديثها في ملف عفيف.', dashTitle:'لوحة مؤشرات المراكز', postHint:'تُسجَّل الحالة في الملف الأساسي «عفيف (الردود)» تلقائيًا عند اعتماد الحضور. هذه الصفحة لإعادة ترحيل ما تعذّر تسجيله فقط. لا تُضاف حالة مرتين.', postBtn:'اعتماد وترحيل المحدد',
+      postTitle:'اعتماد وترحيل الحالات للملف الأساسي', approvedPosted:'تم الاعتماد وتسجيل الحالة في ملف عفيف.', approvedDup:'تم الاعتماد (الحالة موجودة مسبقًا في ملف عفيف).', approvedNoPost:'تم الاعتماد، لكن تعذّر التسجيل في ملف عفيف — أعد المحاولة من صفحة «اعتماد وترحيل».', resultUpdatedMain:'تم حفظ النتيجة وتحديثها في ملف عفيف.', postHint:'تُسجَّل الحالة في الملف الأساسي «عفيف (الردود)» تلقائيًا عند اعتماد الحضور. هذه الصفحة لإعادة ترحيل ما تعذّر تسجيله فقط. لا تُضاف حالة مرتين.', postBtn:'اعتماد وترحيل المحدد',
       postCounts:'جاهزة: {r} — بدون نتيجة: {n} — مُرحّلة سابقًا: {p}', postNone:'لا توجد حالات جاهزة للترحيل.', cfmPost:'ترحيل {n} حالة إلى الملف الأساسي؟', postDone:'تم ترحيل {n} حالة.', postSkipped:' وتخطي {n} (مكررة أو غير جاهزة).',
-      dashTitle:'لوحة مؤشرات المراكز', dashNote:'المستهدف من إعدادات البرنامج (مستهدفات عفيف — المراكز). المحقق: 96% فأكثر (نفس معيار البرنامج).', dTarget:'المستهدف', dRefs:'الإحالات', dExam:'المفحوصات', dAch:'الإنجاز', dMet:'تحقق ✓', dNear:'قريب', dNotMet:'لم يتحقق', dNoTarget:'لا يوجد مستهدف', dTotal:'الإجمالي', dPending:'بانتظار الحضور',
+      dashTitle:'لوحة مؤشرات المراكز', sDay:'اليومي', sWeek:'الأسبوعي', sMonth:'الشهري', sCustom:'فترة محددة', dRangeLbl:'الفترة', dFootNote:'المستهدف من إعدادات البرنامج · أرقام مجمّعة بدون بيانات مستفيدات', dUpdated:'آخر تحديث', hospitalName:'مستشفى عفيف', dHospTag:'المستشفى', dCentersWord:'المراكز', dAllTitle:'الإجمالي — المستشفى والمراكز', dAchVs:'الإنجاز مقابل المستهدف', dOf:'من مستهدف', dRemain:'المتبقي للهدف', dPendShort:'بانتظار', dPerf:'أداء المستشفى والمراكز', dRanked:'مرتّبة حسب الإنجاز', dLegMet:'محقق: 96% فأكثر', dLegNear:'قريب: 85% – 95%', dLegNot:'لم يتحقق: أقل من 85%', dOthers:'مصادر أخرى غير محسوبة في الإجمالي', oClinic:'العيادات', oRad:'الأشعة', oCall:'اتصال', oOther:'أخرى', dTarget:'المستهدف', dRefs:'الإحالات', dExam:'المفحوصات', dAch:'الإنجاز', dMet:'محقق', dNear:'قريب', dNotMet:'لم يتحقق', dNoTarget:'لا يوجد مستهدف', dTotal:'الإجمالي', dPending:'بانتظار الحضور',
       eBAD_RESULT:'خيار النتيجة غير صحيح.', eNOT_ATTENDED:'يجب اعتماد الحضور أولًا.', eALREADY_POSTED:'تم ترحيل هذه الحالة للملف الأساسي، لا يمكن تعديل نتيجتها.', eMAIN_UNREACHABLE:'تعذّر الوصول إلى الملف المرجعي الأساسي. حاول لاحقًا أو تواصل مع المشرف.', xResult:'النتيجة',
       pageTitle:'راقيب — بوابة المراكز الصحية', logo:'EN'
     },
     en: {
       username:'Username', password:'Password', signIn:'Sign in', confidential:'Beneficiary data is confidential',
-      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Staff sign-in (Supervisor / Radiology technician)',
+      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in',
       subEmbed:'Link the supervisor panel to the centers portal (once on this device)', signingIn:'Signing in…', linkExpired:'The link has expired, please enter the supervisor credentials',
       changePw:'Change password', signOut:'Sign out', supervisor:'Supervisor', tech:'Radiology technician',
       statRef:'Referrals sent', statExam:'Examined', statPend:'Not attended yet',
@@ -2518,9 +2543,9 @@ button.locked{opacity:.55;cursor:wait}
       eNOTES_REQUIRED:'Write the referral reason in the notes (age outside 40–69).', eSCREENED_YEAR:'Screened within the last year. Registration cannot be completed.',
       cvdTitle:'Color-blind safe mode', back:'Back to supervisor panel', navExport:'Export Excel', expTitle:'Export centers data', expPick:'Select one or more centers:', expAll:'All centers', expStatus:'Status', expStAll:'All', expBtn:'Download Excel file', expNone:'Select at least one center.', expEmpty:'No data for the selected centers.', xCenter:'Center', idAuditNoDate:'Rejected: found in the audit file (no exam date). Registration cannot be completed.', auditOff:'(audit file not enabled yet)', pToday:'Today (daily)', subDash:'Centers dashboard — supervisor sign-in', dashLinkLbl:'Dashboard link (standalone page)', dTotalTarget:'Total target', pAll:'All periods', pWeek:'This week (from Sunday)', pMonth:'This month (from the 1st)', pLastMonth:'Last month', pCustom:'Custom range', pFrom:'From', pTo:'To', pLabel:'Period:',
       navPost:'Post to main file', navDash:'Dashboard', selectAll:'Select all', resultLbl:'Result', resultNone:'— No result yet —', saveResult:'Save result', resultSaved:'Result saved.', posted:'Posted',
-      postTitle:'Approve & post cases to the main file', approvedPosted:'Approved and recorded in the Afif file.', approvedDup:'Approved (already in the Afif file).', approvedNoPost:'Approved, but recording in the Afif file failed — retry from the Post page.', resultUpdatedMain:'Result saved and updated in the Afif file.', dashTitle:'Centers dashboard', postHint:'Cases are recorded in the main file "Afif (Responses)" automatically when attendance is approved. This page only retries ones that failed. A case is never added twice.', postBtn:'Approve & post selected',
+      postTitle:'Approve & post cases to the main file', approvedPosted:'Approved and recorded in the Afif file.', approvedDup:'Approved (already in the Afif file).', approvedNoPost:'Approved, but recording in the Afif file failed — retry from the Post page.', resultUpdatedMain:'Result saved and updated in the Afif file.', postHint:'Cases are recorded in the main file "Afif (Responses)" automatically when attendance is approved. This page only retries ones that failed. A case is never added twice.', postBtn:'Approve & post selected',
       postCounts:'Ready: {r} — No result: {n} — Already posted: {p}', postNone:'No cases ready to post.', cfmPost:'Post {n} case(s) to the main file?', postDone:'{n} case(s) posted.', postSkipped:' and {n} skipped (duplicate or not ready).',
-      dashTitle:'Centers dashboard', dashNote:'Targets come from the app settings (Afif targets — centers). Achieved: 96% or more (same rule as the app).', dTarget:'Target', dRefs:'Referrals', dExam:'Examined', dAch:'Achievement', dMet:'Achieved ✓', dNear:'Close', dNotMet:'Not achieved', dNoTarget:'No target set', dTotal:'Total', dPending:'Awaiting attendance',
+      dashTitle:'Centers dashboard', sDay:'Daily', sWeek:'Weekly', sMonth:'Monthly', sCustom:'Custom', dRangeLbl:'Period', dFootNote:'Targets from app settings · aggregated numbers, no beneficiary data', dUpdated:'Last update', hospitalName:'Afif Hospital', dHospTag:'Hospital', dCentersWord:'Centers', dAllTitle:'Total — hospital & centers', dAchVs:'Achievement vs target', dOf:'of target', dRemain:'Left to target', dPendShort:'Awaiting', dPerf:'Hospital & centers performance', dRanked:'Ranked by achievement', dLegMet:'Achieved: 96% or more', dLegNear:'Close: 85% – 95%', dLegNot:'Not achieved: under 85%', dOthers:'Other sources not in the total', oClinic:'Clinics', oRad:'Radiology', oCall:'Call', oOther:'Other', dTarget:'Target', dRefs:'Referrals', dExam:'Examined', dAch:'Achievement', dMet:'Achieved', dNear:'Close', dNotMet:'Not achieved', dNoTarget:'No target set', dTotal:'Total', dPending:'Awaiting attendance',
       eBAD_RESULT:'Invalid result option.', eNOT_ATTENDED:'Approve attendance first.', eALREADY_POSTED:'This case was already posted to the main file; its result can no longer be edited.', eMAIN_UNREACHABLE:'Could not reach the main reference file. Try again later or contact the supervisor.', xResult:'Result',
       pageTitle:'Raqeeb — Health Centers Portal', logo:'عربي'
     }
@@ -2589,6 +2614,16 @@ button.locked{opacity:.55;cursor:wait}
   }
   function renderPeriod(id) {
     var st = PERIODS[id], el = $(id); if (!el) return;
+    if (id === 'dPeriod') {
+      var sl = { today: 'sDay', week: 'sWeek', month: 'sMonth', custom: 'sCustom' };
+      el.innerHTML = '<div class="seg">' + st.keys.map(function (k) { return '<button type="button" class="pBtn' + (k === st.key ? ' on' : '') + '" data-k="' + k + '">' + T(sl[k]) + '</button>'; }).join('') + '</div>' +
+        (st.key === 'custom' ? '<div class="segcust"><span class="pl">' + T('pFrom') + '</span><input type="date" class="pFrom" value="' + st.from + '"><span class="pl">' + T('pTo') + '</span><input type="date" class="pTo" value="' + st.to + '"></div>' : '');
+      el.querySelectorAll('.pBtn').forEach(function (bt) { bt.onclick = function () { st.key = bt.getAttribute('data-k'); if (st.key !== 'custom') { var r = rangeOf(st.key); st.from = r[0]; st.to = r[1]; } renderPeriod(id); st.on && st.on(); }; });
+      var f1 = el.querySelector('.pFrom'), t1 = el.querySelector('.pTo');
+      if (f1) f1.onchange = function () { st.from = this.value; st.on && st.on(); };
+      if (t1) t1.onchange = function () { st.to = this.value; st.on && st.on(); };
+      return;
+    }
     var lab = { today: 'pToday', all: 'pAll', week: 'pWeek', month: 'pMonth', lastMonth: 'pLastMonth', custom: 'pCustom' };
     el.innerHTML = '<span class="pl">' + T('pLabel') + '</span><select class="pSel">' + st.keys.map(function (k) { return '<option value="' + k + '"' + (k === st.key ? ' selected' : '') + '>' + T(lab[k]) + '</option>'; }).join('') + '</select>' +
       '<span class="cust' + (st.key === 'custom' ? '' : ' hidden') + '" style="display:contents"><span class="pl">' + T('pFrom') + '</span><input type="date" class="pFrom" value="' + st.from + '"><span class="pl">' + T('pTo') + '</span><input type="date" class="pTo" value="' + st.to + '"></span>';
@@ -2611,7 +2646,7 @@ button.locked{opacity:.55;cursor:wait}
   /* منع الضغط المتكرر: بعد الضغط على أي زر حفظ/اعتماد يُقفل حتى انتهاء الطلب */
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
-    if (b.matches('.icon-btn,.logo-logout-btn,#langBtn2,#themeBtn2,#cvdBtn2,#tabNew,#tabMine,#tabCheck,#supNav button,button.stat,#copyTech,#copySecret,#copyDash,[data-do=copyLink]')) return;
+    if (b.matches('.icon-btn,.logo-logout-btn,#langBtn2,#themeBtn2,#cvdBtn2,#tabNew,#tabMine,#tabCheck,#supNav button,button.stat,.pBtn,#copyTech,#copySecret,#copyDash,[data-do=copyLink]')) return;
     if (b.getAttribute('data-lock')) { e.stopImmediatePropagation(); e.preventDefault(); return; }
     b.setAttribute('data-lock', '1'); b.classList.add('locked');
     var t0 = Date.now(), s0 = callSeq;
@@ -2889,7 +2924,7 @@ button.locked{opacity:.55;cursor:wait}
 
   /* لوحة المؤشرات: الإحالات والمفحوصات مقابل المستهدف (من إعدادات البرنامج) */
   var dashRows = null, dashTargets = null;
-  function targetKeyFor(name) { var n = String(name); if (/غرب|west/i.test(n)) return 'centerWest'; if (/شرق|east/i.test(n)) return 'centerEast'; if (/شمال|north/i.test(n)) return 'centerNorth'; if (/سليمان|sulaim/i.test(n)) return 'centerSulaimaniyah'; return ''; }
+  function targetKeyFor(name) { var n = String(name); if (/مستشفى|hospital/i.test(n)) return 'hospital'; if (/غرب|west/i.test(n)) return 'centerWest'; if (/شرق|east/i.test(n)) return 'centerEast'; if (/شمال|north/i.test(n)) return 'centerNorth'; if (/سليمان|sulaim/i.test(n)) return 'centerSulaimaniyah'; return ''; }
   function targetFor(name) {
     var k = targetKeyFor(name); if (!k || !dashTargets || !dashTargets[k]) return 0;
     var t = dashTargets[k], st = PERIODS.dPeriod, p = pv('dPeriod');
@@ -2905,24 +2940,46 @@ button.locked{opacity:.55;cursor:wait}
     var tg = (function () { try { return Promise.resolve(parent.getAfifTargetsForPortal()); } catch (e) { return Promise.resolve(null); } })();
     Promise.all([MODE === 'dash' ? call('publicDashboard', p[0], p[1]) : call('supervisorDashboard', TOKEN(), p[0], p[1]), tg]).then(function (a) { dashRows = a[0]; dashTargets = a[1]; renderDash(); }).catch(function (e) { $('dashBody').innerHTML = '<div class="msg err">' + esc(errText(e)) + '</div>'; });
   }
+  var C_RING = 2 * Math.PI * 80;
+  function stat(pct) { return pct === null ? ['na', 'var(--muted)', T('dNoTarget')] : (pct >= 96 ? ['ok', 'var(--success)', T('dMet')] : (pct >= 85 ? ['warn', 'var(--warn)', T('dNear')] : ['bad', 'var(--danger)', T('dNotMet')])); }
+  var ICO = { ok: '<path d="M20 6 9 17l-5-5"/>', warn: '<circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 17h.01"/>', bad: '<path d="M18 6 6 18M6 6l12 12"/>', na: '<path d="M5 12h14"/>' };
+  function chip(s) { return '<span class="chip ' + s[0] + '"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' + ICO[s[0]] + '</svg>' + s[2] + '</span>'; }
   function renderDash() {
     if (!dashRows) return;
-    $('dashNote').textContent = T('dashNote');
-    var tr = 0, te = 0, tp = 0, tt = 0, tx = 0;
-    var cards = dashRows.map(function (r) {
-      tr += r.referred; te += r.examined; tp += r.pending;
-      var tgt = targetFor(r.name); if (tgt) { tt += tgt; tx += r.examined; }
-      var pct = tgt > 0 ? Math.round(r.examined / tgt * 100) : null;
-      var col = pct === null ? 'var(--muted)' : (pct >= 96 ? '#15803D' : (pct >= 85 ? '#B45309' : '#C81E1E'));
-      var lbl = pct === null ? T('dNoTarget') : (pct >= 96 ? T('dMet') : (pct >= 85 ? T('dNear') : T('dNotMet')));
-      return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>' + esc(r.name) + '</b><span class="pill" style="background:' + col + '">' + lbl + '</span></div>' +
-        '<div class="dnums" style="margin-top:8px"><span>' + T('dRefs') + ' <b>' + r.referred + '</b></span><span>' + T('dExam') + ' <b>' + r.examined + '</b></span><span>' + T('dPending') + ' <b>' + r.pending + '</b></span><span>' + T('dTarget') + ' <b>' + (tgt || '—') + '</b></span></div>' +
-        '<div class="bar2"><i style="width:' + Math.min(pct || 0, 100) + '%;background:' + col + '"></i></div><div style="font-weight:800;color:' + col + '">' + (pct === null ? '—' : T('dAch') + ': ' + pct + '%') + '</div></div>';
+    var D = dashRows, p = pv('dPeriod');
+    $('dashNote').textContent = T('dFootNote') + ' · ' + T('dUpdated') + ' ' + timeStr();
+    $('dRange').innerHTML = '<span>' + T('dRangeLbl') + ': <b>' + esc(p[0] || '…') + ' → ' + esc(p[1] || '…') + '</b></span>';
+    var items = [];
+    items.push({ hosp: true, name: T('hospitalName'), examined: D.hospital.examined, referred: null, pending: null });
+    D.centers.forEach(function (c) { items.push({ hosp: false, name: c.name, key: c.key, examined: c.examined, referred: c.referred, pending: c.pending }); });
+    var tr = 0, tp = 0, te = 0, tt = 0, tx = 0, th = D.hospital.examined, tc = 0;
+    items.forEach(function (r) {
+      r.tgt = targetFor(r.hosp ? 'hospital' : (r.key ? ({ west: 'غرب', east: 'شرق', north: 'شمال', sul: 'سليمان' })[r.key] : r.name));
+      r.pct = r.tgt > 0 ? Math.round(r.examined / r.tgt * 100) : null;
+      te += r.examined; if (r.tgt) { tt += r.tgt; tx += r.examined; }
+      if (!r.hosp) { tr += r.referred; tp += r.pending; tc += r.examined; }
+    });
+    items.sort(function (a, b) { return (b.pct === null ? -1 : b.pct) - (a.pct === null ? -1 : a.pct); });
+    var tpct = tt > 0 ? Math.round(tx / tt * 100) : null, ts = stat(tpct), off = C_RING * (1 - Math.min(tpct || 0, 100) / 100);
+    var hero = '<div class="dcard dhero"><div class="hd"><span>' + T('dAllTitle') + '</span>' + chip(ts) + '</div>' +
+      '<div class="ring"><svg width="190" height="190" viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="var(--border)" stroke-width="14"/>' +
+      (tpct === null ? '' : '<circle cx="95" cy="95" r="80" fill="none" stroke="' + ts[1] + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + C_RING.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 95 95)"/>') +
+      '<line x1="95" y1="9" x2="95" y2="25" stroke="var(--label)" stroke-width="2" opacity=".7" transform="rotate(' + (0.96 * 360).toFixed(1) + ' 95 95)"/></svg>' +
+      '<div class="c"><b style="color:' + ts[1] + '">' + (tpct === null ? '—' : tpct + '%') + '</b><small>' + T('dAchVs') + '</small></div></div>' +
+      '<div class="brk"><span>' + T('dExam') + ' <b>' + te + '</b> ' + T('dOf') + ' <b>' + (tt || '—') + '</b></span></div>' +
+      '<div class="brk" style="margin-top:6px"><span>' + T('hospitalName') + ' <b>' + th + '</b></span><span>' + T('dCentersWord') + ' <b>' + tc + '</b></span></div>' +
+      '<div class="kp"><div><b>' + tr + '</b><span>' + T('dRefs') + '</span></div><div><b>' + te + '</b><span>' + T('dExam') + '</span></div><div><b>' + tp + '</b><span>' + T('dPendShort') + '</span></div><div><b>' + (tt ? Math.max(0, tt - tx) : '—') + '</b><span>' + T('dRemain') + '</span></div></div></div>';
+    var cards = items.map(function (r) {
+      var s = stat(r.pct), w = Math.min(r.pct || 0, 100);
+      return '<div class="dcard dc"><div class="top"><h3>' + esc(r.name) + (r.hosp ? '<span class="tag">' + T('dHospTag') + '</span>' : '') + '</h3>' + chip(s) + '</div>' +
+        '<div class="tbar"><i style="width:' + w + '%;background:' + s[1] + '"></i><u style="inset-inline-start:96%"></u></div>' +
+        '<div class="nums"><span>' + T('dExam') + ' <b class="big">' + r.examined + '</b> / ' + (r.tgt || '—') + '</span><b style="color:' + s[1] + ';font-size:17px;font-weight:800">' + (r.pct === null ? '—' : r.pct + '%') + '</b></div>' +
+        '<div class="mini">' + (r.hosp ? '<div><b>' + r.examined + '</b><span>' + T('dExam') + '</span></div><div><b>' + (r.tgt ? Math.max(0, r.tgt - r.examined) : '—') + '</b><span>' + T('dRemain') + '</span></div>'
+          : '<div><b>' + r.referred + '</b><span>' + T('dRefs') + '</span></div><div><b>' + r.examined + '</b><span>' + T('dExam') + '</span></div><div><b>' + r.pending + '</b><span>' + T('dPendShort') + '</span></div>') + '</div></div>';
     }).join('');
-    var tp2 = tt > 0 ? Math.round(tx / tt * 100) : null, tcol = tp2 === null ? 'var(--muted)' : (tp2 >= 96 ? '#15803D' : (tp2 >= 85 ? '#B45309' : '#C81E1E'));
-    $('dashBody').innerHTML = '<div class="card" style="background:var(--bg)"><div style="display:flex;justify-content:space-between;align-items:center"><b>' + T('dTotal') + '</b>' + (tp2 === null ? '' : '<span class="pill" style="background:' + tcol + '">' + (tp2 >= 96 ? T('dMet') : (tp2 >= 85 ? T('dNear') : T('dNotMet'))) + '</span>') + '</div>' +
-      '<div class="dnums" style="margin-top:6px"><span>' + T('dRefs') + ' <b>' + tr + '</b></span><span>' + T('dExam') + ' <b>' + te + '</b></span><span>' + T('dPending') + ' <b>' + tp + '</b></span><span>' + T('dTotalTarget') + ' <b>' + (tt || '—') + '</b></span></div>' +
-      (tp2 === null ? '' : '<div class="bar2"><i style="width:' + Math.min(tp2, 100) + '%;background:' + tcol + '"></i></div><div style="font-weight:800;color:' + tcol + '">' + T('dAch') + ': ' + tp2 + '%</div>') + '</div>' + (cards || '<p class="muted">' + T('noCenters') + '</p>');
+    var o = D.others || {}, ot = (o.clinic || 0) + (o.radiology || 0) + (o.call || 0) + (o.other || 0);
+    var oth = ot ? '<div class="dother">' + T('dOthers') + ': ' + [[o.clinic, 'oClinic'], [o.radiology, 'oRad'], [o.call, 'oCall'], [o.other, 'oOther']].filter(function (x) { return x[0]; }).map(function (x) { return T(x[1]) + ' ' + x[0]; }).join(' · ') + '</div>' : '';
+    $('dashBody').innerHTML = '<div class="dgrid">' + hero + '<div><div class="dsec"><span>' + T('dPerf') + '</span><span>' + T('dRanked') + '</span></div><div class="dcards">' + cards + '</div>' + oth + '</div></div>';
   }
 
   /* تصدير Excel: مركز واحد أو أكثر */
@@ -3041,7 +3098,7 @@ button.locked{opacity:.55;cursor:wait}
   makePeriod('cPeriod', ['all', 'week', 'month', 'lastMonth', 'custom'], 'all', function () { mineRows = null; refreshStats(); if (!$('paneMine').classList.contains('hidden')) loadMine(); });
   makePeriod('aPeriod', ['all', 'week', 'month', 'lastMonth', 'custom'], 'all', function () { refresh(true); });
   makePeriod('ePeriod', ['all', 'week', 'month', 'lastMonth', 'custom'], 'all', null);
-  makePeriod('dPeriod', ['today', 'week', 'month', 'lastMonth', 'custom'], 'month', function () { loadDash(); });
+  makePeriod('dPeriod', ['today', 'week', 'month', 'custom'], 'month', function () { loadDash(); });
 
   /* ───── في لوحة المشرف: دخول مباشر بالبيانات المحفوظة على الجهاز ───── */
   function autoLogin() {
@@ -4497,7 +4554,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.63.0</span>
+  <span id="app-version">الإصدار 8.64.1</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
