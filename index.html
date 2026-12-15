@@ -2208,6 +2208,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   .tools button, .bar .tools button { padding:6px 11px; font-size:13px; border-radius:10px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#EDEFF5; box-shadow:none; }
   .bar .tools { position:static; } .bar .tools button { background:var(--surface); border:1.5px solid var(--border); color:var(--label); }
   #cvdBtn.on, .tools button.on { outline:2px solid var(--gold); }
+  svg.ic { vertical-align:-3px; margin-inline-end:5px; flex:none; }
   .lfoot { text-align:center; font-size:11px; color:rgba(160,168,196,.6); margin-top:14px; }
   /* ── الصفحات الداخلية: نفس مكوّنات البرنامج (header / card / btn / mode-btn / input) ── */
   .bar { background:var(--surface-glass); border-bottom:1px solid var(--border); box-shadow:var(--shadow-sm); color:var(--text); padding:0 20px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; position:sticky; top:0; z-index:5; }
@@ -2219,7 +2220,8 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   .card:hover { box-shadow:var(--shadow-md); }
   h2 { font-size:12.5px; font-weight:700; color:var(--label); letter-spacing:.06em; margin:0 0 16px; padding:0 10px 10px; border-bottom:1px solid var(--border); border-inline-start:3px solid var(--gold); }
   h3 { margin:0 0 6px; font-size:15px; font-weight:800; color:var(--text); }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:16px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+  button.stat { cursor:pointer; font-family:inherit; width:100%; padding:14px 4px; font-size:12px; line-height:1.4; } button.stat.on { outline:2px solid var(--gold); }
   .stat { text-align:center; padding:18px 8px; border-radius:18px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:13px; font-weight:600; box-shadow:var(--shadow-sm); }
   .stat b { display:block; font-size:32px; font-weight:900; color:var(--accent); font-family:'Cairo',sans-serif; line-height:1.2; }
   label.l { display:block; font-size:13px; color:var(--label); font-weight:500; margin:12px 0 6px; }
@@ -2274,7 +2276,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       <label for="p" data-i18n="password"></label>
       <input id="p" type="password" autocomplete="current-password" dir="ltr">
       <div id="lerr"></div>
-      <button id="loginBtn" class="gold" data-i18n="signIn"></button>
+      <button id="loginBtn" class="gold"><span data-i18n="signIn"></span></button>
     </div>
     <div id="linvalid" class="lcard hidden" style="text-align:center;color:#E4573D" data-i18n="invalidLink"></div>
     <div class="lfoot" data-i18n="confidential"></div>
@@ -2284,62 +2286,71 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 <!-- ═══ التطبيق بعد الدخول ═══ -->
 <div id="app" class="hidden">
   <div class="bar"><div><b id="barTitle"></b><small id="barSub"></small></div>
-    <div><span class="tools standalone-only"><button id="langBtn">EN</button><button id="themeBtn">🌙</button><button id="cvdBtn" title="Color-blind mode">◐</button></span> <button id="pwBtn" data-i18n="changePw"></button> <button id="logoutBtn" data-i18n="signOut"></button></div></div>
+    <div><span class="tools standalone-only"><button id="langBtn">EN</button><button id="themeBtn">🌙</button><button id="cvdBtn" title="Color-blind mode">◐</button></span> <button id="pwBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3"/></svg><span data-i18n="changePw"></span></button> <button id="logoutBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span data-i18n="signOut"></span></button></div></div>
   <div class="wrap">
 
     <!-- المركز -->
     <div id="centerView" class="hidden">
       <div class="stats">
-        <div class="stat"><b id="nRef">–</b><span data-i18n="statRef"></span></div>
-        <div class="stat"><b id="nExam">–</b><span data-i18n="statExam"></span></div>
-        <div class="stat"><b id="nPend">–</b><span data-i18n="statPend"></span></div>
+        <button class="stat" data-f="all"><b id="nRef">–</b><span data-i18n="statRef"></span></button>
+        <button class="stat" data-f="attended"><b id="nExam">–</b><span data-i18n="statExam"></span></button>
+        <button class="stat" data-f="pending"><b id="nPend">–</b><span data-i18n="statPend"></span></button>
       </div>
-      <div class="tabs"><button id="tabNew" class="on" data-i18n="tabNew"></button><button id="tabCheck" data-i18n="tabCheck"></button></div>
+      <div class="tabs"><button id="tabNew" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="tabNew"></span></button><button id="tabCheck"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="tabCheck"></span></button><button id="tabMine"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="tabMine"></span></button></div>
       <div id="paneNew" class="card">
-        <h2 data-i18n="refTitle"></h2>
-        <div class="row"><div><label class="l" for="f_id" data-i18n="fId"></label><input id="f_id" inputmode="numeric" maxlength="10" dir="ltr"></div>
-        <div><label class="l" for="f_name" data-i18n="fName"></label><input id="f_name"></div></div>
-        <div class="row"><div><label class="l" for="f_age" data-i18n="fAge"></label><input id="f_age" inputmode="numeric" maxlength="3" dir="ltr"></div>
-        <div><label class="l" for="f_mobile" data-i18n="fMobile"></label><input id="f_mobile" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx"></div></div>
-        <div class="row"><div><label class="l" for="f_type" data-i18n="fType"></label><select id="f_type"><option value="" data-i18n="choose"></option><option value="breast" data-i18n="typeBreastFull"></option><option value="colon" data-i18n="typeColon"></option></select></div>
-        <div><label class="l" for="f_hosp" data-i18n="fHosp"></label><input id="f_hosp" list="hospList" data-i18n-ph="hospPh">
-          <datalist id="hospList"><option>عفيف</option><option>الدرعية</option><option>الدوادمي</option><option>شقراء</option><option>حريملاء</option><option>ساجر</option><option>ثادق</option><option>البجادية</option><option>مرات</option><option>وثيلان</option><option>ضرما</option></datalist></div></div>
-        <label class="l" for="f_notes" data-i18n="fNotes"></label><input id="f_notes">
+        <h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="refTitle"></span></h2>
+        <p class="muted" data-i18n="fixedInfo"></p>
+        <label class="l" for="f_id" data-i18n="fId"></label><input id="f_id" inputmode="numeric" maxlength="10" dir="ltr" autocomplete="off">
+        <div id="idMsg" class="msg hidden"></div>
+        <div class="row"><div><label class="l" for="f_name" data-i18n="fName"></label><input id="f_name"></div>
+        <div><label class="l" for="f_age" data-i18n="fAge"></label><input id="f_age" inputmode="numeric" maxlength="3" dir="ltr"></div></div>
+        <label class="l" for="f_mobile" data-i18n="fMobile"></label><input id="f_mobile" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx">
+        <label class="l" for="f_notes"><span data-i18n="fNotes"></span> <b id="notesReq" class="hidden" style="color:#E4573D" data-i18n="notesRequired"></b></label><input id="f_notes">
         <div id="formMsg" class="msg hidden"></div>
-        <p><button id="submitBtn" data-i18n="send"></button></p>
+        <p><button id="submitBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg><span data-i18n="send"></span></button></p>
       </div>
       <div id="paneCheck" class="card hidden">
-        <h2 data-i18n="checkTitle"></h2><p class="muted" data-i18n="checkHint"></p>
+        <h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="checkTitle"></span></h2><p class="muted" data-i18n="checkHint"></p>
         <label class="l" for="c_id" data-i18n="fIdShort"></label><input id="c_id" inputmode="numeric" maxlength="10" dir="ltr">
-        <p><button id="checkBtn" data-i18n="check"></button></p><div id="checkMsg" class="msg hidden"></div>
+        <p><button id="checkBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="check"></span></button></p><div id="checkMsg" class="msg hidden"></div>
+      </div>
+      <div id="paneMine" class="card hidden">
+        <h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="mineTitle"></span> <span id="mineFilterLbl" class="muted"></span></h2>
+        <p><button id="exportBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="exportXlsx"></span></button> <button id="reloadMine" class="ghost"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span data-i18n="reload"></span></button></p>
+        <div style="overflow:auto"><table><thead><tr><th data-i18n="fName"></th><th data-i18n="fIdShort"></th><th data-i18n="fAge"></th><th data-i18n="fMobile"></th><th data-i18n="thStatus"></th><th data-i18n="examDate"></th></tr></thead><tbody id="mineBody"></tbody></table></div>
       </div>
     </div>
 
     <!-- الفني / المشرف -->
     <div id="techView" class="hidden">
-      <div id="supCard" class="card hidden"><h2 data-i18n="supTitle"></h2>
+      <div id="supNav" class="tabs hidden"><button id="navApprove" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="navApprove"></span></button><button id="navManage"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="navManage"></span></button></div>
+      <div id="pageApprove">
+      <div id="supCard" class="card hidden"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="supTitle"></span></h2>
         <table><thead><tr><th data-i18n="thCenter"></th><th data-i18n="thSent"></th><th data-i18n="thAtt"></th><th data-i18n="thAbs"></th><th data-i18n="thPend"></th></tr></thead><tbody id="supBody"></tbody></table></div>
-      <div id="manageCard" class="card hidden">
-        <h2 data-i18n="manageTitle"></h2>
-        <div class="row"><div><label class="l" for="newName" data-i18n="centerName"></label><input id="newName" data-i18n-ph="centerNamePh"></div>
-        <div><label class="l" for="newSlug" data-i18n="slugLbl"></label><input id="newSlug" dir="ltr" placeholder="west-afif" autocapitalize="off"></div></div>
-        <p class="muted"><span data-i18n="slugHint"></span> <span id="slugPreview" dir="ltr">…</span></p>
-        <p><button id="addCenterBtn" data-i18n="createCenter"></button></p>
-        <div id="secretBox" class="msg info hidden"></div>
-        <div class="ucard" id="staffCard">
-          <div class="urow"><b data-i18n="staffTitle"></b></div>
-          <div class="linkbox"><input id="techLink" readonly dir="ltr"><button class="sm" id="copyTech" data-i18n="copyTechLink"></button></div>
-          <div class="muted" data-i18n="techLinkHint"></div>
-          <div id="staffList"></div>
-          <div class="row" style="margin-top:8px"><div><input id="ntU" dir="ltr" data-i18n-ph="newTechPh" autocapitalize="off"></div><div><input id="ntD" data-i18n-ph="dispPh"></div><div><input id="ntP" dir="ltr" data-i18n-ph="pwOptPh"></div><div style="flex:0 0 auto"><button class="sm" id="addTechBtn" data-i18n="addTech"></button></div></div>
-        </div>
-        <div id="centersList"></div>
-      </div>
-      <div class="card"><h2><span data-i18n="pendTitle"></span> <span id="pendCount" class="muted"></span></h2>
+            <div class="card"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="pendTitle"></span> <span id="pendCount" class="muted"></span></h2>
         <input id="q" data-i18n-ph="searchPh"><div id="live" class="muted" style="margin-top:6px"></div></div>
       <div id="actMsg" class="msg hidden"></div>
       <div id="list"></div>
-      <div class="card"><h2 data-i18n="recentTitle"></h2><table><tbody id="recent"></tbody></table></div>
+      <div class="card"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="recentTitle"></span></h2><table><tbody id="recent"></tbody></table></div>
+      </div>
+      <div id="pageManage" class="hidden">
+<div id="manageCard" class="card">
+        <h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="manageTitle"></span></h2>
+        <div class="row"><div><label class="l" for="newName" data-i18n="centerName"></label><input id="newName" data-i18n-ph="centerNamePh"></div>
+        <div><label class="l" for="newSlug" data-i18n="slugLbl"></label><input id="newSlug" dir="ltr" placeholder="west-afif" autocapitalize="off"></div></div>
+        <p class="muted"><span data-i18n="slugHint"></span> <span id="slugPreview" dir="ltr">…</span></p>
+        <p><button id="addCenterBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="createCenter"></span></button></p>
+        <div id="secretBox" class="msg info hidden"></div>
+        <div class="ucard" id="staffCard">
+          <div class="urow"><b data-i18n="staffTitle"></b></div>
+          <div class="linkbox"><input id="techLink" readonly dir="ltr"><button class="sm" id="copyTech"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="copyTechLink"></span></button></div>
+          <div class="muted" data-i18n="techLinkHint"></div>
+          <div id="staffList"></div>
+          <div class="row" style="margin-top:8px"><div><input id="ntU" dir="ltr" data-i18n-ph="newTechPh" autocapitalize="off"></div><div><input id="ntD" data-i18n-ph="dispPh"></div><div><input id="ntP" dir="ltr" data-i18n-ph="pwOptPh"></div><div style="flex:0 0 auto"><button class="sm" id="addTechBtn"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="addTech"></span></button></div></div>
+        </div>
+        <div id="centersList"></div>
+      </div>
+      </div>
     </div>
   </div>
 </div>
@@ -2367,7 +2378,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول الموظفين (المشرف / فني الأشعة)',
       subEmbed:'ربط لوحة المشرف ببوابة المراكز (مرة واحدة على هذا الجهاز)', signingIn:'جارٍ الدخول…', linkExpired:'انتهت صلاحية الربط، أدخل بيانات المشرف',
       changePw:'تغيير الرقم السري', signOut:'خروج', supervisor:'المشرف', tech:'فني الأشعة',
-      statRef:'الإحالات المرسلة', statExam:'تم فحصهن', statPend:'بانتظار الحضور',
+      statRef:'الإحالات المرسلة', statExam:'تم فحصهن', statPend:'لم تحضر بعد',
       tabNew:'إحالة جديدة', tabCheck:'هل فُحصت سابقًا؟', refTitle:'تحويل مستفيدة', fId:'رقم الهوية (10 أرقام)', fIdShort:'رقم الهوية', fName:'الاسم', fAge:'العمر', fMobile:'رقم الجوال',
       fType:'نوع الفحص', choose:'اختر…', typeBreastFull:'ثدي (ماموغرام)', typeBreast:'ثدي', typeColon:'قولون', fHosp:'المستشفى الوجهة', hospPh:'اختر أو اكتب', fNotes:'ملاحظات (اختياري)', send:'إرسال الإحالة',
       checkTitle:'فحص الهوية', checkHint:'يُظهر فقط هل فُحصت المستفيدة سابقًا أم لا.', check:'فحص',
@@ -2389,6 +2400,11 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       pwOld:'الرقم السري الحالي:', pwNew:'الرقم السري الجديد (8 خانات على الأقل):', pwChanged:'تم تغيير الرقم السري.',
       eAUTH:'اسم المستخدم أو الرقم السري غير صحيح.', eLOCKED:'محاولات خاطئة كثيرة. حاول بعد 5 دقائق.', eFORBIDDEN:'لا تملك صلاحية هذه الصفحة.', eBAD_ID:'رقم الهوية يجب أن يكون 10 أرقام.', eBAD_NAME:'أدخل الاسم.', eBAD_AGE:'العمر يجب أن يكون بين 18 و120.', eBAD_MOBILE:'رقم الجوال غير صحيح.', eBAD_TYPE:'اختر نوع الفحص.', eBAD_DATE:'التاريخ غير صالح.', eNOT_FOUND:'غير موجود.', eALREADY_DONE:'تم اعتماد هذه الإحالة مسبقًا.', eNO_URL:'لم يُضبط رابط الخدمة.',
       eBAD_SLUG:'الرابط القصير: حروف إنجليزية صغيرة وأرقام وشرطة فقط (حرفان على الأقل).', eDUP_SLUG:'هذا الرابط مستخدم لمركز آخر.', eDUP_NAME:'يوجد مركز بنفس الاسم.', eBAD_USERNAME:'اسم المستخدم: 3 إلى 30 حرفًا إنجليزيًا صغيرًا أو أرقامًا أو (. _ -) بدون مسافات.', eDUP_USER:'اسم المستخدم مستخدم مسبقًا.', eMAX_USERS:'وصل إلى الحد الأقصى المسموح.', eWEAK_PASSWORD:'الرقم السري 8 خانات على الأقل.', eNET:'تعذّر الاتصال بالخدمة. تأكد من الإنترنت وحاول مرة أخرى.',
+      tabMine:'حالاتي', mineTitle:'الحالات المحالة', exportXlsx:'تصدير Excel', reload:'تحديث', thStatus:'الحالة', stPending:'بانتظار الحضور', stAttended:'حضرت', stAbsent:'لم تحضر', noCases:'لا توجد حالات بعد.',
+      fixedInfo:'الفحص: ماموغرام — المستشفى: عفيف', notesRequired:'(إلزامي: سبب الإحالة)', navApprove:'اعتماد الحضور', navManage:'إدارة المراكز',
+      idOk:'لم تُفحص خلال آخر سنة، يمكن إكمال الإحالة.', idOkOld:'فُحصت سابقًا بتاريخ {d} (قبل أكثر من سنة)، يمكن إكمال الإحالة.', idBlocked:'مرفوض: فُحصت بتاريخ {d} (خلال آخر سنة). لا يمكن إكمال التسجيل.', idPending:'مرفوض: هذه المستفيدة محوّلة مسبقًا وبانتظار الحضور.',
+      ageOut:'العمر أقل من 40 أو أكثر من 69: اكتب سبب الإحالة في الملاحظات.', xName:'الاسم', xId:'رقم الهوية', xAge:'العمر', xMobile:'الجوال', xStatus:'الحالة', xExam:'تاريخ الفحص', xSent:'تاريخ الإحالة', xNotes:'الملاحظات', xSheet:'الحالات',
+      eNOTES_REQUIRED:'اكتب سبب الإحالة في الملاحظات (العمر خارج 40–69).', eSCREENED_YEAR:'فُحصت خلال آخر سنة، لا يمكن إكمال التسجيل.',
       pageTitle:'راقيب — بوابة المراكز الصحية', logo:'EN'
     },
     en: {
@@ -2396,7 +2412,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Staff sign-in (Supervisor / Radiology technician)',
       subEmbed:'Link the supervisor panel to the centers portal (once on this device)', signingIn:'Signing in…', linkExpired:'The link has expired, please enter the supervisor credentials',
       changePw:'Change password', signOut:'Sign out', supervisor:'Supervisor', tech:'Radiology technician',
-      statRef:'Referrals sent', statExam:'Examined', statPend:'Awaiting attendance',
+      statRef:'Referrals sent', statExam:'Examined', statPend:'Not attended yet',
       tabNew:'New referral', tabCheck:'Screened before?', refTitle:'Refer a beneficiary', fId:'National ID (10 digits)', fIdShort:'National ID', fName:'Name', fAge:'Age', fMobile:'Mobile number',
       fType:'Exam type', choose:'Choose…', typeBreastFull:'Breast (mammography)', typeBreast:'Breast', typeColon:'Colon', fHosp:'Target hospital', hospPh:'Choose or type', fNotes:'Notes (optional)', send:'Send referral',
       checkTitle:'ID check', checkHint:'Only shows whether the beneficiary has been screened before.', check:'Check',
@@ -2418,6 +2434,11 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       pwOld:'Current password:', pwNew:'New password (at least 8 characters):', pwChanged:'Password changed.',
       eAUTH:'Incorrect username or password.', eLOCKED:'Too many failed attempts. Try again in 5 minutes.', eFORBIDDEN:'You do not have permission for this page.', eBAD_ID:'National ID must be 10 digits.', eBAD_NAME:'Enter the name.', eBAD_AGE:'Age must be between 18 and 120.', eBAD_MOBILE:'Invalid mobile number.', eBAD_TYPE:'Choose the exam type.', eBAD_DATE:'Invalid date.', eNOT_FOUND:'Not found.', eALREADY_DONE:'This referral was already processed.', eNO_URL:'Service link is not configured.',
       eBAD_SLUG:'Short link: lowercase English letters, digits and dashes only (2+ characters).', eDUP_SLUG:'This link is used by another center.', eDUP_NAME:'A center with this name already exists.', eBAD_USERNAME:'Username: 3–30 lowercase English letters, digits or (. _ -), no spaces.', eDUP_USER:'This username is already taken.', eMAX_USERS:'Maximum allowed reached.', eWEAK_PASSWORD:'Password must be at least 8 characters.', eNET:'Could not reach the service. Check your connection and try again.',
+      tabMine:'My cases', mineTitle:'Referred cases', exportXlsx:'Export Excel', reload:'Refresh', thStatus:'Status', stPending:'Awaiting attendance', stAttended:'Attended', stAbsent:'No-show', noCases:'No cases yet.',
+      fixedInfo:'Exam: Mammography — Hospital: Afif', notesRequired:'(required: referral reason)', navApprove:'Attendance approval', navManage:'Manage centers',
+      idOk:'Not screened in the last year. You can complete the referral.', idOkOld:'Screened on {d} (more than a year ago). You can complete the referral.', idBlocked:'Rejected: screened on {d} (within the last year). Registration cannot be completed.', idPending:'Rejected: this beneficiary is already referred and awaiting attendance.',
+      ageOut:'Age is under 40 or over 69: write the referral reason in the notes.', xName:'Name', xId:'National ID', xAge:'Age', xMobile:'Mobile', xStatus:'Status', xExam:'Exam date', xSent:'Referral date', xNotes:'Notes', xSheet:'Cases',
+      eNOTES_REQUIRED:'Write the referral reason in the notes (age outside 40–69).', eSCREENED_YEAR:'Screened within the last year. Registration cannot be completed.',
       pageTitle:'Raqeeb — Health Centers Portal', logo:'عربي'
     }
   };
@@ -2467,9 +2488,10 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j.ok) throw new Error(j.err); return j.v; });
   }
-  var ERRCODES = ['AUTH','LOCKED','FORBIDDEN','BAD_ID','BAD_NAME','BAD_AGE','BAD_MOBILE','BAD_TYPE','BAD_DATE','NOT_FOUND','ALREADY_DONE','NO_URL','BAD_SLUG','DUP_SLUG','DUP_NAME','BAD_USERNAME','DUP_USER','MAX_USERS','WEAK_PASSWORD'];
+  var ERRCODES = ['AUTH','LOCKED','FORBIDDEN','BAD_ID','BAD_NAME','BAD_AGE','BAD_MOBILE','BAD_TYPE','BAD_DATE','NOTES_REQUIRED','SCREENED_YEAR','NOT_FOUND','ALREADY_DONE','NO_URL','BAD_SLUG','DUP_SLUG','DUP_NAME','BAD_USERNAME','DUP_USER','MAX_USERS','WEAK_PASSWORD'];
   function errText(e) { var m = String((e && e.message) || e || ''); for (var i = 0; i < ERRCODES.length; i++) if (m.indexOf(ERRCODES[i]) !== -1) return T('e' + ERRCODES[i]); return T('eNET'); }
   function isAuthErr(e) { return /AUTH|LOCKED/.test(String(e && e.message)); }
+  var CHECK_IC = '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
   function typeLabel(t) { return t === 'breast' ? T('typeBreast') : (t === 'colon' ? T('typeColon') : t); }
   function showMsg(el, kind, t) { el.className = 'msg ' + kind; el.textContent = t; }
   function copyText(t) {
@@ -2521,32 +2543,122 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); }
     else {
       $('techView').classList.remove('hidden');
-      if (info.role === 'supervisor') { $('supCard').classList.remove('hidden'); $('manageCard').classList.remove('hidden'); loadCenters(); loadStaff(); }
+      if (info.role === 'supervisor') { $('supCard').classList.remove('hidden'); $('supNav').classList.remove('hidden'); loadCenters(); loadStaff(); }
       refresh(true); setInterval(function () { refresh(false); }, 30000);
     }
   }
 
   /* ───── صفحة المركز ───── */
   function refreshStats() { call('centerSummary', TOKEN()).then(function (s) { $('nRef').textContent = s.referred; $('nExam').textContent = s.examined; $('nPend').textContent = s.pending; }).catch(function (e) { if (isAuthErr(e)) logout(); }); }
-  $('tabNew').onclick = function () { $('tabNew').className = 'on'; $('tabCheck').className = ''; $('paneNew').classList.remove('hidden'); $('paneCheck').classList.add('hidden'); };
-  $('tabCheck').onclick = function () { $('tabCheck').className = 'on'; $('tabNew').className = ''; $('paneCheck').classList.remove('hidden'); $('paneNew').classList.add('hidden'); };
-  function payload(force) { return { id:$('f_id').value, name:$('f_name').value, age:$('f_age').value, mobile:$('f_mobile').value, type:$('f_type').value, hospital:$('f_hosp').value, notes:$('f_notes').value, force:!!force }; }
-  function clearForm() { ['f_id','f_name','f_age','f_mobile','f_hosp','f_notes'].forEach(function (i) { $(i).value = ''; }); $('f_type').value = ''; }
-  function send(force) {
-    $('submitBtn').disabled = true;
-    return call('centerSubmit', TOKEN(), payload(force)).then(function (r) {
-      if (r.ok) { showMsg($('formMsg'), 'ok', T('sentOk', { id: r.referralId })); clearForm(); refreshStats(); return; }
-      if (r.reason === 'PENDING') return showMsg($('formMsg'), 'err', T('dupPending'));
-      if (r.reason === 'ALREADY_SCREENED') { if (confirm(T('alreadyConfirm', { d: r.date }))) return send(true); showMsg($('formMsg'), 'info', T('notSent')); }
-    }).catch(function (e) { if (isAuthErr(e)) return logout(); showMsg($('formMsg'), 'err', errText(e)); }).then(function () { $('submitBtn').disabled = false; });
+  var mineFilterKeep = true;
+  var PANES = [['tabNew','paneNew'], ['tabCheck','paneCheck'], ['tabMine','paneMine']];
+  function showPane(id) { if (id === 'tabMine' && !mineFilterKeep) mineFilter = mineFilter;  PANES.forEach(function (p) { $(p[0]).className = p[0] === id ? 'on' : ''; $(p[1]).classList.toggle('hidden', p[0] !== id); }); if (id === 'tabMine') loadMine(); }
+  PANES.forEach(function (p) { $(p[0]).onclick = function () { if (p[0] === 'tabMine') mineFilter = 'all'; showPane(p[0]); }; });
+  function payload() { return { id:$('f_id').value, name:$('f_name').value, age:$('f_age').value, mobile:$('f_mobile').value, notes:$('f_notes').value }; }
+  function clearForm() { ['f_id','f_name','f_age','f_mobile','f_notes'].forEach(function (i) { $(i).value = ''; }); idBlocked = false; $('idMsg').className = 'msg hidden'; $('submitBtn').disabled = false; ageCheck(); }
+
+  /* بحث تلقائي عند اكتمال الهوية: يمنع الإكمال إن فُحصت خلال سنة */
+  var idBlocked = false, idSeq = 0;
+  function showIdResult(r) {
+    idBlocked = !!(r.blocked || r.pending);
+    if (r.pending) showMsg($('idMsg'), 'err', T('idPending'));
+    else if (r.blocked) showMsg($('idMsg'), 'err', T('idBlocked', { d: r.date }));
+    else if (r.screened) showMsg($('idMsg'), 'info', T('idOkOld', { d: r.date }));
+    else showMsg($('idMsg'), 'ok', T('idOk'));
+    $('submitBtn').disabled = idBlocked;
   }
-  $('submitBtn').onclick = function () { send(false); };
+  $('f_id').oninput = function () {
+    var v = this.value.replace(/\D/g, ''); if (v !== this.value) this.value = v;
+    if (v.length !== 10) { idBlocked = false; $('idMsg').className = 'msg hidden'; $('submitBtn').disabled = false; return; }
+    var n = ++idSeq;
+    call('centerCheckId', TOKEN(), v).then(function (r) { if (n === idSeq) showIdResult(r); }).catch(function (e) { if (isAuthErr(e)) return logout(); showMsg($('idMsg'), 'err', errText(e)); });
+  };
+  /* العمر خارج 40–69: الملاحظات إلزامية */
+  function ageNeedsNote() { var a = Number($('f_age').value); return $('f_age').value !== '' && (a < 40 || a > 69); }
+  function ageCheck() { $('notesReq').classList.toggle('hidden', !ageNeedsNote()); }
+  $('f_age').oninput = function () { var v = this.value.replace(/\D/g, ''); if (v !== this.value) this.value = v; ageCheck(); };
+
+  function send() {
+    if (idBlocked) return;
+    if (ageNeedsNote() && !$('f_notes').value.trim()) { showMsg($('formMsg'), 'err', T('ageOut')); $('f_notes').focus(); return; }
+    $('submitBtn').disabled = true;
+    return call('centerSubmit', TOKEN(), payload()).then(function (r) {
+      if (r.ok) { showMsg($('formMsg'), 'ok', T('sentOk', { id: r.referralId })); clearForm(); refreshStats(); return; }
+      $('submitBtn').disabled = false;
+      if (r.reason === 'PENDING') { showIdResult({ pending: true }); return showMsg($('formMsg'), 'err', T('dupPending')); }
+      if (r.reason === 'SCREENED_YEAR') { showIdResult({ blocked: true, date: r.date }); return showMsg($('formMsg'), 'err', T('eSCREENED_YEAR')); }
+    }).catch(function (e) { $('submitBtn').disabled = idBlocked; if (isAuthErr(e)) return logout(); showMsg($('formMsg'), 'err', errText(e)); });
+  }
+  $('submitBtn').onclick = send;
   $('checkBtn').onclick = function () {
     $('checkBtn').disabled = true;
     call('centerCheckId', TOKEN(), $('c_id').value).then(function (r) {
-      if (r.screened) showMsg($('checkMsg'), 'info', T('yesScreened', { t: typeLabel(r.type), d: r.date })); else showMsg($('checkMsg'), 'ok', T('noScreened'));
+      if (r.pending) showMsg($('checkMsg'), 'err', T('idPending'));
+      else if (r.blocked) showMsg($('checkMsg'), 'err', T('idBlocked', { d: r.date }));
+      else if (r.screened) showMsg($('checkMsg'), 'info', T('idOkOld', { d: r.date }));
+      else showMsg($('checkMsg'), 'ok', T('noScreened'));
     }).catch(function (e) { if (isAuthErr(e)) return logout(); showMsg($('checkMsg'), 'err', errText(e)); }).then(function () { $('checkBtn').disabled = false; });
   };
+
+  /* حالاتي + تصدير Excel */
+  var mineRows = null, mineFilter = 'all';
+  function stLabel(s) { return T(s === 'attended' ? 'stAttended' : (s === 'absent' ? 'stAbsent' : 'stPending')); }
+  function loadMine() { call('centerList', TOKEN()).then(function (rows) { mineRows = rows; renderMine(); }).catch(function (e) { if (isAuthErr(e)) logout(); }); }
+  function renderMine() {
+    if (!mineRows) return;
+    var rows = mineRows.filter(function (r) { return mineFilter === 'all' || (mineFilter === 'pending' ? r.status !== 'attended' : r.status === mineFilter); });
+    $('mineFilterLbl').textContent = '(' + T(mineFilter === 'attended' ? 'statExam' : (mineFilter === 'pending' ? 'statPend' : 'statRef')) + ' — ' + rows.length + ')';
+    document.querySelectorAll('button.stat').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === mineFilter); });
+    $('mineBody').innerHTML = rows.length ? rows.map(function (r) {
+      return '<tr><td>' + esc(r.name) + '</td><td dir="ltr">' + esc(r.id) + '</td><td>' + esc(r.age) + '</td><td dir="ltr">' + esc(r.mobile) + '</td><td>' + stLabel(r.status) + '</td><td>' + esc(r.examDate || '—') + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="muted">' + T('noCases') + '</td></tr>';
+  }
+  $('reloadMine').onclick = loadMine;
+  document.querySelectorAll('button.stat').forEach(function (b) { b.onclick = function () { mineFilter = b.getAttribute('data-f'); showPane('tabMine'); renderMine(); }; });
+  $('exportBtn').onclick = function () {
+    var go = function () {
+      var head = [T('xName'), T('xId'), T('xAge'), T('xMobile'), T('xStatus'), T('xExam'), T('xSent'), T('xNotes')];
+      var data = [head].concat(mineRows.filter(function (r) { return mineFilter === 'all' || (mineFilter === 'pending' ? r.status !== 'attended' : r.status === mineFilter); }).map(function (r) { return [r.name, r.id, r.age, r.mobile, stLabel(r.status), r.examDate || '', r.createdAt || '', r.notes || '']; }));
+      var blob = makeXlsx(T('xSheet'), data, LANG === 'ar');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = (session && session.centerName ? session.centerName : 'cases') + '_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    };
+    if (mineRows) go(); else call('centerList', TOKEN()).then(function (rows) { mineRows = rows; renderMine(); go(); }).catch(function (e) { showMsg($('formMsg'), 'err', errText(e)); });
+  };
+
+  /* منشئ ملف xlsx بدون مكتبات (ضغط ZIP من نوع store) */
+  var CRC_T = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function u16(n) { return [n & 255, (n >>> 8) & 255]; } function u32(n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+  function zipStore(files) {
+    var enc = new TextEncoder(), out = [], central = [], off = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f[0]), data = enc.encode(f[1]), crc = crc32(data);
+      var lh = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      out.push(new Uint8Array(lh), name, data);
+      central.push([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off)), Array.prototype.slice.call(name));
+      off += lh.length + name.length + data.length;
+    });
+    var cs = 0, cparts = central.map(function (c) { cs += c.length; return new Uint8Array(c); });
+    var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cs), u32(off), u16(0)));
+    return new Blob(out.concat(cparts, [end]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  function xmlEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''); }
+  function colName(i) { return String.fromCharCode(65 + i); }
+  function makeXlsx(sheetName, rows, rtl) {
+    var sd = rows.map(function (r, ri) { return '<row r="' + (ri + 1) + '">' + r.map(function (v, ci) { return '<c r="' + colName(ci) + (ri + 1) + '" t="inlineStr"' + (ri === 0 ? ' s="1"' : '') + '><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>'; }).join('') + '</row>'; }).join('');
+    var cols = '<cols>' + rows[0].map(function (_, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (i === 7 ? 40 : 18) + '" customWidth="1"/>'; }).join('') + '</cols>';
+    var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    return zipStore([
+      ['[Content_Types].xml', X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels', X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', X + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + xmlEsc(sheetName).slice(0, 31) + '" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', X + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+      ['xl/worksheets/sheet1.xml', X + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"' + (rtl ? ' rightToLeft="1"' : '') + '/></sheetViews>' + cols + '<sheetData>' + sd + '</sheetData></worksheet>']
+    ]);
+  }
 
   /* ───── الفني / المشرف: اعتماد الحضور ───── */
   var seen = null, current = null, newSet = {}, recentRows = null, supRows = null, liveInfo = null;
@@ -2581,9 +2693,9 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     if (!current.length) { $('list').innerHTML = '<div class="card muted">' + T('noPending') + '</div>'; return; }
     $('list').innerHTML = current.map(function (r) {
       return '<div class="card case" data-id="' + esc(r.referralId) + '"><h3>' + esc(r.name) + (newSet[r.referralId] ? '<span class="badge">' + T('newBadge') + '</span>' : '') + '</h3>' +
-        '<div class="meta">' + T('lId') + ': <span dir="ltr">' + esc(r.id) + '</span> · ' + T('lAge') + ': ' + esc(r.age) + ' · ' + T('lMobile') + ': <span dir="ltr">' + esc(r.mobile) + '</span><br>' + T('lCenter') + ': ' + esc(r.center) + ' · ' + T('lExam') + ': ' + esc(typeLabel(r.type)) + ' · ' + T('lHosp') + ': ' + esc(r.hospital || '—') + ' · ' + T('lSentAt') + ': ' + esc(r.createdAt) + (r.notes ? '<br>' + T('lNote') + ': ' + esc(r.notes) : '') + '</div>' +
+        '<div class="meta">' + T('lId') + ': <span dir="ltr">' + esc(r.id) + '</span> · ' + T('lAge') + ': ' + esc(r.age) + ' · ' + T('lMobile') + ': <span dir="ltr">' + esc(r.mobile) + '</span><br>' + T('lCenter') + ': ' + esc(r.center) + ' · ' + T('lSentAt') + ': ' + esc(r.createdAt) + (r.notes ? '<br>' + T('lNote') + ': ' + esc(r.notes) : '') + '</div>' +
         '<div class="row" style="margin-top:8px"><div><label class="l">' + T('examDate') + '</label><input type="date" class="d" value="' + today() + '"></div><div><label class="l">' + T('noteOpt') + '</label><input class="n"></div></div>' +
-        '<p><button class="ok" data-act="attended">' + T('approve') + '</button> <button class="bad" data-act="absent">' + T('absent') + '</button></p></div>';
+        '<p><button class="ok" data-act="attended">' + CHECK_IC + T('approve') + '</button></p></div>';
     }).join('');
   }
   $('list').onclick = function (e) {
@@ -2595,6 +2707,9 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       showMsg($('actMsg'), 'ok', T(act === 'attended' ? 'approvedOk' : 'absentOk')); delete newSet[id]; refresh(true);
     }).catch(function (err) { showMsg($('actMsg'), 'err', errText(err)); btns.forEach(function (x) { x.disabled = false; }); });
   };
+
+  function showSupPage(p) { $('navApprove').className = p === 'approve' ? 'on' : ''; $('navManage').className = p === 'manage' ? 'on' : ''; $('pageApprove').classList.toggle('hidden', p !== 'approve'); $('pageManage').classList.toggle('hidden', p !== 'manage'); }
+  $('navApprove').onclick = function () { showSupPage('approve'); }; $('navManage').onclick = function () { showSupPage('manage'); };
 
   /* ───── المشرف: إدارة المراكز واليوزرات ───── */
   var centersCache = null, staffCache = null, lastSecret = null;
@@ -3229,7 +3344,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
         <button type="button" class="mode-btn" id="admin-page-btn-printhub" onclick="switchAdminPage('printhub')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="adminBtnPrintHub">طباعة التقارير</span></button>
         <button type="button" class="mode-btn" id="admin-page-btn-positive" onclick="switchAdminPage('positive')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span id="admin-page-btn-positive-label">سجل الحالات الإيجابية لأورام الثدي</span></button>
         <button type="button" class="mode-btn" id="admin-page-btn-b0" onclick="switchAdminPage('b0')" style="flex:1; min-width:120px; display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span data-i18n="adminBtnB0">حالات B0</span></button>
-        <button type="button" class="mode-btn" id="admin-page-btn-centers" onclick="switchAdminPage('centers')" style="flex:1; min-width:120px">🩺 المراكز الصحية</button>
+        <button type="button" class="mode-btn" id="admin-page-btn-centers" onclick="switchAdminPage('centers')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>المراكز الصحية</button>
         <button type="button" class="mode-btn" id="admin-page-btn-settings" onclick="switchAdminPage('settings')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="adminBtnSettings">الإعدادات</span></button>
       </div>
 
@@ -4127,7 +4242,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.58.2</span>
+  <span id="app-version">الإصدار 8.59.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
