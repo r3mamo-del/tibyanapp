@@ -2053,7 +2053,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 </head>
 <body>
 <!-- ═══ بوابة المراكز الصحية: تُفتح بالرابط ?c=اسم-المركز (للمراكز) أو ?staff (للمشرف والفني). لا يُحمَّل معها أي جزء من راقيب ═══ -->
-<script>(function(){ var de = document.documentElement, q = location.search, m; if ((m = q.match(/[?&]c=([a-z0-9-]{2,31})(&|$)/i))) { de.setAttribute('data-cmode', 'center'); de.setAttribute('data-cslug', m[1].toLowerCase()); de.classList.add('centers-only'); } else if (/[?&]staff(=|&|$)/.test(q)) { de.setAttribute('data-cmode', 'staff'); de.classList.add('centers-only'); } })();</script>
+<script>(function(){ var de = document.documentElement, q = location.search, m; if ((m = q.match(/[?&]c=([a-z0-9-]{2,31})(&|$)/i))) { de.setAttribute('data-cmode', 'center'); de.setAttribute('data-cslug', m[1].toLowerCase()); de.classList.add('centers-only'); } else if (/[?&]staff(=|&|$)/.test(q)) { de.setAttribute('data-cmode', 'staff'); de.classList.add('centers-only'); } else if (/[?&]dash(=|&|$)/.test(q)) { de.setAttribute('data-cmode', 'dash'); de.classList.add('centers-only'); } })();</script>
 <div id="centers-portal"><iframe id="centers-frame" title="بوابة المراكز الصحية"></iframe></div>
 <script type="text/x-template" id="centers-doc">
 <!DOCTYPE html>
@@ -2366,7 +2366,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
     <!-- الفني / المشرف -->
     <div id="techView" class="hidden">
-      <div id="supNav" class="tabs hidden"><button id="navApprove" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="navApprove"></span></button><button id="navPost"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span data-i18n="navPost"></span></button><button id="navDash" class="hidden"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="navDash"></span></button><button id="navExport"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="navExport"></span></button><button id="navManage"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="navManage"></span></button></div>
+      <div id="supNav" class="tabs hidden"><button id="navApprove" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="navApprove"></span></button><button id="navPost"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span data-i18n="navPost"></span></button><button id="navDash"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="navDash"></span></button><button id="navExport"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="navExport"></span></button><button id="navManage"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="navManage"></span></button></div>
       <div id="pageApprove">
         <div id="aPeriod" class="period card"></div>
       <div id="supCard" class="card hidden"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="supTitle"></span></h2>
@@ -2413,6 +2413,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
           <div class="urow"><b data-i18n="staffTitle"></b></div>
           <div class="linkbox"><input id="techLink" readonly dir="ltr"><button class="sm" id="copyTech"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="copyTechLink"></span></button></div>
           <div class="muted" data-i18n="techLinkHint"></div>
+          <label class="l" data-i18n="dashLinkLbl"></label><div class="linkbox"><input id="dashLink" readonly dir="ltr"><button class="sm" id="copyDash"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="copyLink"></span></button></div>
           <div id="staffList"></div>
           <div class="row" style="margin-top:8px"><div><input id="ntU" dir="ltr" data-i18n-ph="newTechPh" autocapitalize="off"></div><div><input id="ntD" data-i18n-ph="dispPh"></div><div><input id="ntP" dir="ltr" data-i18n-ph="pwOptPh"></div><div style="flex:0 0 auto"><button class="sm" id="addTechBtn"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="addTech"></span></button></div></div>
         </div>
@@ -2474,11 +2475,11 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       idOk:'لم تُفحص خلال آخر سنة، يمكن إكمال الإحالة.', idOkOld:'فُحصت سابقًا بتاريخ {d} (قبل أكثر من سنة)، يمكن إكمال الإحالة.', idBlocked:'مرفوض: فُحصت بتاريخ {d} (خلال آخر سنة). لا يمكن إكمال التسجيل.', idPending:'مرفوض: هذه المستفيدة محوّلة مسبقًا وبانتظار الحضور.',
       ageOut:'العمر أقل من 40 أو أكثر من 69: اكتب سبب الإحالة في الملاحظات.', xName:'الاسم', xId:'رقم الهوية', xAge:'العمر', xMobile:'الجوال', xStatus:'الحالة', xExam:'تاريخ الفحص', xSent:'تاريخ الإحالة', xNotes:'الملاحظات', xSheet:'الحالات',
       eNOTES_REQUIRED:'اكتب سبب الإحالة في الملاحظات (العمر خارج 40–69).', eSCREENED_YEAR:'فُحصت خلال آخر سنة، لا يمكن إكمال التسجيل.',
-      cvdTitle:'وضع ألوان آمن لعمى الألوان', back:'رجوع إلى لوحة المشرف', navExport:'تصدير Excel', expTitle:'تصدير بيانات المراكز', expPick:'اختر مركزًا أو أكثر:', expAll:'كل المراكز', expStatus:'الحالة', expStAll:'الكل', expBtn:'تنزيل ملف Excel', expNone:'اختر مركزًا واحدًا على الأقل.', expEmpty:'لا توجد بيانات للمراكز المحددة.', xCenter:'المركز', pAll:'كل الفترات', pWeek:'آخر 7 أيام', pMonth:'هذا الشهر', pLastMonth:'الشهر السابق', pCustom:'فترة محددة', pFrom:'من', pTo:'إلى', pLabel:'الفترة:',
+      cvdTitle:'وضع ألوان آمن لعمى الألوان', back:'رجوع إلى لوحة المشرف', navExport:'تصدير Excel', expTitle:'تصدير بيانات المراكز', expPick:'اختر مركزًا أو أكثر:', expAll:'كل المراكز', expStatus:'الحالة', expStAll:'الكل', expBtn:'تنزيل ملف Excel', expNone:'اختر مركزًا واحدًا على الأقل.', expEmpty:'لا توجد بيانات للمراكز المحددة.', xCenter:'المركز', idAuditNoDate:'مرفوض: مسجّلة في ملف التدقيق (بدون تاريخ فحص). لا يمكن إكمال التسجيل.', auditOff:'(ملف التدقيق غير مفعّل بعد)', pToday:'اليوم (يومي)', subDash:'لوحة مؤشرات المراكز — دخول المشرف', dashLinkLbl:'رابط لوحة المؤشرات (صفحة مستقلة)', dTotalTarget:'إجمالي المستهدف', pAll:'كل الفترات', pWeek:'هذا الأسبوع (من الأحد)', pMonth:'هذا الشهر (من 1)', pLastMonth:'الشهر السابق', pCustom:'فترة محددة', pFrom:'من', pTo:'إلى', pLabel:'الفترة:',
       navPost:'الترحيل للملف الأساسي', navDash:'لوحة المؤشرات', selectAll:'تحديد الكل', resultLbl:'النتيجة', resultNone:'— بدون نتيجة الآن —', saveResult:'حفظ النتيجة', resultSaved:'تم حفظ النتيجة.', posted:'مُرحّلة',
       postTitle:'اعتماد وترحيل الحالات للملف الأساسي', postHint:'الحالات التي حضرت ولها نتيجة تُضاف إلى الملف الأساسي «عفيف (الردود)» بنفس تنسيقه. لا تُضاف حالة مرتين.', postBtn:'اعتماد وترحيل المحدد',
       postCounts:'جاهزة: {r} — بدون نتيجة: {n} — مُرحّلة سابقًا: {p}', postNone:'لا توجد حالات جاهزة للترحيل.', cfmPost:'ترحيل {n} حالة إلى الملف الأساسي؟', postDone:'تم ترحيل {n} حالة.', postSkipped:' وتخطي {n} (مكررة أو غير جاهزة).',
-      dashTitle:'لوحة مؤشرات المراكز', dashNote:'المستهدف من إعدادات البرنامج (مستهدفات عفيف — المراكز). المحقق ≥ 96% (نفس معيار البرنامج).', dTarget:'المستهدف', dRefs:'الإحالات', dExam:'المفحوصات', dAch:'الإنجاز', dMet:'تحقق ✓', dNear:'قريب', dNotMet:'لم يتحقق', dNoTarget:'لا يوجد مستهدف', dTotal:'الإجمالي', dPending:'بانتظار الحضور',
+      dashTitle:'لوحة مؤشرات المراكز', dashNote:'المستهدف من إعدادات البرنامج (مستهدفات عفيف — المراكز). المحقق: 96% فأكثر (نفس معيار البرنامج).', dTarget:'المستهدف', dRefs:'الإحالات', dExam:'المفحوصات', dAch:'الإنجاز', dMet:'تحقق ✓', dNear:'قريب', dNotMet:'لم يتحقق', dNoTarget:'لا يوجد مستهدف', dTotal:'الإجمالي', dPending:'بانتظار الحضور',
       eBAD_RESULT:'خيار النتيجة غير صحيح.', eNOT_ATTENDED:'يجب اعتماد الحضور أولًا.', eALREADY_POSTED:'تم ترحيل هذه الحالة للملف الأساسي، لا يمكن تعديل نتيجتها.', eMAIN_UNREACHABLE:'تعذّر الوصول إلى الملف المرجعي الأساسي. حاول لاحقًا أو تواصل مع المشرف.', xResult:'النتيجة',
       pageTitle:'راقيب — بوابة المراكز الصحية', logo:'EN'
     },
@@ -2514,11 +2515,11 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       idOk:'Not screened in the last year. You can complete the referral.', idOkOld:'Screened on {d} (more than a year ago). You can complete the referral.', idBlocked:'Rejected: screened on {d} (within the last year). Registration cannot be completed.', idPending:'Rejected: this beneficiary is already referred and awaiting attendance.',
       ageOut:'Age is under 40 or over 69: write the referral reason in the notes.', xName:'Name', xId:'National ID', xAge:'Age', xMobile:'Mobile', xStatus:'Status', xExam:'Exam date', xSent:'Referral date', xNotes:'Notes', xSheet:'Cases',
       eNOTES_REQUIRED:'Write the referral reason in the notes (age outside 40–69).', eSCREENED_YEAR:'Screened within the last year. Registration cannot be completed.',
-      cvdTitle:'Color-blind safe mode', back:'Back to supervisor panel', navExport:'Export Excel', expTitle:'Export centers data', expPick:'Select one or more centers:', expAll:'All centers', expStatus:'Status', expStAll:'All', expBtn:'Download Excel file', expNone:'Select at least one center.', expEmpty:'No data for the selected centers.', xCenter:'Center', pAll:'All periods', pWeek:'Last 7 days', pMonth:'This month', pLastMonth:'Last month', pCustom:'Custom range', pFrom:'From', pTo:'To', pLabel:'Period:',
+      cvdTitle:'Color-blind safe mode', back:'Back to supervisor panel', navExport:'Export Excel', expTitle:'Export centers data', expPick:'Select one or more centers:', expAll:'All centers', expStatus:'Status', expStAll:'All', expBtn:'Download Excel file', expNone:'Select at least one center.', expEmpty:'No data for the selected centers.', xCenter:'Center', idAuditNoDate:'Rejected: found in the audit file (no exam date). Registration cannot be completed.', auditOff:'(audit file not enabled yet)', pToday:'Today (daily)', subDash:'Centers dashboard — supervisor sign-in', dashLinkLbl:'Dashboard link (standalone page)', dTotalTarget:'Total target', pAll:'All periods', pWeek:'This week (from Sunday)', pMonth:'This month (from the 1st)', pLastMonth:'Last month', pCustom:'Custom range', pFrom:'From', pTo:'To', pLabel:'Period:',
       navPost:'Post to main file', navDash:'Dashboard', selectAll:'Select all', resultLbl:'Result', resultNone:'— No result yet —', saveResult:'Save result', resultSaved:'Result saved.', posted:'Posted',
       postTitle:'Approve & post cases to the main file', postHint:'Attended cases that have a result are added to the main file "Afif (Responses)" in its own format. A case is never added twice.', postBtn:'Approve & post selected',
       postCounts:'Ready: {r} — No result: {n} — Already posted: {p}', postNone:'No cases ready to post.', cfmPost:'Post {n} case(s) to the main file?', postDone:'{n} case(s) posted.', postSkipped:' and {n} skipped (duplicate or not ready).',
-      dashTitle:'Centers dashboard', dashNote:'Targets come from the app settings (Afif targets — centers). Achieved ≥ 96% (same rule as the app).', dTarget:'Target', dRefs:'Referrals', dExam:'Examined', dAch:'Achievement', dMet:'Achieved ✓', dNear:'Close', dNotMet:'Not achieved', dNoTarget:'No target set', dTotal:'Total', dPending:'Awaiting attendance',
+      dashTitle:'Centers dashboard', dashNote:'Targets come from the app settings (Afif targets — centers). Achieved: 96% or more (same rule as the app).', dTarget:'Target', dRefs:'Referrals', dExam:'Examined', dAch:'Achievement', dMet:'Achieved ✓', dNear:'Close', dNotMet:'Not achieved', dNoTarget:'No target set', dTotal:'Total', dPending:'Awaiting attendance',
       eBAD_RESULT:'Invalid result option.', eNOT_ATTENDED:'Approve attendance first.', eALREADY_POSTED:'This case was already posted to the main file; its result can no longer be edited.', eMAIN_UNREACHABLE:'Could not reach the main reference file. Try again later or contact the supervisor.', xResult:'Result',
       pageTitle:'Raqeeb — Health Centers Portal', logo:'عربي'
     }
@@ -2573,7 +2574,8 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   function isoD(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function rangeOf(key) {
     var n = new Date(), t = isoD(n);
-    if (key === 'week') { var w = new Date(n); w.setDate(w.getDate() - 6); return [isoD(w), t]; }
+    if (key === 'today') return [t, t];
+    if (key === 'week') { var w = new Date(n); w.setDate(w.getDate() - w.getDay()); return [isoD(w), t]; }
     if (key === 'month') return [isoD(new Date(n.getFullYear(), n.getMonth(), 1)), t];
     if (key === 'lastMonth') return [isoD(new Date(n.getFullYear(), n.getMonth() - 1, 1)), isoD(new Date(n.getFullYear(), n.getMonth(), 0))];
     return ['', ''];
@@ -2585,7 +2587,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   }
   function renderPeriod(id) {
     var st = PERIODS[id], el = $(id); if (!el) return;
-    var lab = { all: 'pAll', week: 'pWeek', month: 'pMonth', lastMonth: 'pLastMonth', custom: 'pCustom' };
+    var lab = { today: 'pToday', all: 'pAll', week: 'pWeek', month: 'pMonth', lastMonth: 'pLastMonth', custom: 'pCustom' };
     el.innerHTML = '<span class="pl">' + T('pLabel') + '</span><select class="pSel">' + st.keys.map(function (k) { return '<option value="' + k + '"' + (k === st.key ? ' selected' : '') + '>' + T(lab[k]) + '</option>'; }).join('') + '</select>' +
       '<span class="cust' + (st.key === 'custom' ? '' : ' hidden') + '" style="display:contents"><span class="pl">' + T('pFrom') + '</span><input type="date" class="pFrom" value="' + st.from + '"><span class="pl">' + T('pTo') + '</span><input type="date" class="pTo" value="' + st.to + '"></span>';
     el.querySelector('.pSel').onchange = function () { st.key = this.value; if (st.key !== 'custom') { var r = rangeOf(st.key); st.from = r[0]; st.to = r[1]; } renderPeriod(id); st.on && st.on(); };
@@ -2621,12 +2623,13 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   var subKey = '', subText = null;
   function setSubKey(k) { subKey = k; if (k) $('lsub').textContent = T(k); }
   function setSubText(t) { subKey = ''; subText = t; $('lsub').textContent = t; }
+  if (MODE === 'dash') { /* لا شيء: يُعرض نص الدخول في startLogin */ }
   if (MODE === 'center') {
     setSubText('…');
     call('publicCenter', SLUG).then(function (c) { setSubText(c.name); $('lcard').classList.remove('hidden'); })
       .catch(function (e) { setSubText(''); if (/NOT_FOUND/.test(String(e.message))) $('linvalid').classList.remove('hidden'); else { $('lcard').classList.remove('hidden'); $('lerr').textContent = errText(e); } });
   }
-  function startLogin() { if (MODE !== 'center') { setSubKey(EMBED ? 'subEmbed' : 'subStaff'); $('lcard').classList.remove('hidden'); } }
+  function startLogin() { if (MODE !== 'center') { setSubKey(EMBED ? 'subEmbed' : (MODE === 'dash' ? 'subDash' : 'subStaff')); $('lcard').classList.remove('hidden'); } }
 
   function doLogin() {
     var b = $('loginBtn'); b.disabled = true; $('lerr').textContent = '';
@@ -2634,6 +2637,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     call('apiLogin', UN, $('p').value, MODE === 'center' ? SLUG : '').then(function (info) {
       if (MODE === 'center' && info.role !== 'center') throw new Error('AUTH');
       if (MODE === 'staff' && info.role === 'center') throw new Error('AUTH');
+      if (MODE === 'dash' && info.role !== 'supervisor') throw new Error('AUTH');
       if (EMBED && info.role === 'supervisor') { try { localStorage.setItem(CRED_KEY, JSON.stringify({ u: UN, p: $('p').value })); } catch (e) {} }
       $('p').value = ''; saveSession(info); enter(info);
     }).catch(function (e) { $('lerr').textContent = errText(e); }).then(function () { b.disabled = false; });
@@ -2657,8 +2661,8 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); }
     else {
       $('techView').classList.remove('hidden');
-      if (info.role === 'supervisor') { $('supCard').classList.remove('hidden'); $('supNav').classList.remove('hidden'); loadCenters(); loadStaff(); showSupPage(START || 'approve'); }
-      refresh(true); setInterval(function () { refresh(false); }, 30000);
+      if (info.role === 'supervisor') { $('supCard').classList.remove('hidden'); $('supNav').classList.remove('hidden'); loadCenters(); loadStaff(); showSupPage(MODE === 'dash' ? 'dash' : (START || 'approve')); if (MODE === 'dash') { $('supNav').classList.add('hidden'); $('supCard').classList.add('hidden'); } }
+      if (MODE !== 'dash') { refresh(true); setInterval(function () { refresh(false); }, 30000); }
     }
   }
 
@@ -2676,8 +2680,10 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   function showIdResult(r) {
     idBlocked = !!(r.blocked || r.pending);
     if (r.pending) showMsg($('idMsg'), 'err', T('idPending'));
+    else if (r.inAudit && !r.date) showMsg($('idMsg'), 'err', T('idAuditNoDate'));
     else if (r.blocked) showMsg($('idMsg'), 'err', T('idBlocked', { d: r.date }));
     else if (r.screened) showMsg($('idMsg'), 'info', T('idOkOld', { d: r.date }));
+    else if (r.auditChecked === false) showMsg($('idMsg'), 'info', T('idOk') + ' ' + T('auditOff'));
     else showMsg($('idMsg'), 'ok', T('idOk'));
     $('submitBtn').disabled = idBlocked;
   }
@@ -2708,6 +2714,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     $('checkBtn').disabled = true;
     call('centerCheckId', TOKEN(), $('c_id').value).then(function (r) {
       if (r.pending) showMsg($('checkMsg'), 'err', T('idPending'));
+      else if (r.inAudit && !r.date) showMsg($('checkMsg'), 'err', T('idAuditNoDate'));
       else if (r.blocked) showMsg($('checkMsg'), 'err', T('idBlocked', { d: r.date }));
       else if (r.screened) showMsg($('checkMsg'), 'info', T('idOkOld', { d: r.date }));
       else showMsg($('checkMsg'), 'ok', T('noScreened'));
@@ -2835,12 +2842,12 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
   var SUP_PAGES = [['approve', 'navApprove', 'pageApprove'], ['post', 'navPost', 'pagePost'], ['dash', 'navDash', 'pageDash'], ['export', 'navExport', 'pageExport'], ['manage', 'navManage', 'pageManage']];
   function showSupPage(p) {
-    SUP_PAGES.forEach(function (x) { $(x[1]).className = (p === x[0] ? 'on' : '') + (x[0] === 'dash' && !EMBED ? ' hidden' : ''); $(x[2]).classList.toggle('hidden', p !== x[0]); });
+    SUP_PAGES.forEach(function (x) { $(x[1]).className = (p === x[0] ? 'on' : '') + ''; $(x[2]).classList.toggle('hidden', p !== x[0]); });
     if (p === 'export') renderExpList(); if (p === 'post') loadPost(); if (p === 'dash') loadDash();
   }
   window.__goPage = showSupPage;
   SUP_PAGES.forEach(function (x) { $(x[1]).onclick = function () { showSupPage(x[0]); }; });
-  if (!EMBED) $('navDash').classList.add('hidden');
+
 
   /* الترحيل إلى الملف الأساسي */
   var postData = null;
@@ -2871,6 +2878,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     var k = targetKeyFor(name); if (!k || !dashTargets || !dashTargets[k]) return 0;
     var t = dashTargets[k], st = PERIODS.dPeriod, p = pv('dPeriod');
     var oct = p[0] && p[1] && p[0].slice(5, 7) === '10' && p[1].slice(5, 7) === '10' && p[0].slice(0, 4) === p[1].slice(0, 4);
+    if (st.key === 'today') { var wk = (oct && t.octoberWeekly) || t.weekly || 0; return wk ? Math.ceil(wk / 7) : Math.ceil(((oct && t.october) || t.monthly || 0) / 30); }
     if (st.key === 'week') return (oct && t.octoberWeekly) || t.weekly || 0;
     var m = (oct && t.october) || t.monthly || 0;
     if (st.key === 'custom' && p[0] && p[1]) { var days = Math.round((new Date(p[1]) - new Date(p[0])) / 86400000) + 1; return Math.ceil(m * days / 30); }
@@ -2884,17 +2892,21 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   function renderDash() {
     if (!dashRows) return;
     $('dashNote').textContent = T('dashNote');
-    var tr = 0, te = 0, tp = 0;
+    var tr = 0, te = 0, tp = 0, tt = 0, tx = 0;
     var cards = dashRows.map(function (r) {
       tr += r.referred; te += r.examined; tp += r.pending;
-      var tgt = targetFor(r.name), pct = tgt > 0 ? Math.round(r.examined / tgt * 100) : null;
+      var tgt = targetFor(r.name); if (tgt) { tt += tgt; tx += r.examined; }
+      var pct = tgt > 0 ? Math.round(r.examined / tgt * 100) : null;
       var col = pct === null ? 'var(--muted)' : (pct >= 96 ? '#15803D' : (pct >= 85 ? '#B45309' : '#C81E1E'));
       var lbl = pct === null ? T('dNoTarget') : (pct >= 96 ? T('dMet') : (pct >= 85 ? T('dNear') : T('dNotMet')));
       return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>' + esc(r.name) + '</b><span class="pill" style="background:' + col + '">' + lbl + '</span></div>' +
         '<div class="dnums" style="margin-top:8px"><span>' + T('dRefs') + ' <b>' + r.referred + '</b></span><span>' + T('dExam') + ' <b>' + r.examined + '</b></span><span>' + T('dPending') + ' <b>' + r.pending + '</b></span><span>' + T('dTarget') + ' <b>' + (tgt || '—') + '</b></span></div>' +
         '<div class="bar2"><i style="width:' + Math.min(pct || 0, 100) + '%;background:' + col + '"></i></div><div style="font-weight:800;color:' + col + '">' + (pct === null ? '—' : T('dAch') + ': ' + pct + '%') + '</div></div>';
     }).join('');
-    $('dashBody').innerHTML = '<div class="card" style="background:var(--bg)"><b>' + T('dTotal') + '</b><div class="dnums" style="margin-top:6px"><span>' + T('dRefs') + ' <b>' + tr + '</b></span><span>' + T('dExam') + ' <b>' + te + '</b></span><span>' + T('dPending') + ' <b>' + tp + '</b></span></div></div>' + (cards || '<p class="muted">' + T('noCenters') + '</p>');
+    var tp2 = tt > 0 ? Math.round(tx / tt * 100) : null, tcol = tp2 === null ? 'var(--muted)' : (tp2 >= 96 ? '#15803D' : (tp2 >= 85 ? '#B45309' : '#C81E1E'));
+    $('dashBody').innerHTML = '<div class="card" style="background:var(--bg)"><div style="display:flex;justify-content:space-between;align-items:center"><b>' + T('dTotal') + '</b>' + (tp2 === null ? '' : '<span class="pill" style="background:' + tcol + '">' + (tp2 >= 96 ? T('dMet') : (tp2 >= 85 ? T('dNear') : T('dNotMet'))) + '</span>') + '</div>' +
+      '<div class="dnums" style="margin-top:6px"><span>' + T('dRefs') + ' <b>' + tr + '</b></span><span>' + T('dExam') + ' <b>' + te + '</b></span><span>' + T('dPending') + ' <b>' + tp + '</b></span><span>' + T('dTotalTarget') + ' <b>' + (tt || '—') + '</b></span></div>' +
+      (tp2 === null ? '' : '<div class="bar2"><i style="width:' + Math.min(tp2, 100) + '%;background:' + tcol + '"></i></div><div style="font-weight:800;color:' + tcol + '">' + T('dAch') + ': ' + tp2 + '%</div>') + '</div>' + (cards || '<p class="muted">' + T('noCenters') + '</p>');
   }
 
   /* تصدير Excel: مركز واحد أو أكثر */
@@ -2924,6 +2936,8 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   $('newSlug').oninput = function () { $('slugPreview').textContent = centerLink(this.value.trim().toLowerCase() || '…'); };
   $('slugPreview').textContent = centerLink('…');
   $('techLink').value = baseUrl() + '?staff';
+  $('dashLink').value = baseUrl() + '?dash';
+  $('copyDash').onclick = function () { var b = this; copyText($('dashLink').value).then(function () { b.textContent = T('copied'); setTimeout(function () { b.textContent = T('copyLink'); }, 1500); }); };
   $('copyTech').onclick = function () { var b = this; copyText($('techLink').value).then(function () { b.textContent = T('copied'); setTimeout(function () { b.textContent = T('copyTechLink'); }, 1500); }); };
   function showSecret(lines, copyFn) {
     lastSecret = { lines: lines, copyFn: copyFn };
@@ -3011,7 +3025,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   makePeriod('cPeriod', ['all', 'week', 'month', 'lastMonth', 'custom'], 'all', function () { mineRows = null; refreshStats(); if (!$('paneMine').classList.contains('hidden')) loadMine(); });
   makePeriod('aPeriod', ['all', 'week', 'month', 'lastMonth', 'custom'], 'all', function () { refresh(true); });
   makePeriod('ePeriod', ['all', 'week', 'month', 'lastMonth', 'custom'], 'all', null);
-  makePeriod('dPeriod', ['week', 'month', 'lastMonth', 'custom'], 'month', function () { loadDash(); });
+  makePeriod('dPeriod', ['today', 'week', 'month', 'lastMonth', 'custom'], 'month', function () { loadDash(); });
 
   /* ───── في لوحة المشرف: دخول مباشر بالبيانات المحفوظة على الجهاز ───── */
   function autoLogin() {
@@ -3043,7 +3057,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   }
   applyStatic(); applyLook(); startLogin();
   if (EMBED && !(session && session.token)) autoLogin();
-  if (session && session.token && ((MODE === 'center' && session.role === 'center') || (MODE === 'staff' && session.role !== 'center'))) enter(session);
+  if (session && session.token && ((MODE === 'center' && session.role === 'center') || (MODE === 'staff' && session.role !== 'center') || (MODE === 'dash' && session.role === 'supervisor'))) enter(session);
 })();
 <\/script></body></html>
 
@@ -4460,7 +4474,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.61.0</span>
+  <span id="app-version">الإصدار 8.62.2</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
