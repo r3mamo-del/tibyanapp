@@ -2208,6 +2208,32 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   .tools button, .bar .tools button { padding:6px 11px; font-size:13px; border-radius:10px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#EDEFF5; box-shadow:none; }
   .bar .tools { position:static; } .bar .tools button { background:var(--surface); border:1.5px solid var(--border); color:var(--label); }
   #cvdBtn.on, .tools button.on { outline:2px solid var(--gold); }
+
+  /* ═══ هيدر وخلفية البرنامج الرئيسي ═══ */
+  header#appHdr { position:sticky; top:0; z-index:5; background:var(--surface-glass); border-bottom:1px solid var(--border); box-shadow:var(--shadow-sm); padding:8px 12px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  header#appHdr::after { content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:linear-gradient(90deg,var(--accent2),var(--gold),var(--accent2)); opacity:.6; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; color:var(--accent); }
+  .logo img { height:34px; width:auto; flex-shrink:0; }
+  .hdr-radar { width:26px; height:26px; flex-shrink:0; } .hdr-radar svg { width:100%; height:100%; }
+  .hdr-radar-sweep { transform-origin:20px 20px; animation:hdr-sweep 5s linear infinite; } .hdr-radar-blip { animation:hdr-blip 5s linear infinite; }
+  @keyframes hdr-sweep { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+  @keyframes hdr-blip { 0%,72% { opacity:0; } 76% { opacity:1; } 88% { opacity:1; } 92%,100% { opacity:0; } }
+  .logo-img-wrap { position:relative; display:inline-flex; overflow:hidden; border-radius:6px; flex-shrink:0; }
+  .logo-img-wrap::after { content:''; position:absolute; top:0; left:-150%; width:55%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.65),transparent); transform:skewX(-20deg); animation:logoShine 6s ease-in-out infinite; }
+  @keyframes logoShine { 0%,55% { left:-150%; } 85%,100% { left:150%; } }
+  .logo-text { display:flex; flex-direction:column; line-height:1.25; } .logo-text .org { font-size:12px; font-weight:600; color:var(--muted); }
+  .logo-logout-btn { width:26px; height:26px; padding:0; border-radius:50%; flex-shrink:0; background:var(--accentSoft); border:1px solid var(--border); color:var(--muted); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:none; }
+  .logo-logout-btn:hover { background:var(--dangerBg); color:var(--danger); border-color:var(--danger); transform:none; box-shadow:none; }
+  .logo-logout-btn svg { width:13px; height:13px; }
+  .hdr-tools { display:flex; align-items:center; gap:6px; } .hdr-grp { display:flex; gap:6px; }
+  .icon-btn { width:34px; height:34px; padding:0; border-radius:50%; flex:none; cursor:pointer; background:var(--accentSoft); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px; font-weight:800; font-family:inherit; box-shadow:none; }
+  .icon-btn:hover { color:var(--gold); transform:none; box-shadow:none; } .icon-btn svg { width:16px; height:16px; } .icon-btn.on { background:var(--gold); border-color:var(--gold); color:#241d08; }
+  header#appHdr .tabs { background:none; border:none; padding:0; box-shadow:none; border-radius:0; margin:0; }
+  html[dir=ltr] #backBtn svg { transform:scaleX(-1); }
+  body::before, body::after { content:''; position:fixed; background-image:var(--wm-logo); background-repeat:no-repeat; background-size:contain; opacity:.05; pointer-events:none; z-index:0; }
+  body::before { width:480px; height:404px; bottom:-70px; left:-90px; } body::after { width:260px; height:219px; top:-30px; right:-50px; transform:rotate(12deg); }
+  .wrap, header#appHdr { position:relative; z-index:1; } header#appHdr { position:sticky; }
+  .chk { display:flex; align-items:center; gap:8px; padding:9px 12px; border:1px solid var(--border); border-radius:12px; margin:6px 0; background:var(--bg); cursor:pointer; } .chk input[type=checkbox] { width:20px; height:20px; flex:none; margin:0; padding:0; accent-color:var(--accent); } .chk span, .chk b { flex:1; }
   svg.ic { vertical-align:-3px; margin-inline-end:5px; flex:none; }
   .lfoot { text-align:center; font-size:11px; color:rgba(160,168,196,.6); margin-top:14px; }
   /* ── الصفحات الداخلية: نفس مكوّنات البرنامج (header / card / btn / mode-btn / input) ── */
@@ -2285,8 +2311,19 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
 <!-- ═══ التطبيق بعد الدخول ═══ -->
 <div id="app" class="hidden">
-  <div class="bar"><div><b id="barTitle"></b><small id="barSub"></small></div>
-    <div><span class="tools standalone-only"><button id="langBtn">EN</button><button id="themeBtn">🌙</button><button id="cvdBtn" title="Color-blind mode">◐</button></span> <button id="pwBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3"/></svg><span data-i18n="changePw"></span></button> <button id="logoutBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span data-i18n="signOut"></span></button></div></div>
+  <header id="appHdr">
+    <div class="logo">
+      <span class="hdr-radar" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="var(--gold)" stroke-width="1" opacity=".35"/><circle cx="20" cy="20" r="12" stroke="var(--gold)" stroke-width="1" opacity=".45"/><g class="hdr-radar-sweep"><path d="M20 20 L20 2 A18 18 0 0 1 34 10 Z" fill="url(#hdrSweepGrad)"/></g><defs><linearGradient id="hdrSweepGrad" x1="20" y1="2" x2="34" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="var(--gold)" stop-opacity="0"/><stop offset="1" stop-color="var(--gold)" stop-opacity=".55"/></linearGradient></defs><circle class="hdr-radar-blip" cx="27" cy="12" r="2" fill="#E8467C"/></svg></span>
+      <span class="logo-img-wrap"><img id="hdrLogo" alt="" class="hidden"></span>
+      <div class="logo-text"><span>Screening 2care</span><span class="org" id="barTitle"></span><span class="org" id="barSub" style="opacity:.8"></span></div>
+      <button type="button" class="logo-logout-btn" id="logoutBtn" data-i18n-title="signOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+    </div>
+    <div class="tabs hdr-tools">
+      <button type="button" id="backBtn" class="icon-btn hidden" data-i18n-title="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <span class="standalone-only hdr-grp"><button type="button" id="langBtn" class="icon-btn">EN</button><button type="button" id="themeBtn" class="icon-btn" style="font-size:15px"></button><button type="button" id="cvdBtn" class="icon-btn" data-i18n-title="cvdTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+      <button type="button" id="pwBtn" class="icon-btn" data-i18n-title="changePw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3"/></svg></button>
+    </div>
+  </header>
   <div class="wrap">
 
     <!-- المركز -->
@@ -2323,7 +2360,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
     <!-- الفني / المشرف -->
     <div id="techView" class="hidden">
-      <div id="supNav" class="tabs hidden"><button id="navApprove" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="navApprove"></span></button><button id="navManage"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="navManage"></span></button></div>
+      <div id="supNav" class="tabs hidden"><button id="navApprove" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="navApprove"></span></button><button id="navExport"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="navExport"></span></button><button id="navManage"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="navManage"></span></button></div>
       <div id="pageApprove">
       <div id="supCard" class="card hidden"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="supTitle"></span></h2>
         <table><thead><tr><th data-i18n="thCenter"></th><th data-i18n="thSent"></th><th data-i18n="thAtt"></th><th data-i18n="thAbs"></th><th data-i18n="thPend"></th></tr></thead><tbody id="supBody"></tbody></table></div>
@@ -2333,6 +2370,16 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       <div id="list"></div>
       <div class="card"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="recentTitle"></span></h2><table><tbody id="recent"></tbody></table></div>
       </div>
+      <div id="pageExport" class="hidden"><div class="card">
+        <h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="expTitle"></span></h2>
+        <p class="muted" data-i18n="expPick"></p>
+        <label class="chk"><input type="checkbox" id="expAll"> <b data-i18n="expAll"></b></label>
+        <div id="expList"></div>
+        <label class="l" for="expStatus" data-i18n="expStatus"></label>
+        <select id="expStatus"><option value="all" data-i18n="expStAll"></option><option value="attended" data-i18n="stAttended"></option><option value="pending" data-i18n="stPending"></option></select>
+        <div id="expMsg" class="msg hidden"></div>
+        <p><button id="expBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="expBtn"></span></button></p>
+      </div></div>
       <div id="pageManage" class="hidden">
 <div id="manageCard" class="card">
         <h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="manageTitle"></span></h2>
@@ -2405,7 +2452,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       idOk:'لم تُفحص خلال آخر سنة، يمكن إكمال الإحالة.', idOkOld:'فُحصت سابقًا بتاريخ {d} (قبل أكثر من سنة)، يمكن إكمال الإحالة.', idBlocked:'مرفوض: فُحصت بتاريخ {d} (خلال آخر سنة). لا يمكن إكمال التسجيل.', idPending:'مرفوض: هذه المستفيدة محوّلة مسبقًا وبانتظار الحضور.',
       ageOut:'العمر أقل من 40 أو أكثر من 69: اكتب سبب الإحالة في الملاحظات.', xName:'الاسم', xId:'رقم الهوية', xAge:'العمر', xMobile:'الجوال', xStatus:'الحالة', xExam:'تاريخ الفحص', xSent:'تاريخ الإحالة', xNotes:'الملاحظات', xSheet:'الحالات',
       eNOTES_REQUIRED:'اكتب سبب الإحالة في الملاحظات (العمر خارج 40–69).', eSCREENED_YEAR:'فُحصت خلال آخر سنة، لا يمكن إكمال التسجيل.',
-      pageTitle:'راقيب — بوابة المراكز الصحية', logo:'EN'
+      cvdTitle:'وضع ألوان آمن لعمى الألوان', back:'رجوع إلى لوحة المشرف', navExport:'تصدير Excel', expTitle:'تصدير بيانات المراكز', expPick:'اختر مركزًا أو أكثر:', expAll:'كل المراكز', expStatus:'الحالة', expStAll:'الكل', expBtn:'تنزيل ملف Excel', expNone:'اختر مركزًا واحدًا على الأقل.', expEmpty:'لا توجد بيانات للمراكز المحددة.', xCenter:'المركز', pageTitle:'راقيب — بوابة المراكز الصحية', logo:'EN'
     },
     en: {
       username:'Username', password:'Password', signIn:'Sign in', confidential:'Beneficiary data is confidential',
@@ -2439,7 +2486,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       idOk:'Not screened in the last year. You can complete the referral.', idOkOld:'Screened on {d} (more than a year ago). You can complete the referral.', idBlocked:'Rejected: screened on {d} (within the last year). Registration cannot be completed.', idPending:'Rejected: this beneficiary is already referred and awaiting attendance.',
       ageOut:'Age is under 40 or over 69: write the referral reason in the notes.', xName:'Name', xId:'National ID', xAge:'Age', xMobile:'Mobile', xStatus:'Status', xExam:'Exam date', xSent:'Referral date', xNotes:'Notes', xSheet:'Cases',
       eNOTES_REQUIRED:'Write the referral reason in the notes (age outside 40–69).', eSCREENED_YEAR:'Screened within the last year. Registration cannot be completed.',
-      pageTitle:'Raqeeb — Health Centers Portal', logo:'عربي'
+      cvdTitle:'Color-blind safe mode', back:'Back to supervisor panel', navExport:'Export Excel', expTitle:'Export centers data', expPick:'Select one or more centers:', expAll:'All centers', expStatus:'Status', expStAll:'All', expBtn:'Download Excel file', expNone:'Select at least one center.', expEmpty:'No data for the selected centers.', xCenter:'Center', pageTitle:'Raqeeb — Health Centers Portal', logo:'عربي'
     }
   };
   var LANG = 'ar';
@@ -2453,6 +2500,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     var theme = root.getAttribute('data-theme') || 'dark';
     ['langBtn', 'langBtn2'].forEach(function (i) { if ($(i)) $(i).textContent = T('logo'); });
     ['themeBtn', 'themeBtn2'].forEach(function (i) { if ($(i)) $(i).textContent = THEME_ICON[theme] || '🌙'; });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { el.title = T(el.getAttribute('data-i18n-title')); el.setAttribute('aria-label', el.title); });
     ['cvdBtn', 'cvdBtn2'].forEach(function (i) { if ($(i)) $(i).classList.toggle('on', root.getAttribute('data-cvd') === 'on'); });
   }
   function syncFromParent() {
@@ -2479,7 +2527,10 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   function toggleCvd() { var on = root.getAttribute('data-cvd') === 'on'; if (on) root.removeAttribute('data-cvd'); else root.setAttribute('data-cvd', 'on'); ls('raqeeb_portal_cvd', on ? 'off' : 'on'); applyLook(); }
 
   /* شعار البرنامج من الصفحة الرئيسية (إن وُجد) */
-  try { var im = parent.document.querySelector('#gateway-screen img'); if (im && im.src) { $('logo').src = im.src; $('logo').classList.remove('hidden'); $('mark').classList.add('hidden'); } } catch (e) {}
+  try { var im = parent.document.querySelector('#gateway-screen img') || parent.document.querySelector('#app-main-header .logo-img-wrap img');
+    if (im && im.src) { $('logo').src = im.src; $('logo').classList.remove('hidden'); $('mark').classList.add('hidden'); $('hdrLogo').src = im.src; $('hdrLogo').classList.remove('hidden'); }
+    var wm = parent.getComputedStyle(parent.document.documentElement).getPropertyValue('--wm-logo'); if (wm) root.style.setProperty('--wm-logo', wm); } catch (e) {}
+  if (EMBED) root.classList.add('emb');
 
   function call(fn) {
     var args = Array.prototype.slice.call(arguments, 1);
@@ -2648,7 +2699,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   function colName(i) { return String.fromCharCode(65 + i); }
   function makeXlsx(sheetName, rows, rtl) {
     var sd = rows.map(function (r, ri) { return '<row r="' + (ri + 1) + '">' + r.map(function (v, ci) { return '<c r="' + colName(ci) + (ri + 1) + '" t="inlineStr"' + (ri === 0 ? ' s="1"' : '') + '><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>'; }).join('') + '</row>'; }).join('');
-    var cols = '<cols>' + rows[0].map(function (_, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (i === 7 ? 40 : 18) + '" customWidth="1"/>'; }).join('') + '</cols>';
+    var cols = '<cols>' + rows[0].map(function (_, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (i === rows[0].length - 1 ? 40 : 18) + '" customWidth="1"/>'; }).join('') + '</cols>';
     var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
     return zipStore([
       ['[Content_Types].xml', X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
@@ -2708,8 +2759,33 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     }).catch(function (err) { showMsg($('actMsg'), 'err', errText(err)); btns.forEach(function (x) { x.disabled = false; }); });
   };
 
-  function showSupPage(p) { $('navApprove').className = p === 'approve' ? 'on' : ''; $('navManage').className = p === 'manage' ? 'on' : ''; $('pageApprove').classList.toggle('hidden', p !== 'approve'); $('pageManage').classList.toggle('hidden', p !== 'manage'); }
-  $('navApprove').onclick = function () { showSupPage('approve'); }; $('navManage').onclick = function () { showSupPage('manage'); };
+  function showSupPage(p) {
+    [['approve', 'navApprove', 'pageApprove'], ['export', 'navExport', 'pageExport'], ['manage', 'navManage', 'pageManage']].forEach(function (x) { $(x[1]).className = p === x[0] ? 'on' : ''; $(x[2]).classList.toggle('hidden', p !== x[0]); });
+    if (p === 'export') renderExpList();
+  }
+  $('navApprove').onclick = function () { showSupPage('approve'); }; $('navManage').onclick = function () { showSupPage('manage'); }; $('navExport').onclick = function () { showSupPage('export'); };
+
+  /* تصدير Excel: مركز واحد أو أكثر */
+  function renderExpList() {
+    if (!centersCache) { call('supervisorCenters', TOKEN()).then(function (rows) { centersCache = rows; renderExpList(); }).catch(function () {}); return; }
+    var keep = {}; document.querySelectorAll('.expc:checked').forEach(function (c) { keep[c.value] = true; });
+    $('expList').innerHTML = centersCache.map(function (c) { return '<label class="chk"><input type="checkbox" class="expc" value="' + esc(c.centerId) + '"' + (keep[c.centerId] ? ' checked' : '') + '> <span>' + esc(c.name) + '</span></label>'; }).join('');
+  }
+  $('expAll').onchange = function () { var on = this.checked; document.querySelectorAll('.expc').forEach(function (c) { c.checked = on; }); };
+  $('expBtn').onclick = function () {
+    var ids = []; document.querySelectorAll('.expc:checked').forEach(function (c) { ids.push(c.value); });
+    if (!ids.length) return showMsg($('expMsg'), 'err', T('expNone'));
+    $('expBtn').disabled = true;
+    call('supervisorExport', TOKEN(), ids, $('expStatus').value).then(function (rows) {
+      if (!rows.length) return showMsg($('expMsg'), 'info', T('expEmpty'));
+      var head = [T('xCenter'), T('xName'), T('xId'), T('xAge'), T('xMobile'), T('xStatus'), T('xExam'), T('xSent'), T('xNotes')];
+      var data = [head].concat(rows.map(function (r) { return [r.center, r.name, r.id, r.age, r.mobile, stLabel(r.status), r.examDate || '', r.createdAt || '', r.notes || '']; }));
+      var blob = makeXlsx(T('xSheet'), data, LANG === 'ar');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'centers_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      showMsg($('expMsg'), 'ok', rows.length + ' ✓');
+    }).catch(function (e) { showMsg($('expMsg'), 'err', errText(e)); }).then(function () { $('expBtn').disabled = false; });
+  };
 
   /* ───── المشرف: إدارة المراكز واليوزرات ───── */
   var centersCache = null, staffCache = null, lastSecret = null;
@@ -2812,7 +2888,11 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   /* ───── التهيئة: اللغة والثيم ───── */
   if (EMBED) { $('u').classList.add('hidden'); $('uLbl').classList.add('hidden'); $('u').value = 'supervisor'; }
   if (EMBED) {
-    document.querySelectorAll('.standalone-only').forEach(function (el) { el.classList.add('hidden'); });
+    document.querySelectorAll('#loginScreen .standalone-only').forEach(function (el) { el.classList.add('hidden'); });
+    $('backBtn').classList.remove('hidden'); $('backBtn').onclick = function () { try { parent.switchAdminPage('report'); } catch (e) {} };
+    $('langBtn').onclick = function () { try { parent.toggleLanguage(); } catch (e) {} };
+    $('themeBtn').onclick = function () { try { parent.toggleTheme(); } catch (e) {} };
+    $('cvdBtn').onclick = function () { try { parent.toggleColorblindMode(); } catch (e) {} };
     syncFromParent(); try { new MutationObserver(syncFromParent).observe(de, { attributes: true, attributeFilter: ['data-theme', 'data-cvd', 'lang'] }); } catch (e) {}
   } else {
     var sl = ls('raqeeb_portal_lang'), st = ls('raqeeb_portal_theme'), sc = ls('raqeeb_portal_cvd');
@@ -3349,7 +3429,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       </div>
 
 
-      <div id="admin-page-centers" style="display:none"><iframe id="centers-tab-frame" title="بوابة المراكز الصحية" style="width:100%; height:calc(100vh - 190px); min-height:640px; border:1px solid var(--border); border-radius:18px; background:var(--bg)"></iframe></div>
+      <div id="admin-page-centers" style="display:none; position:fixed; inset:0; z-index:9000; background:var(--bg)"><iframe id="centers-tab-frame" title="بوابة المراكز الصحية" style="display:block; width:100%; height:100%; border:0; background:var(--bg)"></iframe></div>
 
       <div id="admin-page-settings" style="display:none">
 
@@ -4242,7 +4322,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.59.0</span>
+  <span id="app-version">الإصدار 8.60.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -7483,7 +7563,7 @@ function switchAdminPage(name) {
   document.getElementById('admin-page-report').style.display   = name === 'report'   ? '' : 'none';
   document.getElementById('admin-page-printhub').style.display = name === 'printhub' ? '' : 'none';
   document.getElementById('admin-page-settings').style.display  = name === 'settings' ? '' : 'none';
-  document.getElementById('admin-page-centers').style.display   = name === 'centers'  ? '' : 'none';
+  document.getElementById('admin-page-centers').style.display   = name === 'centers'  ? 'block' : 'none';
   document.getElementById('admin-page-settings2').style.display = name === 'settings' ? '' : 'none';
   document.getElementById('admin-page-btn-positive').classList.toggle('active', name === 'positive');
   document.getElementById('admin-page-btn-b0').classList.toggle('active', name === 'b0');
@@ -24060,6 +24140,8 @@ new MutationObserver(() => autoWrapButtonsWithLoadingOverlay())
 const CENTERS_API_URL = 'https://script.google.com/macros/s/AKfycbzrAgwe0pROybuTTAU2bN-Ime54U6wjFgK1Fky6_-pagBUgEdzlrXXZ9Tsy7zYOXjM6/exec';
 // تبويب «المراكز الصحية» داخل لوحة المشرف: يُحمَّل مرة واحدة عند أول فتح
 function loadCentersTab() {
+  const pgc = document.getElementById('admin-page-centers');
+  if (pgc && pgc.parentNode !== document.body) { pgc.style.zIndex = '2147483000'; document.body.appendChild(pgc); }
   const fr = document.getElementById('centers-tab-frame');
   if (!fr || fr.getAttribute('data-ready')) return;
   fr.setAttribute('data-ready', '1');
