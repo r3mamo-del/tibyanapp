@@ -2287,6 +2287,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   .urow b { color:var(--text); }
   .off { opacity:.55; }
   .secret { font-size:15px; line-height:2.1; } .secret b { direction:ltr; unicode-bidi:embed; letter-spacing:1px; background:var(--surface); color:var(--accent); padding:2px 9px; border-radius:8px; border:1px solid var(--border); font-weight:800; }
+button.locked{opacity:.55;cursor:wait}
 </style>
 <body>
 <!-- ═══ شاشة الدخول ═══ -->
@@ -2477,7 +2478,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       eNOTES_REQUIRED:'اكتب سبب الإحالة في الملاحظات (العمر خارج 40–69).', eSCREENED_YEAR:'فُحصت خلال آخر سنة، لا يمكن إكمال التسجيل.',
       cvdTitle:'وضع ألوان آمن لعمى الألوان', back:'رجوع إلى لوحة المشرف', navExport:'تصدير Excel', expTitle:'تصدير بيانات المراكز', expPick:'اختر مركزًا أو أكثر:', expAll:'كل المراكز', expStatus:'الحالة', expStAll:'الكل', expBtn:'تنزيل ملف Excel', expNone:'اختر مركزًا واحدًا على الأقل.', expEmpty:'لا توجد بيانات للمراكز المحددة.', xCenter:'المركز', idAuditNoDate:'مرفوض: مسجّلة في ملف التدقيق (بدون تاريخ فحص). لا يمكن إكمال التسجيل.', auditOff:'(ملف التدقيق غير مفعّل بعد)', pToday:'اليوم (يومي)', subDash:'لوحة مؤشرات المراكز — دخول المشرف', dashLinkLbl:'رابط لوحة المؤشرات (صفحة مستقلة)', dTotalTarget:'إجمالي المستهدف', pAll:'كل الفترات', pWeek:'هذا الأسبوع (من الأحد)', pMonth:'هذا الشهر (من 1)', pLastMonth:'الشهر السابق', pCustom:'فترة محددة', pFrom:'من', pTo:'إلى', pLabel:'الفترة:',
       navPost:'الترحيل للملف الأساسي', navDash:'لوحة المؤشرات', selectAll:'تحديد الكل', resultLbl:'النتيجة', resultNone:'— بدون نتيجة الآن —', saveResult:'حفظ النتيجة', resultSaved:'تم حفظ النتيجة.', posted:'مُرحّلة',
-      postTitle:'اعتماد وترحيل الحالات للملف الأساسي', postHint:'الحالات التي حضرت ولها نتيجة تُضاف إلى الملف الأساسي «عفيف (الردود)» بنفس تنسيقه. لا تُضاف حالة مرتين.', postBtn:'اعتماد وترحيل المحدد',
+      postTitle:'اعتماد وترحيل الحالات للملف الأساسي', approvedPosted:'تم الاعتماد وتسجيل الحالة في ملف عفيف.', approvedDup:'تم الاعتماد (الحالة موجودة مسبقًا في ملف عفيف).', approvedNoPost:'تم الاعتماد، لكن تعذّر التسجيل في ملف عفيف — أعد المحاولة من صفحة «اعتماد وترحيل».', resultUpdatedMain:'تم حفظ النتيجة وتحديثها في ملف عفيف.', dashTitle:'لوحة مؤشرات المراكز', postHint:'تُسجَّل الحالة في الملف الأساسي «عفيف (الردود)» تلقائيًا عند اعتماد الحضور. هذه الصفحة لإعادة ترحيل ما تعذّر تسجيله فقط. لا تُضاف حالة مرتين.', postBtn:'اعتماد وترحيل المحدد',
       postCounts:'جاهزة: {r} — بدون نتيجة: {n} — مُرحّلة سابقًا: {p}', postNone:'لا توجد حالات جاهزة للترحيل.', cfmPost:'ترحيل {n} حالة إلى الملف الأساسي؟', postDone:'تم ترحيل {n} حالة.', postSkipped:' وتخطي {n} (مكررة أو غير جاهزة).',
       dashTitle:'لوحة مؤشرات المراكز', dashNote:'المستهدف من إعدادات البرنامج (مستهدفات عفيف — المراكز). المحقق: 96% فأكثر (نفس معيار البرنامج).', dTarget:'المستهدف', dRefs:'الإحالات', dExam:'المفحوصات', dAch:'الإنجاز', dMet:'تحقق ✓', dNear:'قريب', dNotMet:'لم يتحقق', dNoTarget:'لا يوجد مستهدف', dTotal:'الإجمالي', dPending:'بانتظار الحضور',
       eBAD_RESULT:'خيار النتيجة غير صحيح.', eNOT_ATTENDED:'يجب اعتماد الحضور أولًا.', eALREADY_POSTED:'تم ترحيل هذه الحالة للملف الأساسي، لا يمكن تعديل نتيجتها.', eMAIN_UNREACHABLE:'تعذّر الوصول إلى الملف المرجعي الأساسي. حاول لاحقًا أو تواصل مع المشرف.', xResult:'النتيجة',
@@ -2517,7 +2518,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       eNOTES_REQUIRED:'Write the referral reason in the notes (age outside 40–69).', eSCREENED_YEAR:'Screened within the last year. Registration cannot be completed.',
       cvdTitle:'Color-blind safe mode', back:'Back to supervisor panel', navExport:'Export Excel', expTitle:'Export centers data', expPick:'Select one or more centers:', expAll:'All centers', expStatus:'Status', expStAll:'All', expBtn:'Download Excel file', expNone:'Select at least one center.', expEmpty:'No data for the selected centers.', xCenter:'Center', idAuditNoDate:'Rejected: found in the audit file (no exam date). Registration cannot be completed.', auditOff:'(audit file not enabled yet)', pToday:'Today (daily)', subDash:'Centers dashboard — supervisor sign-in', dashLinkLbl:'Dashboard link (standalone page)', dTotalTarget:'Total target', pAll:'All periods', pWeek:'This week (from Sunday)', pMonth:'This month (from the 1st)', pLastMonth:'Last month', pCustom:'Custom range', pFrom:'From', pTo:'To', pLabel:'Period:',
       navPost:'Post to main file', navDash:'Dashboard', selectAll:'Select all', resultLbl:'Result', resultNone:'— No result yet —', saveResult:'Save result', resultSaved:'Result saved.', posted:'Posted',
-      postTitle:'Approve & post cases to the main file', postHint:'Attended cases that have a result are added to the main file "Afif (Responses)" in its own format. A case is never added twice.', postBtn:'Approve & post selected',
+      postTitle:'Approve & post cases to the main file', approvedPosted:'Approved and recorded in the Afif file.', approvedDup:'Approved (already in the Afif file).', approvedNoPost:'Approved, but recording in the Afif file failed — retry from the Post page.', resultUpdatedMain:'Result saved and updated in the Afif file.', dashTitle:'Centers dashboard', postHint:'Cases are recorded in the main file "Afif (Responses)" automatically when attendance is approved. This page only retries ones that failed. A case is never added twice.', postBtn:'Approve & post selected',
       postCounts:'Ready: {r} — No result: {n} — Already posted: {p}', postNone:'No cases ready to post.', cfmPost:'Post {n} case(s) to the main file?', postDone:'{n} case(s) posted.', postSkipped:' and {n} skipped (duplicate or not ready).',
       dashTitle:'Centers dashboard', dashNote:'Targets come from the app settings (Afif targets — centers). Achieved: 96% or more (same rule as the app).', dTarget:'Target', dRefs:'Referrals', dExam:'Examined', dAch:'Achievement', dMet:'Achieved ✓', dNear:'Close', dNotMet:'Not achieved', dNoTarget:'No target set', dTotal:'Total', dPending:'Awaiting attendance',
       eBAD_RESULT:'Invalid result option.', eNOT_ATTENDED:'Approve attendance first.', eALREADY_POSTED:'This case was already posted to the main file; its result can no longer be edited.', eMAIN_UNREACHABLE:'Could not reach the main reference file. Try again later or contact the supervisor.', xResult:'Result',
@@ -2554,6 +2555,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   function applyAll() {
     applyStatic(); applyLook(); setSubKey(subKey);
     if (session) { setBarTitles(session); }
+    if (MODE === 'dash') $('barTitle').textContent = T('dashTitle');
     rebuildPeriods(); if (postData) renderPost(); if (dashRows) renderDash();
     if (current) render([]); renderRecent(); renderSup(); renderCenters(); renderStaff(); renderLive();
     if (lastSecret) showSecret(lastSecret.lines, lastSecret.copyFn);
@@ -2597,13 +2599,28 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   function pv(id) { var st = PERIODS[id]; return st ? [st.from || '', st.to || ''] : ['', '']; }
   function rebuildPeriods() { Object.keys(PERIODS).forEach(renderPeriod); }
 
+  var inflight = 0, callSeq = 0;
   function call(fn) {
     var args = Array.prototype.slice.call(arguments, 1);
     if (!APPS_URL) return Promise.reject(new Error('NO_URL'));
+    inflight++; callSeq++;
     return fetch(APPS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw new Error(j.err); return j.v; });
+      .then(function (j) { inflight--; if (!j.ok) throw new Error(j.err); return j.v; }, function (e) { inflight--; throw e; });
   }
+  /* منع الضغط المتكرر: بعد الضغط على أي زر حفظ/اعتماد يُقفل حتى انتهاء الطلب */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    if (b.matches('.icon-btn,.logo-logout-btn,#langBtn2,#themeBtn2,#cvdBtn2,#tabNew,#tabMine,#tabCheck,#supNav button,button.stat,#copyTech,#copySecret,#copyDash,[data-do=copyLink]')) return;
+    if (b.getAttribute('data-lock')) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+    b.setAttribute('data-lock', '1'); b.classList.add('locked');
+    var t0 = Date.now(), s0 = callSeq;
+    function rel() { b.removeAttribute('data-lock'); b.classList.remove('locked'); }
+    setTimeout(function () {
+      if (callSeq === s0) return rel();      /* لم يبدأ طلب (تحقق فاشل مثلًا): افتح الزر فورًا */
+      (function w() { if (inflight === 0 || Date.now() - t0 > 40000) rel(); else setTimeout(w, 150); })();
+    }, 60);
+  }, true);
   var ERRCODES = ['AUTH','LOCKED','FORBIDDEN','BAD_ID','BAD_NAME','BAD_AGE','BAD_MOBILE','BAD_TYPE','BAD_DATE','NOTES_REQUIRED','SCREENED_YEAR','BAD_RESULT','NOT_ATTENDED','ALREADY_POSTED','MAIN_UNREACHABLE','NOT_FOUND','ALREADY_DONE','NO_URL','BAD_SLUG','DUP_SLUG','DUP_NAME','BAD_USERNAME','DUP_USER','MAX_USERS','WEAK_PASSWORD'];
   function errText(e) { var m = String((e && e.message) || e || ''); for (var i = 0; i < ERRCODES.length; i++) if (m.indexOf(ERRCODES[i]) !== -1) return T('e' + ERRCODES[i]); return T('eNET'); }
   function isAuthErr(e) { return /AUTH|LOCKED/.test(String(e && e.message)); }
@@ -2623,7 +2640,6 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   var subKey = '', subText = null;
   function setSubKey(k) { subKey = k; if (k) $('lsub').textContent = T(k); }
   function setSubText(t) { subKey = ''; subText = t; $('lsub').textContent = t; }
-  if (MODE === 'dash') { /* لا شيء: يُعرض نص الدخول في startLogin */ }
   if (MODE === 'center') {
     setSubText('…');
     call('publicCenter', SLUG).then(function (c) { setSubText(c.name); $('lcard').classList.remove('hidden'); })
@@ -2805,13 +2821,13 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     $('recent').innerHTML = recentRows.length ? recentRows.map(function (r) {
       var att = r.status === 'attended';
       return '<tr data-rid="' + esc(r.referralId) + '"><td>' + esc(r.name) + '<div class="muted">' + esc(r.center) + ' · ' + esc(r.at) + '</div></td><td>' + (att ? T('attended') : T('notAttended')) + '</td>' +
-        '<td>' + (att ? resSelect('rr', r.result, r.posted) + (r.posted ? ' <span class="pill" style="background:var(--accent)">' + T('posted') + '</span>' : ' <button class="sm" data-saveres="1">' + T('saveResult') + '</button>') : '') + '</td></tr>';
+        '<td>' + (att ? resSelect('rr', r.result, false) + (r.posted ? ' <span class="pill" style="background:var(--accent)">' + T('posted') + '</span>' : '') + ' <button class="sm" data-saveres="1">' + T('saveResult') + '</button>' : '') + '</td></tr>';
     }).join('') : '<tr><td class="muted">' + T('noRecent') + '</td></tr>';
   }
   $('recent').onclick = function (e) {
     var b = e.target.closest('button[data-saveres]'); if (!b) return;
     var tr = b.closest('tr'); b.disabled = true;
-    call('techSetResult', TOKEN(), tr.getAttribute('data-rid'), tr.querySelector('.rr').value).then(function () { showMsg($('actMsg'), 'ok', T('resultSaved')); refresh(true); })
+    call('techSetResult', TOKEN(), tr.getAttribute('data-rid'), tr.querySelector('.rr').value).then(function (r) { showMsg($('actMsg'), r && r.posted === 'FAILED' ? 'info' : 'ok', T(r && r.posted === 'UPDATED' ? 'resultUpdatedMain' : (r && r.posted === 'POSTED' ? 'approvedPosted' : (r && r.posted === 'FAILED' ? 'approvedNoPost' : 'resultSaved')))); refresh(true); })
       .catch(function (er) { showMsg($('actMsg'), 'err', errText(er)); }).then(function () { b.disabled = false; });
   };
   function renderSup() {
@@ -2835,8 +2851,8 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     var card = b.closest('.case'), id = card.getAttribute('data-id'), act = b.getAttribute('data-act'), name = card.querySelector('h3').firstChild.textContent;
     if (!confirm(T(act === 'attended' ? 'cfmApprove' : 'cfmAbsent', { n: name }))) return;
     var btns = card.querySelectorAll('button'); btns.forEach(function (x) { x.disabled = true; });
-    call('techDecision', TOKEN(), id, act, card.querySelector('.d').value, card.querySelector('.n').value, card.querySelector('.r').value).then(function () {
-      showMsg($('actMsg'), 'ok', T(act === 'attended' ? 'approvedOk' : 'absentOk')); delete newSet[id]; refresh(true);
+    call('techDecision', TOKEN(), id, act, card.querySelector('.d').value, card.querySelector('.n').value, card.querySelector('.r').value).then(function (r) {
+      showMsg($('actMsg'), act === 'attended' && r && r.posted === 'FAILED' ? 'info' : 'ok', act === 'attended' ? T(r && r.posted === 'POSTED' ? 'approvedPosted' : (r && r.posted === 'DUPLICATE' ? 'approvedDup' : (r && r.posted === 'FAILED' ? 'approvedNoPost' : 'approvedOk'))) : T('absentOk')); delete newSet[id]; refresh(true);
     }).catch(function (err) { showMsg($('actMsg'), 'err', errText(err)); btns.forEach(function (x) { x.disabled = false; }); });
   };
 
@@ -2887,7 +2903,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   function loadDash() {
     var p = pv('dPeriod');
     var tg = (function () { try { return Promise.resolve(parent.getAfifTargetsForPortal()); } catch (e) { return Promise.resolve(null); } })();
-    Promise.all([call('supervisorDashboard', TOKEN(), p[0], p[1]), tg]).then(function (a) { dashRows = a[0]; dashTargets = a[1]; renderDash(); }).catch(function (e) { $('dashBody').innerHTML = '<div class="msg err">' + esc(errText(e)) + '</div>'; });
+    Promise.all([MODE === 'dash' ? call('publicDashboard', p[0], p[1]) : call('supervisorDashboard', TOKEN(), p[0], p[1]), tg]).then(function (a) { dashRows = a[0]; dashTargets = a[1]; renderDash(); }).catch(function (e) { $('dashBody').innerHTML = '<div class="msg err">' + esc(errText(e)) + '</div>'; });
   }
   function renderDash() {
     if (!dashRows) return;
@@ -3055,9 +3071,16 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
     ['themeBtn', 'themeBtn2'].forEach(function (i) { $(i).onclick = toggleTheme; });
     ['cvdBtn', 'cvdBtn2'].forEach(function (i) { $(i).onclick = toggleCvd; });
   }
-  applyStatic(); applyLook(); startLogin();
-  if (EMBED && !(session && session.token)) autoLogin();
-  if (session && session.token && ((MODE === 'center' && session.role === 'center') || (MODE === 'staff' && session.role !== 'center') || (MODE === 'dash' && session.role === 'supervisor'))) enter(session);
+  applyStatic(); applyLook();
+  if (MODE === 'dash') {
+    /* صفحة المؤشرات العامة: بدون دخول ولا أي محتوى آخر */
+    $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); $('techView').classList.remove('hidden');
+    ['supNav', 'supCard', 'pwBtn', 'logoutBtn', 'backBtn'].forEach(function (i) { if ($(i)) $(i).classList.add('hidden'); });
+    $('barTitle').textContent = T('dashTitle'); $('barSub').textContent = '';
+    showSupPage('dash'); setInterval(function () { if (!document.hidden) loadDash(); }, 60000);
+  } else startLogin();
+  if (MODE !== 'dash' && EMBED && !(session && session.token)) autoLogin();
+  if (MODE !== 'dash' && session && session.token && ((MODE === 'center' && session.role === 'center') || (MODE === 'staff' && session.role !== 'center') || (MODE === 'dash' && session.role === 'supervisor'))) enter(session);
 })();
 <\/script></body></html>
 
@@ -4474,7 +4497,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.62.2</span>
+  <span id="app-version">الإصدار 8.63.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
