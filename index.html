@@ -2044,8 +2044,365 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   body.printing-report .welcome-banner { display: none !important; }
   body.printing-report #critical-alert-banner { display: none !important; }
 </style>
+<style id="centers-portal-css">
+  #centers-portal { display:none; position:fixed; inset:0; z-index:100000; background:#070d1a; }
+  #centers-portal iframe { width:100%; height:100%; border:0; display:block; background:#070d1a; }
+  html.centers-only body > *:not(#centers-portal) { display:none !important; }
+  html.centers-only #centers-portal { display:block; }
+</style>
 </head>
 <body>
+<!-- ═══ بوابة المراكز الصحية: تُفتح بالرابط ?c=اسم-المركز (للمراكز) أو ?staff (للمشرف والفني). لا يُحمَّل معها أي جزء من راقيب ═══ -->
+<script>(function(){ var de = document.documentElement, q = location.search, m; if ((m = q.match(/[?&]c=([a-z0-9-]{2,31})(&|$)/i))) { de.setAttribute('data-cmode', 'center'); de.setAttribute('data-cslug', m[1].toLowerCase()); de.classList.add('centers-only'); } else if (/[?&]staff(=|&|$)/.test(q)) { de.setAttribute('data-cmode', 'staff'); de.classList.add('centers-only'); } })();</script>
+<div id="centers-portal"><iframe id="centers-frame" title="بوابة المراكز الصحية"></iframe></div>
+<script type="text/x-template" id="centers-doc">
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راقيب — بوابة المراكز الصحية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif; background:#070d1a; color:#EDEFF5; direction:rtl; min-height:100vh; }
+  body.light { background:#F3F6F9; color:#1A2333; }
+  .hidden { display:none !important; }
+  /* ── شاشة الدخول (بنفس ستايل البوابة الرئيسية) ── */
+  #loginScreen { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; position:relative; overflow:hidden; }
+  #loginScreen .grid-bg { position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(233,199,131,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(233,199,131,.06) 1px,transparent 1px); background-size:44px 44px; }
+  #loginScreen .orb1 { position:absolute; width:460px; height:460px; border-radius:50%; top:-160px; right:-120px; background:radial-gradient(circle,rgba(233,199,131,.18),transparent 70%); filter:blur(10px); pointer-events:none; }
+  #loginScreen .orb2 { position:absolute; width:380px; height:380px; border-radius:50%; bottom:-160px; left:-100px; background:radial-gradient(circle,rgba(90,180,232,.14),transparent 70%); filter:blur(10px); pointer-events:none; }
+  .lwrap { max-width:460px; width:100%; position:relative; z-index:1; }
+  .logo { display:block; margin:0 auto 10px; max-height:70px; max-width:180px; }
+  .mark { width:46px; height:46px; margin:0 auto 12px; border-radius:14px; background:linear-gradient(150deg,#101d3a,#0e1830); border:1px solid rgba(255,255,255,.10); display:flex; align-items:center; justify-content:center; }
+  .ltitle { text-align:center; font-size:23px; font-weight:900; letter-spacing:.3px; }
+  .lsub { text-align:center; font-size:14px; color:#A0A8C4; margin-top:6px; font-weight:700; }
+  .ecg { width:100%; max-width:320px; height:26px; margin:14px auto 18px; display:block; }
+  @keyframes ecgTravel { to { stroke-dashoffset:-400 } }
+  .lcard { background:linear-gradient(160deg,#101d3a,#0e1830); border:1px solid rgba(255,255,255,.10); border-radius:16px; padding:22px; }
+  .lcard label { display:block; font-size:13px; color:#A0A8C4; margin:12px 0 5px; font-weight:700; }
+  .lcard input { width:100%; padding:11px 12px; border-radius:10px; font:inherit; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); color:#EDEFF5; }
+  .lcard input:focus { outline:2px solid #E9C783; outline-offset:1px; }
+  .gold { width:100%; margin-top:16px; background:#E9C783; color:#241d08; border:none; font-weight:800; padding:12px; border-radius:10px; font:inherit; font-weight:800; cursor:pointer; }
+  .gold:disabled { opacity:.6; }
+  #lerr { color:#E4573D; font-size:13px; min-height:18px; margin-top:10px; }
+  .lfoot { text-align:center; font-size:11px; color:rgba(160,168,196,.6); margin-top:14px; }
+  /* ── الصفحات الداخلية ── */
+  .bar { background:#1B2F52; color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .bar b { font-size:16px; } .bar small { opacity:.8; display:block; font-size:12px; }
+  .bar button { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); padding:6px 12px; font-size:13px; }
+  .wrap { max-width:900px; margin:0 auto; padding:16px; }
+  .card { background:#fff; border:1px solid #E4E9EF; border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:0 1px 2px rgba(16,24,40,.06); color:#1A2333; }
+  h2 { font-size:15px; margin:0 0 10px; color:#1B2F52; } h3 { margin:0 0 6px; font-size:15px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:12px; }
+  .stat { text-align:center; padding:14px 8px; border-radius:12px; border:1px solid #E4E9EF; background:#fff; color:#667085; font-size:13px; }
+  .stat b { display:block; font-size:30px; color:#1B2F52; }
+  label.l { display:block; font-size:13px; color:#4B5768; margin:10px 0 4px; }
+  .card input, .card select { width:100%; padding:10px; border:1px solid #E4E9EF; border-radius:8px; font:inherit; background:#fff; color:#1A2333; }
+  button { font:inherit; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; background:#1B2F52; color:#fff; }
+  button.ghost { background:#fff; color:#1A2333; border:1px solid #E4E9EF; }
+  button.ok { background:#15803D; } button.bad { background:#6b7280; } button.danger { background:#C81E1E; }
+  button.sm { padding:5px 10px; font-size:12.5px; }
+  button:disabled { opacity:.55; cursor:default; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; } .row>* { flex:1 1 170px; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; } .tabs button { flex:1; background:#fff; color:#1A2333; border:1px solid #E4E9EF; } .tabs button.on { background:#1B2F52; color:#fff; border-color:#1B2F52; }
+  .msg { padding:10px 12px; border-radius:8px; margin:10px 0; font-size:14px; }
+  .msg.ok { background:#E4F5EA; color:#15803D; } .msg.err { background:#FBEAEA; color:#C81E1E; } .msg.info { background:#E8EEF8; color:#2E4A7D; }
+  .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; background:#B8924A; color:#fff; margin-inline-start:6px; }
+  .muted { color:#667085; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; } th,td { padding:8px; border-bottom:1px solid #E4E9EF; text-align:right; vertical-align:middle; }
+  .meta { color:#667085; font-size:13px; line-height:1.9; }
+  .linkbox { display:flex; gap:6px; align-items:center; margin:6px 0 10px; } .linkbox input { direction:ltr; text-align:left; font-size:12.5px; background:#F3F6F9; }
+  .ucard { border:1px solid #E4E9EF; border-radius:10px; padding:10px 12px; margin:8px 0; background:#FAFBFC; }
+  .urow { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:6px 0; border-bottom:1px dashed #E4E9EF; } .urow:last-child { border-bottom:0; }
+  .off { opacity:.55; }
+  .secret { font-size:15px; line-height:2; direction:rtl; } .secret b { direction:ltr; unicode-bidi:embed; letter-spacing:1px; background:#fff; padding:2px 8px; border-radius:6px; border:1px solid #cdd7e5; }
+</style></head><body>
+
+<!-- ═══ شاشة الدخول ═══ -->
+<div id="loginScreen">
+  <div class="grid-bg"></div><div class="orb1"></div><div class="orb2"></div>
+  <div class="lwrap">
+    <div style="text-align:center">
+      <img id="logo" class="logo hidden" alt="">
+      <div id="mark" class="mark"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><circle cx="18" cy="18" r="11" stroke="#E9C783" stroke-width="2"/><path d="M26 26 L34 34" stroke="#E9C783" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ltitle">Screening 2care</div>
+      <div id="lsub" class="lsub">…</div>
+      <svg class="ecg" viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M0,15 L150,15 L162,4 L174,26 L186,15 L228,15 L240,7 L252,15 L400,15" stroke="rgba(233,199,131,.16)" stroke-width="1.5" fill="none"/><path d="M0,15 L150,15 L162,4 L174,26 L186,15 L228,15 L240,7 L252,15 L400,15" stroke="#E9C783" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="30 350" style="animation:ecgTravel 2.8s linear infinite"/></svg>
+    </div>
+    <div id="lcard" class="lcard hidden">
+      <label for="u">اسم المستخدم</label>
+      <input id="u" autocomplete="username" dir="ltr" autocapitalize="off" spellcheck="false">
+      <label for="p">الرقم السري</label>
+      <input id="p" type="password" autocomplete="current-password" dir="ltr">
+      <div id="lerr"></div>
+      <button id="loginBtn" class="gold">دخول</button>
+    </div>
+    <div id="linvalid" class="lcard hidden" style="text-align:center;color:#E4573D">الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.</div>
+    <div class="lfoot">بيانات المستفيدات سرّية</div>
+  </div>
+</div>
+
+<!-- ═══ التطبيق بعد الدخول ═══ -->
+<div id="app" class="hidden">
+  <div class="bar"><div><b id="barTitle"></b><small id="barSub"></small></div><div><button id="pwBtn">تغيير الرقم السري</button> <button id="logoutBtn">خروج</button></div></div>
+  <div class="wrap">
+
+    <!-- المركز -->
+    <div id="centerView" class="hidden">
+      <div class="stats">
+        <div class="stat"><b id="nRef">–</b>الإحالات المرسلة</div>
+        <div class="stat"><b id="nExam">–</b>تم فحصهن</div>
+        <div class="stat"><b id="nPend">–</b>بانتظار الحضور</div>
+      </div>
+      <div class="tabs"><button id="tabNew" class="on">إحالة جديدة</button><button id="tabCheck">هل فُحصت سابقًا؟</button></div>
+      <div id="paneNew" class="card">
+        <h2>تحويل مستفيدة</h2>
+        <div class="row"><div><label class="l" for="f_id">رقم الهوية (10 أرقام)</label><input id="f_id" inputmode="numeric" maxlength="10" dir="ltr"></div>
+        <div><label class="l" for="f_name">الاسم</label><input id="f_name"></div></div>
+        <div class="row"><div><label class="l" for="f_age">العمر</label><input id="f_age" inputmode="numeric" maxlength="3" dir="ltr"></div>
+        <div><label class="l" for="f_mobile">رقم الجوال</label><input id="f_mobile" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx"></div></div>
+        <div class="row"><div><label class="l" for="f_type">نوع الفحص</label><select id="f_type"><option value="">اختر…</option><option value="breast">ثدي (ماموغرام)</option><option value="colon">قولون</option></select></div>
+        <div><label class="l" for="f_hosp">المستشفى الوجهة</label><input id="f_hosp" list="hospList" placeholder="اختر أو اكتب">
+          <datalist id="hospList"><option>عفيف</option><option>الدرعية</option><option>الدوادمي</option><option>شقراء</option><option>حريملاء</option><option>ساجر</option><option>ثادق</option><option>البجادية</option><option>مرات</option><option>وثيلان</option><option>ضرما</option></datalist></div></div>
+        <label class="l" for="f_notes">ملاحظات (اختياري)</label><input id="f_notes">
+        <div id="formMsg" class="msg hidden"></div>
+        <p><button id="submitBtn">إرسال الإحالة</button></p>
+      </div>
+      <div id="paneCheck" class="card hidden">
+        <h2>فحص الهوية</h2><p class="muted">يُظهر فقط هل فُحصت المستفيدة سابقًا أم لا.</p>
+        <label class="l" for="c_id">رقم الهوية</label><input id="c_id" inputmode="numeric" maxlength="10" dir="ltr">
+        <p><button id="checkBtn">فحص</button></p><div id="checkMsg" class="msg hidden"></div>
+      </div>
+    </div>
+
+    <!-- الفني / المشرف -->
+    <div id="techView" class="hidden">
+      <div id="supCard" class="card hidden"><h2>ملخص المراكز</h2>
+        <table><thead><tr><th>المركز</th><th>أُرسلت</th><th>حضرن</th><th>لم يحضرن</th><th>بانتظار</th></tr></thead><tbody id="supBody"></tbody></table></div>
+      <div id="manageCard" class="card hidden">
+        <h2>إدارة المراكز</h2>
+        <div class="row"><div><label class="l" for="newName">اسم المركز</label><input id="newName" placeholder="مثال: غرب عفيف"></div>
+        <div><label class="l" for="newSlug">الرابط القصير (إنجليزي)</label><input id="newSlug" dir="ltr" placeholder="west-afif" autocapitalize="off"></div></div>
+        <p class="muted">حروف إنجليزية صغيرة وأرقام وشرطة فقط. سيكون الرابط: <span id="slugPreview" dir="ltr">…</span></p>
+        <p><button id="addCenterBtn">إنشاء المركز</button></p>
+        <div id="secretBox" class="msg info hidden"></div>
+        <div id="centersList"></div>
+      </div>
+      <div class="card"><h2>الإحالات بانتظار الاعتماد <span id="pendCount" class="muted"></span></h2>
+        <input id="q" placeholder="بحث بالهوية أو الاسم أو المركز"><div id="live" class="muted" style="margin-top:6px">يتحدّث تلقائيًا كل 30 ثانية.</div></div>
+      <div id="actMsg" class="msg hidden"></div>
+      <div id="list"></div>
+      <div class="card"><h2>آخر الاعتمادات</h2><table><tbody id="recent"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var APPS_URL = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var de = null; try { de = parent.document.documentElement; } catch (e) {}
+  var MODE = de && de.getAttribute('data-cmode') || 'staff';
+  var SLUG = de && de.getAttribute('data-cslug') || '';
+  var SKEY = 'raqeeb_portal_' + MODE + '_' + SLUG;
+  var session = null; try { session = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (e) {}
+  function saveSession(s) { session = s; try { if (s) sessionStorage.setItem(SKEY, JSON.stringify(s)); else sessionStorage.removeItem(SKEY); } catch (e) {} }
+  var TOKEN = function () { return session ? session.token : ''; };
+
+  /* شعار البرنامج من الصفحة الرئيسية (إن وُجد) */
+  try { var im = parent.document.querySelector('#gateway-screen img'); if (im && im.src) { $('logo').src = im.src; $('logo').classList.remove('hidden'); $('mark').classList.add('hidden'); } } catch (e) {}
+
+  function call(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    if (!APPS_URL) return Promise.reject(new Error('NO_URL'));
+    return fetch(APPS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.err); return j.v; });
+  }
+  var ERR = { AUTH:'اسم المستخدم أو الرقم السري غير صحيح.', LOCKED:'محاولات خاطئة كثيرة. حاول بعد 5 دقائق.', FORBIDDEN:'لا تملك صلاحية هذه الصفحة.',
+    BAD_ID:'رقم الهوية يجب أن يكون 10 أرقام.', BAD_NAME:'أدخل الاسم.', BAD_AGE:'العمر يجب أن يكون بين 18 و120.', BAD_MOBILE:'رقم الجوال غير صحيح.',
+    BAD_TYPE:'اختر نوع الفحص.', BAD_DATE:'التاريخ غير صالح.', NOT_FOUND:'غير موجود.', ALREADY_DONE:'تم اعتماد هذه الإحالة مسبقًا.', NO_URL:'لم يُضبط رابط الخدمة.',
+    BAD_SLUG:'الرابط القصير: حروف إنجليزية صغيرة وأرقام وشرطة فقط (حرفان على الأقل).', DUP_SLUG:'هذا الرابط مستخدم لمركز آخر.', DUP_NAME:'يوجد مركز بنفس الاسم.',
+    BAD_USERNAME:'اسم المستخدم: 3 إلى 30 حرفًا إنجليزيًا صغيرًا أو أرقامًا أو (. _ -) بدون مسافات.', DUP_USER:'اسم المستخدم مستخدم مسبقًا.', MAX_USERS:'وصل المركز إلى الحد الأقصى (3 مستخدمين).',
+    WEAK_PASSWORD:'الرقم السري الجديد 8 خانات على الأقل.' };
+  function errText(e) { var m = String((e && e.message) || e || ''); for (var k in ERR) if (m.indexOf(k) !== -1) return ERR[k]; return 'تعذّر الاتصال بالخدمة. تأكد من الإنترنت وحاول مرة أخرى.'; }
+  function isAuthErr(e) { return /AUTH|LOCKED/.test(String(e && e.message)); }
+  function typeLabel(t) { return t === 'breast' ? 'ثدي' : (t === 'colon' ? 'قولون' : t); }
+  function showMsg(el, kind, t) { el.className = 'msg ' + kind; el.textContent = t; }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) { return navigator.clipboard.writeText(t).catch(function () { return fallbackCopy(t); }); }
+    return Promise.resolve(fallbackCopy(t));
+  }
+  function fallbackCopy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+  function baseUrl() { try { return parent.location.origin + parent.location.pathname; } catch (e) { return ''; } }
+  function centerLink(slug) { return baseUrl() + '?c=' + slug; }
+
+  /* ───── الدخول ───── */
+  function setSub(t) { $('lsub').textContent = t; }
+  if (MODE === 'center') {
+    setSub('…');
+    call('publicCenter', SLUG).then(function (c) { setSub(c.name); $('lcard').classList.remove('hidden'); })
+      .catch(function (e) { setSub(''); if (/NOT_FOUND/.test(String(e.message))) $('linvalid').classList.remove('hidden'); else { $('lcard').classList.remove('hidden'); $('lerr').textContent = errText(e); } });
+  } else { setSub('دخول الموظفين (المشرف / فني الأشعة)'); $('lcard').classList.remove('hidden'); }
+
+  function doLogin() {
+    var b = $('loginBtn'); b.disabled = true; $('lerr').textContent = '';
+    call('apiLogin', $('u').value, $('p').value, MODE === 'center' ? SLUG : '').then(function (info) {
+      if (MODE === 'center' && info.role !== 'center') throw new Error('AUTH');
+      if (MODE === 'staff' && info.role === 'center') throw new Error('AUTH');
+      $('p').value = ''; saveSession(info); enter(info);
+    }).catch(function (e) { $('lerr').textContent = errText(e); }).then(function () { b.disabled = false; });
+  }
+  $('loginBtn').onclick = doLogin;
+  $('p').onkeydown = $('u').onkeydown = function (e) { if (e.key === 'Enter') doLogin(); };
+
+  function logout() { var t = TOKEN(); saveSession(null); if (t) call('apiLogout', t).catch(function () {}); location.reload(); }
+  $('logoutBtn').onclick = logout;
+  $('pwBtn').onclick = function () {
+    var o = prompt('الرقم السري الحالي:'); if (o == null) return; var n = prompt('الرقم السري الجديد (8 خانات على الأقل):'); if (n == null) return;
+    call('apiChangePassword', TOKEN(), o, n).then(function () { alert('تم تغيير الرقم السري.'); }).catch(function (e) { alert(errText(e)); });
+  };
+
+  function enter(info) {
+    $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); document.body.classList.add('light');
+    if (info.role === 'center') {
+      $('barTitle').textContent = info.centerName; $('barSub').textContent = info.name;
+      $('centerView').classList.remove('hidden'); refreshStats();
+    } else {
+      $('barTitle').textContent = info.role === 'supervisor' ? 'المشرف' : 'فني الأشعة'; $('barSub').textContent = info.name;
+      $('techView').classList.remove('hidden');
+      if (info.role === 'supervisor') { $('supCard').classList.remove('hidden'); $('manageCard').classList.remove('hidden'); loadCenters(); }
+      refresh(true); setInterval(function () { refresh(false); }, 30000);
+    }
+  }
+
+  /* ───── صفحة المركز ───── */
+  function refreshStats() { call('centerSummary', TOKEN()).then(function (s) { $('nRef').textContent = s.referred; $('nExam').textContent = s.examined; $('nPend').textContent = s.pending; }).catch(function (e) { if (isAuthErr(e)) logout(); }); }
+  $('tabNew').onclick = function () { $('tabNew').className = 'on'; $('tabCheck').className = ''; $('paneNew').classList.remove('hidden'); $('paneCheck').classList.add('hidden'); };
+  $('tabCheck').onclick = function () { $('tabCheck').className = 'on'; $('tabNew').className = ''; $('paneCheck').classList.remove('hidden'); $('paneNew').classList.add('hidden'); };
+  function payload(force) { return { id:$('f_id').value, name:$('f_name').value, age:$('f_age').value, mobile:$('f_mobile').value, type:$('f_type').value, hospital:$('f_hosp').value, notes:$('f_notes').value, force:!!force }; }
+  function clearForm() { ['f_id','f_name','f_age','f_mobile','f_hosp','f_notes'].forEach(function (i) { $(i).value = ''; }); $('f_type').value = ''; }
+  function send(force) {
+    $('submitBtn').disabled = true;
+    return call('centerSubmit', TOKEN(), payload(force)).then(function (r) {
+      if (r.ok) { showMsg($('formMsg'), 'ok', 'تم إرسال الإحالة (' + r.referralId + ').'); clearForm(); refreshStats(); return; }
+      if (r.reason === 'PENDING') return showMsg($('formMsg'), 'err', 'هذه المستفيدة محوّلة مسبقًا لنفس الفحص وبانتظار الحضور.');
+      if (r.reason === 'ALREADY_SCREENED') { if (confirm('هذه المستفيدة فُحصت سابقًا بتاريخ ' + r.date + '.\nهل تريد إرسال الإحالة رغم ذلك؟')) return send(true); showMsg($('formMsg'), 'info', 'لم تُرسل الإحالة.'); }
+    }).catch(function (e) { if (isAuthErr(e)) return logout(); showMsg($('formMsg'), 'err', errText(e)); }).then(function () { $('submitBtn').disabled = false; });
+  }
+  $('submitBtn').onclick = function () { send(false); };
+  $('checkBtn').onclick = function () {
+    $('checkBtn').disabled = true;
+    call('centerCheckId', TOKEN(), $('c_id').value).then(function (r) {
+      if (r.screened) showMsg($('checkMsg'), 'info', 'نعم، فُحصت سابقًا (' + typeLabel(r.type) + ') بتاريخ ' + r.date + '.'); else showMsg($('checkMsg'), 'ok', 'لا، لم تُفحص سابقًا.');
+    }).catch(function (e) { if (isAuthErr(e)) return logout(); showMsg($('checkMsg'), 'err', errText(e)); }).then(function () { $('checkBtn').disabled = false; });
+  };
+
+  /* ───── الفني / المشرف: اعتماد الحضور ───── */
+  var seen = null, current = [], newSet = {};
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  $('q').oninput = function () { clearTimeout($('q')._t); $('q')._t = setTimeout(function () { refresh(true); }, 350); };
+  function refresh(force) {
+    var t = TOKEN();
+    call('techPending', t, $('q').value).then(function (rows) {
+      var fresh = [], ids = rows.map(function (r) { return r.referralId; });
+      if (seen === null) seen = {}; else rows.forEach(function (r) { if (!seen[r.referralId]) fresh.push(r.referralId); });
+      rows.forEach(function (r) { seen[r.referralId] = true; });
+      var changed = force || ids.join() !== current.map(function (r) { return r.referralId; }).join();
+      current = rows; if (changed) render(fresh);
+      $('pendCount').textContent = '(' + rows.length + ')';
+      $('live').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA') + (fresh.length ? ' — وصلت ' + fresh.length + ' إحالة جديدة' : '');
+    }).catch(function (e) { if (isAuthErr(e)) logout(); });
+    call('techRecent', t).then(function (rows) {
+      $('recent').innerHTML = rows.length ? rows.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.center) + '</td><td>' + (r.status === 'attended' ? 'حضرت' : 'لم تحضر') + '</td><td class="muted">' + esc(r.at) + '</td></tr>'; }).join('') : '<tr><td class="muted">لا توجد اعتمادات بعد.</td></tr>';
+    }).catch(function () {});
+    if (session && session.role === 'supervisor') call('supervisorSummary', t).then(function (rows) {
+      $('supBody').innerHTML = rows.length ? rows.map(function (r) { return '<tr><td>' + esc(r.center) + '</td><td>' + r.referred + '</td><td>' + r.examined + '</td><td>' + r.absent + '</td><td>' + r.pending + '</td></tr>'; }).join('') : '<tr><td colspan="5" class="muted">لا توجد إحالات بعد.</td></tr>';
+    }).catch(function () {});
+  }
+  function render(fresh) {
+    fresh.forEach(function (i) { newSet[i] = true; });
+    if (!current.length) { $('list').innerHTML = '<div class="card muted">لا توجد إحالات بانتظار الاعتماد.</div>'; return; }
+    $('list').innerHTML = current.map(function (r) {
+      return '<div class="card case" data-id="' + esc(r.referralId) + '"><h3>' + esc(r.name) + (newSet[r.referralId] ? '<span class="badge">جديد</span>' : '') + '</h3>' +
+        '<div class="meta">الهوية: <span dir="ltr">' + esc(r.id) + '</span> · العمر: ' + esc(r.age) + ' · الجوال: <span dir="ltr">' + esc(r.mobile) + '</span><br>المركز: ' + esc(r.center) + ' · الفحص: ' + esc(typeLabel(r.type)) + ' · المستشفى: ' + esc(r.hospital || '—') + ' · أُرسلت: ' + esc(r.createdAt) + (r.notes ? '<br>ملاحظة: ' + esc(r.notes) : '') + '</div>' +
+        '<div class="row" style="margin-top:8px"><div><label class="l">تاريخ الفحص</label><input type="date" class="d" value="' + today() + '"></div><div><label class="l">ملاحظة (اختياري)</label><input class="n"></div></div>' +
+        '<p><button class="ok" data-act="attended">اعتماد الحضور</button> <button class="bad" data-act="absent">لم تحضر</button></p></div>';
+    }).join('');
+  }
+  $('list').onclick = function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var card = b.closest('.case'), id = card.getAttribute('data-id'), act = b.getAttribute('data-act'), name = card.querySelector('h3').firstChild.textContent;
+    if (!confirm((act === 'attended' ? 'اعتماد حضور: ' : 'تسجيل عدم حضور: ') + name + ' ؟')) return;
+    var btns = card.querySelectorAll('button'); btns.forEach(function (x) { x.disabled = true; });
+    call('techDecision', TOKEN(), id, act, card.querySelector('.d').value, card.querySelector('.n').value).then(function () {
+      showMsg($('actMsg'), 'ok', act === 'attended' ? 'تم اعتماد الحضور وتسجيله في الجدول.' : 'تم تسجيل عدم الحضور.'); delete newSet[id]; refresh(true);
+    }).catch(function (err) { showMsg($('actMsg'), 'err', errText(err)); btns.forEach(function (x) { x.disabled = false; }); });
+  };
+
+  /* ───── المشرف: إدارة المراكز واليوزرات ───── */
+  var centersCache = [];
+  $('newSlug').oninput = function () { $('slugPreview').textContent = centerLink(this.value.trim().toLowerCase() || '…'); };
+  $('slugPreview').textContent = centerLink('…');
+  function showSecret(lines, copyAll) {
+    var box = $('secretBox'); box.className = 'msg info secret';
+    box.innerHTML = lines.map(function (l) { return esc(l[0]) + ' <b>' + esc(l[1]) + '</b>'; }).join('<br>') +
+      '<br><span class="muted">انسخها الآن وسلّمها للمركز، الرقم السري لن يظهر مرة أخرى.</span><br><button class="sm" id="copySecret">نسخ بيانات الدخول</button>';
+    $('copySecret').onclick = function () { copyText(copyAll).then(function () { $('copySecret').textContent = 'تم النسخ ✓'; }); };
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function credMessage(centerName, slug, username, password) { return 'مركز: ' + centerName + '\nرابط الدخول: ' + centerLink(slug) + '\nاسم المستخدم: ' + username + '\nالرقم السري: ' + password; }
+  function loadCenters() {
+    call('supervisorCenters', TOKEN()).then(function (rows) {
+      centersCache = rows;
+      $('centersList').innerHTML = rows.length ? rows.map(function (c) {
+        var link = centerLink(c.slug);
+        return '<div class="ucard' + (c.active ? '' : ' off') + '" data-c="' + esc(c.centerId) + '">' +
+          '<div class="urow"><b>' + esc(c.name) + '</b><span><button class="ghost sm" data-do="toggleCenter">' + (c.active ? 'إيقاف المركز' : 'تفعيل المركز') + '</button></span></div>' +
+          '<div class="linkbox"><input readonly dir="ltr" value="' + esc(link) + '"><button class="sm" data-do="copyLink" data-link="' + esc(link) + '">نسخ الرابط</button></div>' +
+          c.users.map(function (u) {
+            return '<div class="urow' + (u.active ? '' : ' off') + '" data-u="' + esc(u.username) + '"><span><b dir="ltr">' + esc(u.username) + '</b> <span class="muted">' + esc(u.displayName) + (u.active ? '' : ' — موقوف') + '</span></span><span>' +
+              '<button class="ghost sm" data-do="resetPw">رقم سري جديد</button> <button class="ghost sm" data-do="toggleUser">' + (u.active ? 'إيقاف' : 'تفعيل') + '</button> <button class="danger sm" data-do="delUser">حذف</button></span></div>';
+          }).join('') +
+          (c.users.length < 3 ? '<div class="row" style="margin-top:8px"><div><input class="nu" dir="ltr" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="off"></div><div><input class="nd" placeholder="الاسم الظاهر (اختياري)"></div><div style="flex:0 0 auto"><button class="sm" data-do="addUser">إضافة مستخدم (' + c.users.length + '/3)</button></div></div>' : '<div class="muted" style="margin-top:6px">وصل المركز للحد الأقصى: 3 مستخدمين.</div>') +
+          '</div>';
+      }).join('') : '<p class="muted">لا توجد مراكز بعد. أنشئ أول مركز من الأعلى.</p>';
+    }).catch(function (e) { if (isAuthErr(e)) logout(); });
+  }
+  $('addCenterBtn').onclick = function () {
+    $('addCenterBtn').disabled = true;
+    call('supervisorAddCenter', TOKEN(), $('newName').value, $('newSlug').value).then(function (c) {
+      $('newName').value = ''; $('newSlug').value = ''; $('slugPreview').textContent = centerLink('…'); loadCenters();
+      showMsg($('secretBox'), 'ok', 'تم إنشاء «' + c.name + '». أضف له مستخدمًا من القائمة أدناه، ثم انسخ الرابط.');
+    }).catch(function (e) { showMsg($('secretBox'), 'err', errText(e)); }).then(function () { $('addCenterBtn').disabled = false; });
+  };
+  $('centersList').onclick = function (e) {
+    var b = e.target.closest('button[data-do]'); if (!b) return;
+    var d = b.getAttribute('data-do'), cardEl = b.closest('.ucard'), cid = cardEl.getAttribute('data-c');
+    var center = centersCache.filter(function (c) { return c.centerId === cid; })[0] || {};
+    var uEl = b.closest('[data-u]'), uname = uEl ? uEl.getAttribute('data-u') : '';
+    var fail = function (er) { showMsg($('secretBox'), 'err', errText(er)); };
+    if (d === 'copyLink') { copyText(b.getAttribute('data-link')).then(function () { b.textContent = 'تم النسخ ✓'; setTimeout(function () { b.textContent = 'نسخ الرابط'; }, 1500); }); }
+    else if (d === 'toggleCenter') { if (!confirm((center.active ? 'إيقاف ' : 'تفعيل ') + center.name + '؟')) return; call('supervisorSetCenterActive', TOKEN(), cid, !center.active).then(loadCenters).catch(fail); }
+    else if (d === 'addUser') {
+      var un = cardEl.querySelector('.nu').value, dn = cardEl.querySelector('.nd').value;
+      call('supervisorAddUser', TOKEN(), cid, un, dn).then(function (r) {
+        loadCenters(); showSecret([['المركز:', r.centerName], ['اسم المستخدم:', r.username], ['الرقم السري:', r.password], ['الرابط:', centerLink(r.slug)]], credMessage(r.centerName, r.slug, r.username, r.password));
+      }).catch(fail);
+    }
+    else if (d === 'resetPw') { if (!confirm('توليد رقم سري جديد لـ ' + uname + '؟ سيتوقف القديم.')) return; call('supervisorResetPassword', TOKEN(), uname).then(function (r) { showSecret([['المركز:', center.name], ['اسم المستخدم:', r.username], ['الرقم السري الجديد:', r.password], ['الرابط:', centerLink(center.slug)]], credMessage(center.name, center.slug, r.username, r.password)); }).catch(fail); }
+    else if (d === 'toggleUser') { var u = center.users.filter(function (x) { return x.username === uname; })[0]; call('supervisorSetUserActive', TOKEN(), uname, !u.active).then(loadCenters).catch(fail); }
+    else if (d === 'delUser') { if (!confirm('حذف المستخدم ' + uname + ' نهائيًا؟')) return; call('supervisorDeleteUser', TOKEN(), uname).then(loadCenters).catch(fail); }
+  };
+
+  /* استعادة الجلسة */
+  if (session && session.token && ((MODE === 'center' && session.role === 'center') || (MODE === 'staff' && session.role !== 'center'))) enter(session);
+})();
+<\/script></body></html>
+
+</script>
 
 <!-- ═══ GATEWAY — external landing page: choose Afif Hospital (restricted)
      or the full Breast/Colon Oncology Pathway. Each choice is password
@@ -2100,6 +2457,16 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
           <div>
             <div style="font-weight:800; font-size:14.5px; color:#EDEFF5" data-i18n="gatewayMocTitle">MOC-R3</div>
             <div style="font-size:12.5px; color:#A0A8C4; font-weight:600; margin-top:2px" data-i18n="gatewayMocDesc">دخول كامل لكل صلاحيات النظام</div>
+          </div>
+          <span style="margin-right:auto; color:#E9C783; font-size:16px">←</span>
+        </div>
+      </button>
+      <button type="button" id="gateway-centers-card" class="gateway-card gw-card" onclick="location.href='?staff'" style="all:unset; cursor:pointer; position:relative; border-radius:18px; padding:2px; animation:gwRotateBorder 5s linear infinite">
+        <div style="background:linear-gradient(160deg,#101d3a,#0e1830); border-radius:16.5px; padding:18px 20px; display:flex; align-items:center; gap:14px">
+          <span style="font-size:28px; flex:none">🩺</span>
+          <div>
+            <div style="font-weight:800; font-size:14.5px; color:#EDEFF5">بوابة المراكز الصحية</div>
+            <div style="font-size:12.5px; color:#A0A8C4; font-weight:600; margin-top:2px">المشرف وفني الأشعة</div>
           </div>
           <span style="margin-right:auto; color:#E9C783; font-size:16px">←</span>
         </div>
@@ -3454,7 +3821,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.53.1</span>
+  <span id="app-version">الإصدار 8.55.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -23265,7 +23632,13 @@ new MutationObserver(mutations => {
 new MutationObserver(() => autoWrapButtonsWithLoadingOverlay())
   .observe(document.body, { childList: true, subtree: true });
 
-initApp();
+// رابط خدمة المراكز (Google Apps Script Web app)
+const CENTERS_API_URL = 'https://script.google.com/macros/s/AKfycbwSgecBZWAMVj41rkC_Trt-srPNN7tNasXZ5Rt-gzDGCpWgNpdTBSNoaTHl0yx5Pke7/exec';
+function initCentersPortal() {
+  const tpl = document.getElementById('centers-doc').textContent.replace(/<\\\/script>/g, '<' + '/script>');
+  document.getElementById('centers-frame').srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + CENTERS_API_URL + "';");
+}
+if (document.documentElement.classList.contains('centers-only')) initCentersPortal(); else initApp();
 </script>
 </body>
 </html>
