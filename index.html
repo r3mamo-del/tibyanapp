@@ -2269,7 +2269,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
       <svg class="ecg" viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M0,15 L150,15 L162,4 L174,26 L186,15 L228,15 L240,7 L252,15 L400,15" stroke="rgba(233,199,131,.16)" stroke-width="1.5" fill="none"/><path d="M0,15 L150,15 L162,4 L174,26 L186,15 L228,15 L240,7 L252,15 L400,15" stroke="#E9C783" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="30 350" style="animation:ecgTravel 2.8s linear infinite"/></svg>
     </div>
     <div id="lcard" class="lcard hidden">
-      <label for="u" data-i18n="username"></label>
+      <label id="uLbl" for="u" data-i18n="username"></label>
       <input id="u" autocomplete="username" dir="ltr" autocapitalize="off" spellcheck="false">
       <label for="p" data-i18n="password"></label>
       <input id="p" type="password" autocomplete="current-password" dir="ltr">
@@ -2494,10 +2494,11 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
   function doLogin() {
     var b = $('loginBtn'); b.disabled = true; $('lerr').textContent = '';
-    call('apiLogin', $('u').value, $('p').value, MODE === 'center' ? SLUG : '').then(function (info) {
+    var UN = EMBED ? 'supervisor' : $('u').value;
+    call('apiLogin', UN, $('p').value, MODE === 'center' ? SLUG : '').then(function (info) {
       if (MODE === 'center' && info.role !== 'center') throw new Error('AUTH');
       if (MODE === 'staff' && info.role === 'center') throw new Error('AUTH');
-      if (EMBED && info.role === 'supervisor') { try { localStorage.setItem(CRED_KEY, JSON.stringify({ u: $('u').value, p: $('p').value })); } catch (e) {} }
+      if (EMBED && info.role === 'supervisor') { try { localStorage.setItem(CRED_KEY, JSON.stringify({ u: UN, p: $('p').value })); } catch (e) {} }
       $('p').value = ''; saveSession(info); enter(info);
     }).catch(function (e) { $('lerr').textContent = errText(e); }).then(function () { b.disabled = false; });
   }
@@ -2694,6 +2695,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   }
 
   /* ───── التهيئة: اللغة والثيم ───── */
+  if (EMBED) { $('u').classList.add('hidden'); $('uLbl').classList.add('hidden'); $('u').value = 'supervisor'; }
   if (EMBED) {
     document.querySelectorAll('.standalone-only').forEach(function (el) { el.classList.add('hidden'); });
     syncFromParent(); try { new MutationObserver(syncFromParent).observe(de, { attributes: true, attributeFilter: ['data-theme', 'data-cvd', 'lang'] }); } catch (e) {}
@@ -4125,7 +4127,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.58.0</span>
+  <span id="app-version">الإصدار 8.58.1</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
