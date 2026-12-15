@@ -2044,8 +2044,217 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   body.printing-report .welcome-banner { display: none !important; }
   body.printing-report #critical-alert-banner { display: none !important; }
 </style>
+<style id="centers-portal-css">
+  #centers-portal { display:none; position:fixed; inset:0; z-index:100000; background:#F3F6F9; }
+  #centers-portal iframe { width:100%; height:100%; border:0; display:block; background:#F3F6F9; }
+  html.centers-only body > *:not(#centers-portal) { display:none !important; }
+  html.centers-only #centers-portal { display:block; }
+</style>
 </head>
 <body>
+<!-- ═══ بوابة المراكز الصحية: تظهر وحدها عند فتح الرابط index.html#centers، ولا يُحمَّل معها أي جزء من راقيب ═══ -->
+<script>if (location.hash === '#centers') document.documentElement.classList.add('centers-only');
+window.addEventListener('hashchange', function () { var c = location.hash === '#centers'; if (c !== document.documentElement.classList.contains('centers-only')) location.reload(); });</script>
+<div id="centers-portal"><iframe id="centers-frame" title="بوابة المراكز الصحية"></iframe></div>
+<script type="text/x-template" id="centers-doc">
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راقيب — بوابة المراكز الصحية</title>
+<style>
+  :root { --bg:#F3F6F9; --surface:#fff; --border:#E4E9EF; --accent:#1B2F52; --accent2:#2E4A7D; --gold:#B8924A; --success:#15803D; --successBg:#E4F5EA; --danger:#C81E1E; --dangerBg:#FBEAEA; --warn:#B45309; --text:#1A2333; --muted:#667085; --label:#4B5768; --shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08); }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Tahoma,"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--text); direction:rtl; }
+  .bar { background:var(--accent); color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .bar b { font-size:17px; } .bar a { color:#fff; font-size:13px; opacity:.85; text-decoration:none; }
+  .wrap { max-width:880px; margin:0 auto; padding:16px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:var(--shadow-sm); }
+  h1 { font-size:19px; margin:0 0 6px; } h2 { font-size:15px; margin:0 0 10px; color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:12px; }
+  .stat { text-align:center; padding:14px 8px; border-radius:12px; border:1px solid var(--border); background:#fff; box-shadow:var(--shadow-sm); }
+  .stat b { display:block; font-size:30px; color:var(--accent); } .stat span { color:var(--muted); font-size:13px; }
+  label { display:block; font-size:13px; color:var(--label); margin:10px 0 4px; }
+  input,select { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font:inherit; background:#fff; color:var(--text); }
+  input:focus,select:focus { outline:2px solid var(--accent2); outline-offset:1px; }
+  button { font:inherit; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; background:var(--accent); color:#fff; }
+  button.ghost { background:#fff; color:var(--text); border:1px solid var(--border); }
+  button.ok { background:var(--success); } button.bad { background:#6b7280; }
+  button:disabled { opacity:.55; cursor:default; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; } .row>* { flex:1 1 180px; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; } .tabs button { flex:1; background:#fff; color:var(--text); border:1px solid var(--border); } .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .msg { padding:10px 12px; border-radius:8px; margin:10px 0; font-size:14px; }
+  .msg.ok { background:var(--successBg); color:var(--success); } .msg.err { background:var(--dangerBg); color:var(--danger); } .msg.info { background:#E8EEF8; color:var(--accent2); }
+  .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; background:var(--gold); color:#fff; margin-inline-start:6px; }
+  .muted { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; } th,td { padding:8px; border-bottom:1px solid var(--border); text-align:right; }
+  .hidden { display:none !important; }
+  .case h3 { margin:0 0 6px; font-size:15px; } .case .meta { color:var(--muted); font-size:13px; line-height:1.9; }
+  .notice { font-size:12px; color:var(--muted); margin-top:16px; text-align:center; }
+</style></head><body>
+<div class="bar"><b>راقيب — بوابة المراكز الصحية</b></div>
+<div class="wrap">
+
+<div id="loginView" class="card" style="max-width:420px;margin:30px auto">
+  <h1>تسجيل الدخول</h1>
+  <p class="muted">أدخل رمز الدخول الخاص بك (مركز صحي، فني أشعة، أو مشرف).</p>
+  <label for="code">رمز الدخول</label>
+  <input id="code" type="password" autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:2px">
+  <div id="loginMsg" class="msg err hidden"></div>
+  <p><button id="loginBtn" style="width:100%">دخول</button></p>
+</div>
+
+<!-- ═══ المركز الصحي ═══ -->
+<div id="centerView" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h1 id="centerName"></h1><button class="ghost" data-logout>خروج</button></div>
+  <div class="grid">
+    <div class="stat"><b id="nRef">–</b><span>الإحالات المرسلة</span></div>
+    <div class="stat"><b id="nExam">–</b><span>تم فحصهن</span></div>
+    <div class="stat"><b id="nPend">–</b><span>بانتظار الحضور</span></div>
+  </div>
+  <div class="tabs"><button id="tabNew" class="on">إحالة جديدة</button><button id="tabCheck">هل فُحصت سابقًا؟</button></div>
+  <div id="paneNew" class="card">
+    <h2>تحويل مستفيدة</h2>
+    <div class="row"><div><label for="f_id">رقم الهوية (10 أرقام)</label><input id="f_id" inputmode="numeric" maxlength="10" dir="ltr"></div>
+    <div><label for="f_name">الاسم</label><input id="f_name"></div></div>
+    <div class="row"><div><label for="f_age">العمر</label><input id="f_age" inputmode="numeric" maxlength="3" dir="ltr"></div>
+    <div><label for="f_mobile">رقم الجوال</label><input id="f_mobile" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx"></div></div>
+    <div class="row"><div><label for="f_type">نوع الفحص</label><select id="f_type"><option value="">اختر…</option><option value="breast">ثدي (ماموغرام)</option><option value="colon">قولون</option></select></div>
+    <div><label for="f_hosp">المستشفى الوجهة</label><input id="f_hosp" list="hospList" placeholder="اختر أو اكتب">
+      <datalist id="hospList"><option>الدرعية</option><option>الدوادمي</option><option>شقراء</option><option>حريملاء</option><option>عفيف</option><option>ساجر</option><option>ثادق</option><option>البجادية</option><option>مرات</option><option>وثيلان</option><option>ضرما</option></datalist></div></div>
+    <label for="f_notes">ملاحظات (اختياري)</label><input id="f_notes">
+    <div id="formMsg" class="msg hidden"></div>
+    <p><button id="submitBtn">إرسال الإحالة</button></p>
+  </div>
+  <div id="paneCheck" class="card hidden">
+    <h2>فحص الهوية</h2><p class="muted">يُظهر فقط هل فُحصت المستفيدة سابقًا أم لا.</p>
+    <label for="c_id">رقم الهوية</label><input id="c_id" inputmode="numeric" maxlength="10" dir="ltr">
+    <p><button id="checkBtn">فحص</button></p><div id="checkMsg" class="msg hidden"></div>
+  </div>
+  <div class="notice">بيانات المستفيدات سرّية، ولا تُظهر هذه الصفحة سوى أرقام مركزك.</div>
+</div>
+
+<!-- ═══ فني الأشعة / المشرف ═══ -->
+<div id="techView" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px"><h1 id="who"></h1><div><button class="ghost" id="refreshBtn">تحديث</button> <button class="ghost" data-logout>خروج</button></div></div>
+  <div id="supCard" class="card hidden"><h2>ملخص المراكز (للمشرف)</h2>
+    <table><thead><tr><th>المركز</th><th>أُرسلت</th><th>حضرن</th><th>لم يحضرن</th><th>بانتظار</th></tr></thead><tbody id="supBody"></tbody></table></div>
+  <div class="card"><h2>الإحالات بانتظار الاعتماد <span id="pendCount" class="muted"></span></h2>
+    <input id="q" placeholder="بحث بالهوية أو الاسم أو المركز"><div id="live" class="muted" style="margin-top:6px">يتحدّث تلقائيًا كل 30 ثانية.</div></div>
+  <div id="actMsg" class="msg hidden"></div>
+  <div id="list"></div>
+  <div class="card"><h2>آخر الاعتمادات</h2><table><tbody id="recent"></tbody></table></div>
+</div>
+</div>
+
+<script>
+  // رابط خدمة Google Apps Script (يُلصق مرة واحدة بعد النشر؛ أو يُحفظ من نافذة الإعداد)
+  var APPS_URL = '';
+  var KEY = 'raqeeb_centers_code', URLKEY = 'raqeeb_centers_url';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function getCode() { try { return sessionStorage.getItem(KEY) || ''; } catch (e) { return window.__c || ''; } }
+  function setCode(c) { try { sessionStorage.setItem(KEY, c); } catch (e) { window.__c = c; } }
+  function clearCode() { try { sessionStorage.removeItem(KEY); } catch (e) {} window.__c = ''; }
+  function appsUrl() { if (APPS_URL) return APPS_URL; try { var u = localStorage.getItem(URLKEY); if (u) return u; } catch (e) {} var v = prompt('الصق رابط خدمة المراكز (Web app URL) مرة واحدة:'); if (v) { try { localStorage.setItem(URLKEY, v.trim()); } catch (e) {} } return (v || '').trim(); }
+  function call(fn) {
+    var args = Array.prototype.slice.call(arguments, 1), url = appsUrl();
+    if (!url) return Promise.reject(new Error('NO_URL'));
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.err); return j.v; });
+  }
+  var ERR = { AUTH:'رمز الدخول غير صحيح.', LOCKED:'محاولات خاطئة كثيرة. حاول بعد 5 دقائق.', FORBIDDEN:'هذا الرمز لا يملك صلاحية هذه الصفحة.',
+    BAD_ID:'رقم الهوية يجب أن يكون 10 أرقام.', BAD_NAME:'أدخل اسم المستفيدة.', BAD_AGE:'العمر يجب أن يكون بين 18 و120.', BAD_MOBILE:'رقم الجوال غير صحيح.',
+    BAD_TYPE:'اختر نوع الفحص.', BAD_DATE:'التاريخ غير صالح.', NOT_FOUND:'الإحالة غير موجودة.', ALREADY_DONE:'تم اعتماد هذه الإحالة مسبقًا.', NO_URL:'لم يُضبط رابط الخدمة.' };
+  function errText(e) { var m = String((e && e.message) || e || ''); for (var k in ERR) if (m.indexOf(k) !== -1) return ERR[k]; return 'تعذّر الاتصال بالخدمة. تأكد من الإنترنت وحاول مرة أخرى.'; }
+  function typeLabel(t) { return t === 'breast' ? 'ثدي' : (t === 'colon' ? 'قولون' : t); }
+  function showMsg(el, kind, t) { el.className = 'msg ' + kind; el.textContent = t; }
+  function isAuthErr(e) { return /AUTH|FORBIDDEN|LOCKED/.test(String(e && e.message)); }
+  function logout() { clearCode(); location.reload(); }
+  document.querySelectorAll('[data-logout]').forEach(function (b) { b.onclick = logout; });
+
+  /* الدخول: الدور يحدد الصفحة */
+  var role = '', timer = null;
+  function login(code) {
+    $('loginBtn').disabled = true; $('loginMsg').classList.add('hidden');
+    return call('apiLogin', code).then(function (info) {
+      setCode(code); role = info.role; $('loginView').classList.add('hidden');
+      if (role === 'center') { $('centerView').classList.remove('hidden'); $('centerName').textContent = info.name; refreshStats(); }
+      else { $('techView').classList.remove('hidden'); $('who').textContent = info.name + (role === 'supervisor' ? ' (مشرف)' : ''); if (role === 'supervisor') $('supCard').classList.remove('hidden'); refresh(true); timer = setInterval(function () { refresh(false); }, 30000); }
+    }).catch(function (e) { clearCode(); showMsg($('loginMsg'), 'err', errText(e)); $('loginMsg').classList.remove('hidden'); })
+      .then(function () { $('loginBtn').disabled = false; });
+  }
+  $('loginBtn').onclick = function () { login($('code').value.trim()); };
+  $('code').onkeydown = function (e) { if (e.key === 'Enter') $('loginBtn').click(); };
+
+  /* المركز */
+  function refreshStats() { call('centerSummary', getCode()).then(function (s) { $('nRef').textContent = s.referred; $('nExam').textContent = s.examined; $('nPend').textContent = s.pending; }).catch(function (e) { if (isAuthErr(e)) logout(); }); }
+  $('tabNew').onclick = function () { $('tabNew').className = 'on'; $('tabCheck').className = ''; $('paneNew').classList.remove('hidden'); $('paneCheck').classList.add('hidden'); };
+  $('tabCheck').onclick = function () { $('tabCheck').className = 'on'; $('tabNew').className = ''; $('paneCheck').classList.remove('hidden'); $('paneNew').classList.add('hidden'); };
+  function payload(force) { return { id:$('f_id').value, name:$('f_name').value, age:$('f_age').value, mobile:$('f_mobile').value, type:$('f_type').value, hospital:$('f_hosp').value, notes:$('f_notes').value, force:!!force }; }
+  function clearForm() { ['f_id','f_name','f_age','f_mobile','f_hosp','f_notes'].forEach(function (i) { $(i).value = ''; }); $('f_type').value = ''; }
+  function send(force) {
+    $('submitBtn').disabled = true;
+    return call('centerSubmit', getCode(), payload(force)).then(function (r) {
+      if (r.ok) { showMsg($('formMsg'), 'ok', 'تم إرسال الإحالة (' + r.referralId + ').'); clearForm(); refreshStats(); return; }
+      if (r.reason === 'PENDING') return showMsg($('formMsg'), 'err', 'هذه المستفيدة محوّلة مسبقًا لنفس الفحص وبانتظار الحضور.');
+      if (r.reason === 'ALREADY_SCREENED') { if (confirm('هذه المستفيدة فُحصت سابقًا بتاريخ ' + r.date + '.\nهل تريد إرسال الإحالة رغم ذلك؟')) return send(true); showMsg($('formMsg'), 'info', 'لم تُرسل الإحالة.'); }
+    }).catch(function (e) { showMsg($('formMsg'), 'err', errText(e)); }).then(function () { $('submitBtn').disabled = false; });
+  }
+  $('submitBtn').onclick = function () { send(false); };
+  $('checkBtn').onclick = function () {
+    $('checkBtn').disabled = true;
+    call('centerCheckId', getCode(), $('c_id').value).then(function (r) {
+      if (r.screened) showMsg($('checkMsg'), 'info', 'نعم، فُحصت سابقًا (' + typeLabel(r.type) + ') بتاريخ ' + r.date + '.'); else showMsg($('checkMsg'), 'ok', 'لا، لم تُفحص سابقًا.');
+    }).catch(function (e) { showMsg($('checkMsg'), 'err', errText(e)); }).then(function () { $('checkBtn').disabled = false; });
+  };
+
+  /* فني الأشعة / المشرف */
+  var seen = null, current = [], newSet = {};
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  $('refreshBtn').onclick = function () { refresh(true); };
+  $('q').oninput = function () { clearTimeout($('q')._t); $('q')._t = setTimeout(function () { refresh(true); }, 350); };
+  function refresh(force) {
+    var code = getCode();
+    call('techPending', code, $('q').value).then(function (rows) {
+      var fresh = [], ids = rows.map(function (r) { return r.referralId; });
+      if (seen === null) seen = {}; else rows.forEach(function (r) { if (!seen[r.referralId]) fresh.push(r.referralId); });
+      rows.forEach(function (r) { seen[r.referralId] = true; });
+      var changed = force || ids.join() !== current.map(function (r) { return r.referralId; }).join();
+      current = rows; if (changed) render(fresh);
+      $('pendCount').textContent = '(' + rows.length + ')';
+      $('live').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA') + (fresh.length ? ' — وصلت ' + fresh.length + ' إحالة جديدة' : '');
+    }).catch(function (e) { if (isAuthErr(e)) logout(); });
+    call('techRecent', code).then(function (rows) {
+      $('recent').innerHTML = rows.length ? rows.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.center) + '</td><td>' + (r.status === 'attended' ? 'حضرت' : 'لم تحضر') + '</td><td class="muted">' + esc(r.at) + '</td></tr>'; }).join('') : '<tr><td class="muted">لا توجد اعتمادات بعد.</td></tr>';
+    }).catch(function () {});
+    if (role === 'supervisor') call('supervisorSummary', code).then(function (rows) {
+      $('supBody').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r.center) + '</td><td>' + r.referred + '</td><td>' + r.examined + '</td><td>' + r.absent + '</td><td>' + r.pending + '</td></tr>'; }).join('');
+    }).catch(function () {});
+  }
+  function render(fresh) {
+    fresh.forEach(function (i) { newSet[i] = true; });
+    if (!current.length) { $('list').innerHTML = '<div class="card muted">لا توجد إحالات بانتظار الاعتماد.</div>'; return; }
+    $('list').innerHTML = current.map(function (r) {
+      return '<div class="card case" data-id="' + esc(r.referralId) + '"><h3>' + esc(r.name) + (newSet[r.referralId] ? '<span class="badge">جديد</span>' : '') + '</h3>' +
+        '<div class="meta">الهوية: <span dir="ltr">' + esc(r.id) + '</span> · العمر: ' + esc(r.age) + ' · الجوال: <span dir="ltr">' + esc(r.mobile) + '</span><br>المركز: ' + esc(r.center) + ' · الفحص: ' + esc(typeLabel(r.type)) + ' · المستشفى: ' + esc(r.hospital || '—') + ' · أُرسلت: ' + esc(r.createdAt) + (r.notes ? '<br>ملاحظة: ' + esc(r.notes) : '') + '</div>' +
+        '<div class="row" style="margin-top:8px"><div><label>تاريخ الفحص</label><input type="date" class="d" value="' + today() + '"></div><div><label>ملاحظة (اختياري)</label><input class="n"></div></div>' +
+        '<p><button class="ok" data-act="attended">اعتماد الحضور</button> <button class="bad" data-act="absent">لم تحضر</button></p></div>';
+    }).join('');
+  }
+  $('list').onclick = function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var card = b.closest('.case'), id = card.getAttribute('data-id'), act = b.getAttribute('data-act'), name = card.querySelector('h3').firstChild.textContent;
+    if (!confirm((act === 'attended' ? 'اعتماد حضور: ' : 'تسجيل عدم حضور: ') + name + ' ؟')) return;
+    var btns = card.querySelectorAll('button'); btns.forEach(function (x) { x.disabled = true; });
+    call('techDecision', getCode(), id, act, card.querySelector('.d').value, card.querySelector('.n').value).then(function () {
+      showMsg($('actMsg'), 'ok', act === 'attended' ? 'تم اعتماد الحضور وتسجيله في الجدول.' : 'تم تسجيل عدم الحضور.'); delete newSet[id]; refresh(true);
+    }).catch(function (err) { showMsg($('actMsg'), 'err', errText(err)); btns.forEach(function (x) { x.disabled = false; }); });
+  };
+  if (getCode()) login(getCode());
+<\/script></body></html>
+
+</script>
 
 <!-- ═══ GATEWAY — external landing page: choose Afif Hospital (restricted)
      or the full Breast/Colon Oncology Pathway. Each choice is password
@@ -3454,9 +3663,10 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.53.1</span>
+  <span id="app-version">الإصدار 8.54.2</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
+  <a id="centers-link" href="#centers" onclick="location.href='index.html#centers'; location.reload(); return false;" style="font-size:12.5px;color:inherit;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px">🏥 بوابة المراكز</a>
 </footer>
 
 <!-- ═══ MASKED PASSWORD CONFIRM MODAL ═══ -->
@@ -23265,7 +23475,14 @@ new MutationObserver(mutations => {
 new MutationObserver(() => autoWrapButtonsWithLoadingOverlay())
   .observe(document.body, { childList: true, subtree: true });
 
-initApp();
+// رابط خدمة المراكز (Google Apps Script Web app — ينتهي بـ /exec). ضعه هنا مرة واحدة.
+const CENTERS_API_URL = '';
+function initCentersPortal() {
+  const tpl = document.getElementById('centers-doc').textContent.replace(/<\\\/script>/g, '<' + '/script>');
+  const url = CENTERS_API_URL.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  document.getElementById('centers-frame').srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + url + "';");
+}
+if (document.documentElement.classList.contains('centers-only')) initCentersPortal(); else initApp();
 </script>
 </body>
 </html>
