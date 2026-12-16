@@ -2047,6 +2047,8 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
 <style id="centers-portal-css">
   #centers-portal { display:none; position:fixed; inset:0; z-index:100000; background:#070d1a; }
   #centers-portal iframe { width:100%; height:100%; border:0; display:block; background:#070d1a; }
+  .afif-only-tab { display:none !important; }
+  html.afif-mode .afif-only-tab { display:flex !important; }
   html.centers-only body > *:not(#centers-portal) { display:none !important; }
   html.centers-only #centers-portal { display:block; }
 </style>
@@ -2768,8 +2770,8 @@ button.locked{opacity:.55;cursor:wait}
   $('loginBtn').onclick = doLogin;
   $('p').onkeydown = $('u').onkeydown = function (e) { if (e.key === 'Enter') doLogin(); };
 
-  function logout() { var t = TOKEN(); saveSession(null); if (EMBED) { try { localStorage.removeItem(CRED_KEY); } catch (e) {} } if (t) call('apiLogout', t).catch(function () {}); location.reload(); }
-  $('logoutBtn').onclick = logout;
+  function logout(explicit) { var t = TOKEN(); saveSession(null); if (EMBED && explicit === true) { try { localStorage.removeItem(CRED_KEY); } catch (e) {} } if (t) call('apiLogout', t).catch(function () {}); location.reload(); }   /* الخروج التلقائي (انتهاء الجلسة) يُبقي الربط ويعيد الدخول بصمت */
+  $('logoutBtn').onclick = function () { logout(true); };
   $('pwBtn').onclick = function () {
     var o = prompt(T('pwOld')); if (o == null) return; var n = prompt(T('pwNew')); if (n == null) return;
     call('apiChangePassword', TOKEN(), o, n).then(function () { if (EMBED) { try { var c = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); if (c) { c.p = n; localStorage.setItem(CRED_KEY, JSON.stringify(c)); } } catch (e) {} } alert(T('pwChanged')); }).catch(function (e) { alert(errText(e)); });
@@ -3271,16 +3273,14 @@ button.locked{opacity:.55;cursor:wait}
   /* ───── في لوحة المشرف: دخول مباشر بالبيانات المحفوظة على الجهاز ───── */
   function autoLogin() {
     var c = null; try { c = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); } catch (e) {}
-    var fresh = false;
-    if (!c || !c.u) { var ap = ''; try { ap = parent.__adminPw || ''; } catch (e) {} if (!ap) return; c = { u: 'supervisor', p: ap }; fresh = true; }
+    if (!c || !c.u) return;
     $('lcard').classList.add('hidden'); setSubKey('signingIn');
     call('apiLogin', c.u, c.p, '').then(function (info) {
       if (info.role !== 'supervisor') throw new Error('AUTH');
-      if (fresh) { try { localStorage.setItem(CRED_KEY, JSON.stringify(c)); } catch (x) {} }
       saveSession(info); enter(info);
     }).catch(function (e) {
-      if (fresh) { setSubKey('subEmbed'); $('lcard').classList.remove('hidden'); return; }   // رقم لوحة عفيف يختلف عن رقم البوابة: يظهر الربط اليدوي
-      try { localStorage.removeItem(CRED_KEY); } catch (x) {} setSubKey('linkExpired'); $('lcard').classList.remove('hidden'); $('lerr').textContent = errText(e);
+      if (/AUTH|LOCKED/.test(String(e && e.message))) { try { localStorage.removeItem(CRED_KEY); } catch (x) {} }   /* خطأ شبكة لا يمسح الربط */
+      setSubKey('linkExpired'); $('lcard').classList.remove('hidden'); $('lerr').textContent = errText(e);
     });
   }
 
@@ -3835,8 +3835,8 @@ button.locked{opacity:.55;cursor:wait}
         <button type="button" class="mode-btn" id="admin-page-btn-printhub" onclick="switchAdminPage('printhub')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="adminBtnPrintHub">طباعة التقارير</span></button>
         <button type="button" class="mode-btn" id="admin-page-btn-positive" onclick="switchAdminPage('positive')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span id="admin-page-btn-positive-label">سجل الحالات الإيجابية لأورام الثدي</span></button>
         <button type="button" class="mode-btn" id="admin-page-btn-b0" onclick="switchAdminPage('b0')" style="flex:1; min-width:120px; display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span data-i18n="adminBtnB0">حالات B0</span></button>
-        <button type="button" class="mode-btn" id="admin-page-btn-centers" onclick="switchAdminPage('centers')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>المراكز الصحية</button>
-        <button type="button" class="mode-btn" id="admin-page-btn-centersdash" onclick="switchAdminPage('centersdash')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>لوحة مراكز عفيف</button>
+        <button type="button" class="mode-btn afif-only-tab" id="admin-page-btn-centers" onclick="switchAdminPage('centers')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>المراكز الصحية</button>
+        <button type="button" class="mode-btn afif-only-tab" id="admin-page-btn-centersdash" onclick="switchAdminPage('centersdash')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>لوحة مراكز عفيف</button>
         <button type="button" class="mode-btn" id="admin-page-btn-settings" onclick="switchAdminPage('settings')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="adminBtnSettings">الإعدادات</span></button>
       </div>
 
@@ -4734,7 +4734,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.65.3</span>
+  <span id="app-version">الإصدار 8.65.4</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -7970,6 +7970,7 @@ function forceFullRepaint() {
   });
 }
 function switchAdminPage(name) {
+  if ((name === 'centers' || name === 'centersdash') && !document.documentElement.classList.contains('afif-mode')) name = 'report';   // المراكز الصحية: دخول عفيف فقط
   document.getElementById('admin-page-positive').style.display = name === 'positive' ? '' : 'none';
   document.getElementById('admin-page-b0').style.display       = name === 'b0'       ? '' : 'none';
   document.getElementById('admin-page-report').style.display   = name === 'report'   ? '' : 'none';
@@ -9525,6 +9526,7 @@ function updateWelcomeBannerText() {
 }
 function applyAfifRestrictions() {
   updateWelcomeBannerText();
+  document.documentElement.classList.add('afif-mode');   // تبويبات المراكز الصحية تظهر لعفيف فقط
   const hide = ids => ids.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
   hide(['admin-page-btn-upload']);
   // Settings tab is open for Afif, but only the parts that are genuinely
@@ -9571,7 +9573,6 @@ function applyAfifRestrictions() {
 
 async function doLogin() {
   const pw = normalizePassword(document.getElementById('pwInput').value);
-  window.__adminPw = document.getElementById('pwInput').value;
   await loadPassword(); // تأكد من أحدث كلمة مرور مشتركة قبل المقارنة
   // كلمة المرور الافتراضية تُقبل دائمًا كصمّام أمان — حتى لو كان هناك رقم
   // محفوظ سابقًا مختلف (تخزين قديم، اختبار سابق، إلخ)، حتى لا يُحبس أحد
