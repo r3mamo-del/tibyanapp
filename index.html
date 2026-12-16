@@ -2546,7 +2546,7 @@ button.locked{opacity:.55;cursor:wait}
       userPh:'اسم المستخدم (إنجليزي)', addUser:'إضافة مستخدم ({n}/3)', maxReached:'وصل المركز للحد الأقصى: 3 مستخدمين.', noCenters:'لا توجد مراكز بعد. أنشئ أول مركز من الأعلى.',
       secCenter:'المركز:', secUser:'اسم المستخدم:', secPw:'الرقم السري:', secPwNew:'الرقم السري الجديد:', secLink:'الرابط:', secNote:'انسخها الآن وسلّمها للمركز، الرقم السري لن يظهر مرة أخرى.',
       msgCenter:'مركز: ', msgLink:'رابط الدخول: ', msgUser:'اسم المستخدم: ', msgPw:'الرقم السري: ',
-      promptNewPw:'الرقم السري الجديد لـ {u} (8 خانات على الأقل):', cfmGen:'توليد رقم سري جديد لـ {u}؟ سيتوقف القديم.', cfmDel:'حذف {u} نهائيًا؟', cfmDelBtn:'اضغط للتأكيد', delDone:'تم حذف {u}.', eDELETE_FAILED:'تعذّر الحذف، حاول مرة أخرى.', cfmToggleC:'{a} {n}؟',
+      promptNewPw:'الرقم السري الجديد لـ {u} (8 خانات على الأقل):', cfmGen:'توليد رقم سري جديد لـ {u}؟ سيتوقف القديم.', cfmDel:'حذف {u} نهائيًا؟', cfmDelBtn:'اضغط للتأكيد', userDone:'تمت العملية: {u} — البيانات في أعلى الصفحة.', delDone:'تم حذف {u}.', eDELETE_FAILED:'تعذّر الحذف، حاول مرة أخرى.', cfmToggleC:'{a} {n}؟',
       pendTitle:'الإحالات بانتظار الاعتماد', searchPh:'بحث بالهوية أو الاسم أو المركز', liveLine:'آخر تحديث: {t}', liveNew:' — وصلت {n} إحالة جديدة',
       noPending:'لا توجد إحالات بانتظار الاعتماد.', newBadge:'جديد', lId:'الهوية', lAge:'العمر', lMobile:'الجوال', lCenter:'المركز', lExam:'الفحص', lHosp:'المستشفى', lSentAt:'أُرسلت', lNote:'ملاحظة',
       examDate:'تاريخ الفحص', noteOpt:'ملاحظة (اختياري)', approve:'اعتماد الحضور', absent:'لم تحضر', cfmApprove:'اعتماد حضور: {n} ؟', cfmAbsent:'تسجيل عدم حضور: {n} ؟',
@@ -2596,7 +2596,7 @@ button.locked{opacity:.55;cursor:wait}
       userPh:'Username (English)', addUser:'Add user ({n}/3)', maxReached:'This center reached the maximum of 3 users.', noCenters:'No centers yet. Create the first one above.',
       secCenter:'Center:', secUser:'Username:', secPw:'Password:', secPwNew:'New password:', secLink:'Link:', secNote:'Copy it now and hand it to the center. The password will not be shown again.',
       msgCenter:'Center: ', msgLink:'Sign-in link: ', msgUser:'Username: ', msgPw:'Password: ',
-      promptNewPw:'New password for {u} (at least 8 characters):', cfmGen:'Generate a new password for {u}? The old one will stop working.', cfmDel:'Permanently delete {u}?', cfmDelBtn:'Tap to confirm', delDone:'{u} deleted.', eDELETE_FAILED:'Could not delete, try again.', cfmToggleC:'{a} {n}?',
+      promptNewPw:'New password for {u} (at least 8 characters):', cfmGen:'Generate a new password for {u}? The old one will stop working.', cfmDel:'Permanently delete {u}?', cfmDelBtn:'Tap to confirm', userDone:'Done: {u} — details are at the top.', delDone:'{u} deleted.', eDELETE_FAILED:'Could not delete, try again.', cfmToggleC:'{a} {n}?',
       pendTitle:'Referrals awaiting approval', searchPh:'Search by ID, name or center', liveLine:'Last update: {t}', liveNew:' — {n} new referral(s)',
       noPending:'No referrals awaiting approval.', newBadge:'New', lId:'ID', lAge:'Age', lMobile:'Mobile', lCenter:'Center', lExam:'Exam', lHosp:'Hospital', lSentAt:'Sent', lNote:'Note',
       examDate:'Exam date', noteOpt:'Note (optional)', approve:'Approve attendance', absent:'No-show', cfmApprove:'Approve attendance: {n}?', cfmAbsent:'Record no-show: {n}?',
@@ -3188,7 +3188,7 @@ button.locked{opacity:.55;cursor:wait}
   $('copyTech').onclick = function () { var b = this; copyText($('techLink').value).then(function () { b.textContent = T('copied'); setTimeout(function () { b.textContent = T('copyTechLink'); }, 1500); }); };
   function showSecret(lines, copyFn) {
     lastSecret = { lines: lines, copyFn: copyFn };
-    var box = $('secretBox'); box.className = 'msg info secret';
+    var box = $('secretBox'); box.className = 'msg info secret'; setTimeout(function () { try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 50);
     box.innerHTML = lines.map(function (l) { return esc(T(l[0])) + ' <b>' + esc(l[1]) + '</b>'; }).join('<br>') +
       '<br><span class="muted">' + T('secNote') + '</span><br><button class="sm" id="copySecret">' + T('copyCreds') + '</button>';
     $('copySecret').onclick = function () { var b = this; copyText(copyFn()).then(function () { b.textContent = T('copied'); }); };
@@ -3207,7 +3207,7 @@ button.locked{opacity:.55;cursor:wait}
           return '<div class="urow' + (u.active ? '' : ' off') + '" data-u="' + esc(u.username) + '"><span><b dir="ltr">' + esc(u.username) + '</b> <span class="muted">' + esc(u.displayName) + (u.active ? '' : ' — ' + T('inactive')) + '</span></span><span>' +
             '<button class="ghost sm" data-do="setPw">' + T('setPw') + '</button> <button class="ghost sm" data-do="resetPw">' + T('gen') + '</button> <button class="ghost sm" data-do="toggleUser">' + T(u.active ? 'stop' : 'activate') + '</button> <button class="danger sm" data-do="delUser">' + T('del') + '</button></span></div>';
         }).join('') +
-        (c.users.length < 3 ? '<div class="row" style="margin-top:8px"><div><input class="nu" dir="ltr" placeholder="' + esc(T('userPh')) + '" autocapitalize="off"></div><div><input class="nd" placeholder="' + esc(T('dispPh')) + '"></div><div><input class="np" dir="ltr" placeholder="' + esc(T('pwOptPh')) + '"></div><div style="flex:0 0 auto"><button class="sm" data-do="addUser">' + T('addUser', { n: c.users.length }) + '</button></div></div>' : '<div class="muted" style="margin-top:6px">' + T('maxReached') + '</div>') +
+        (c.users.length < 3 ? '<div class="row" style="margin-top:8px"><div><input class="nu" dir="ltr" lang="en" spellcheck="false" autocomplete="off" placeholder="' + esc(T('userPh')) + '" autocapitalize="off"></div><div><input class="nd" placeholder="' + esc(T('dispPh')) + '"></div><div><input class="np" dir="ltr" placeholder="' + esc(T('pwOptPh')) + '"></div><div style="flex:0 0 auto"><button class="sm" data-do="addUser">' + T('addUser', { n: c.users.length }) + '</button></div></div>' : '<div class="muted" style="margin-top:6px">' + T('maxReached') + '</div>') +
         '</div>';
     }).join('') : '<p class="muted">' + T('noCenters') + '</p>';
   }
@@ -3230,8 +3230,8 @@ button.locked{opacity:.55;cursor:wait}
     var d = b.getAttribute('data-do'), cardEl = b.closest('.ucard'), cid = cardEl.getAttribute('data-c');
     var center = (centersCache || []).filter(function (c) { return c.centerId === cid; })[0] || {};
     var uEl = b.closest('[data-u]'), uname = uEl ? uEl.getAttribute('data-u') : '';
-    var fail = function (er) { showMsg($('secretBox'), 'err', errText(er)); };
-    var show = function (pwKey) { return function (r) { loadCenters(); showSecret([['secCenter', center.name], ['secUser', r.username], [pwKey, r.password], ['secLink', centerLink(center.slug)]], credMessage(center.name, center.slug, r.username, r.password)); }; };
+    var fail = function (er) { showMsg($('secretBox'), 'err', errText(er)); toast('err', errText(er)); };
+    var show = function (pwKey) { return function (r) { toast('ok', T('userDone', { u: r.username })); loadCenters(); showSecret([['secCenter', center.name], ['secUser', r.username], [pwKey, r.password], ['secLink', centerLink(center.slug)]], credMessage(center.name, center.slug, r.username, r.password)); }; };
     if (d === 'copyLink') { copyText(b.getAttribute('data-link')).then(function () { b.textContent = T('copied'); setTimeout(function () { b.textContent = T('copyLink'); }, 1500); }); }
     else if (d === 'toggleCenter') { if (!confirm(T('cfmToggleC', { a: T(center.active ? 'stopCenter' : 'activateCenter'), n: center.name }).replace(/\s?[؟?]$/, '?'))) return; call('supervisorSetCenterActive', TOKEN(), cid, !center.active).then(loadCenters).catch(fail); }
     else if (d === 'addUser') { call('supervisorAddUser', TOKEN(), cid, cardEl.querySelector('.nu').value, cardEl.querySelector('.nd').value, cardEl.querySelector('.np').value).then(show('secPw')).catch(fail); }
@@ -3267,8 +3267,8 @@ button.locked{opacity:.55;cursor:wait}
   $('staffList').onclick = function (e) {
     var b = e.target.closest('button[data-do]'); if (!b) return;
     var d = b.getAttribute('data-do'), uEl = b.closest('[data-u]'), uname = uEl.getAttribute('data-u');
-    var fail = function (er) { showMsg($('secretBox'), 'err', errText(er)); };
-    var show = function (pwKey) { return function (r) { loadStaff(); showSecret([['secUser', r.username], [pwKey, r.password], ['secLink', baseUrl() + '?staff']], staffMessage(r.username, r.password)); }; };
+    var fail = function (er) { showMsg($('secretBox'), 'err', errText(er)); toast('err', errText(er)); };
+    var show = function (pwKey) { return function (r) { toast('ok', T('userDone', { u: r.username })); loadStaff(); showSecret([['secUser', r.username], [pwKey, r.password], ['secLink', baseUrl() + '?staff']], staffMessage(r.username, r.password)); }; };
     if (d === 'setPw') setUserPassword(uname, show('secPw'));
     else if (d === 'resetPw') { if (!confirm(T('cfmGen', { u: uname }))) return; call('supervisorResetPassword', TOKEN(), uname).then(show('secPwNew')).catch(fail); }
     else if (d === 'toggleUser') { var off = uEl.classList.contains('off'); call('supervisorSetUserActive', TOKEN(), uname, off).then(loadStaff).catch(fail); }
@@ -4750,7 +4750,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.65.5</span>
+  <span id="app-version">الإصدار 8.65.6</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
