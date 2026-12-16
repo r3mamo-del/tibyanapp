@@ -2310,6 +2310,28 @@ button.locked{opacity:.55;cursor:wait}
   .dleg{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;color:var(--muted);font-size:12px;margin-top:16px} .dleg span{display:inline-flex;align-items:center;gap:6px} .dleg i{width:11px;height:11px;border-radius:50%;display:inline-block}
   .dfoot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:8px}
   .dother{margin-top:12px;padding:10px 12px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:12.5px;text-align:center}
+
+  /* ═══ الحجب الكامل: خارج الخدمة + إشعار المشرف ═══ */
+  .gate { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; padding:22px; overflow:auto; text-align:center; background:var(--bg); }
+  .gate.outage { background:radial-gradient(circle at 50% 28%, rgba(200,30,30,.20), transparent 72%), var(--bg); }
+  .gate.notice { background:radial-gradient(circle at 50% 28%, rgba(233,199,131,.26), transparent 72%), var(--bg); }
+  .gbox { max-width:560px; width:100%; margin:auto; background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:34px 26px 28px; box-shadow:var(--shadow-lg); color:var(--text); }
+  .gico { width:88px; height:88px; border-radius:50%; margin:0 auto 18px; display:flex; align-items:center; justify-content:center; }
+  .gate.outage .gico { background:var(--dangerBg); color:var(--danger); animation:gpulse 2.2s ease-in-out infinite; }
+  .gate.notice .gico { background:var(--accentSoft); color:var(--accent2); }
+  @keyframes gpulse { 0%,100% { box-shadow:0 0 0 0 rgba(200,30,30,.35); } 50% { box-shadow:0 0 0 16px rgba(200,30,30,0); } }
+  .gbox h1 { font-size:26px; margin:0 0 14px; color:var(--text); }
+  .gate.outage h1 { color:var(--danger); }
+  .gmsg { font-size:19px; line-height:1.95; color:var(--text); white-space:pre-wrap; word-break:break-word; margin:0 0 16px; }
+  .gmeta { font-size:13px; color:var(--muted); margin:6px 0; }
+  .gate .gack { margin-top:18px; width:100%; font-size:17px; padding:15px; }
+  body.gated { overflow:hidden; }
+  .ctlst { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; font-weight:800; margin-bottom:12px; }
+  .ctlst.on { background:var(--successBg); color:var(--success); } .ctlst.off { background:var(--dangerBg); color:var(--danger); }
+  .ctlst .dot { width:11px; height:11px; border-radius:50%; background:currentColor; flex:none; }
+  button.danger { background:linear-gradient(135deg,#A81818,var(--danger)); } button.okb { background:linear-gradient(135deg,#15803D,var(--success)); }
+  .card textarea { width:100%; min-height:92px; background:var(--bg); border:1.5px solid var(--border); border-radius:10px; color:var(--text); font:inherit; font-size:15px; padding:12px 14px; outline:none; resize:vertical; }
+  .ntst { font-weight:800; font-size:13px; } .ntst.open { color:var(--warn); } .ntst.read { color:var(--success); } .ntst.cancelled { color:var(--muted); }
 </style>
 <body>
 <!-- ═══ شاشة الدخول ═══ -->
@@ -2389,7 +2411,7 @@ button.locked{opacity:.55;cursor:wait}
 
     <!-- الفني / المشرف -->
     <div id="techView" class="hidden">
-      <div id="supNav" class="tabs hidden"><button id="navApprove" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="navApprove"></span></button><button id="navPost"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span data-i18n="navPost"></span></button><button id="navDash"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="navDash"></span></button><button id="navExport"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="navExport"></span></button><button id="navManage"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="navManage"></span></button></div>
+      <div id="supNav" class="tabs hidden"><button id="navApprove" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="navApprove"></span></button><button id="navPost"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span data-i18n="navPost"></span></button><button id="navDash"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="navDash"></span></button><button id="navExport"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="navExport"></span></button><button id="navCtl"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span data-i18n="navCtl"></span></button><button id="navManage"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="navManage"></span></button></div>
       <div id="pageApprove">
         <div id="aPeriod" class="period card"></div>
       <div id="supCard" class="card hidden"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="supTitle"></span></h2>
@@ -2427,6 +2449,32 @@ button.locked{opacity:.55;cursor:wait}
         <div id="expMsg" class="msg hidden"></div>
         <p><button id="expBtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="expBtn"></span></button></p>
       </div></div>
+      <div id="pageCtl" class="hidden">
+        <div class="card">
+          <h2 data-i18n="ctlOutTitle"></h2>
+          <div id="ctlOutStatus" class="ctlst on"></div>
+          <label class="l" for="ctlOutMsg" data-i18n="ctlOutMsgLbl"></label>
+          <textarea id="ctlOutMsg" data-i18n-ph="ctlOutMsgPh" maxlength="600"></textarea>
+          <div class="muted" data-i18n="ctlOutHint" style="margin:6px 0 10px"></div>
+          <div id="ctlOutMsgBox" class="msg hidden"></div>
+          <p><button id="ctlOutBtn" class="danger"></button></p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="ctlNtTitle"></h2>
+          <label class="l" data-i18n="ctlNtPick"></label>
+          <label class="chk"><input type="checkbox" id="ntAll"> <b data-i18n="ctlNtAll"></b></label>
+          <div id="ntPick"></div>
+          <label class="l" for="ntMsg" data-i18n="ctlNtMsgLbl"></label>
+          <textarea id="ntMsg" data-i18n-ph="ctlNtMsgPh" maxlength="1000"></textarea>
+          <div class="muted" data-i18n="ctlNtHint" style="margin:6px 0 10px"></div>
+          <div id="ntMsgBox" class="msg hidden"></div>
+          <p><button id="ntSendBtn" data-i18n="ctlNtSend"></button></p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="ntLogTitle"></h2>
+          <div style="overflow:auto"><table><thead><tr><th data-i18n="thNtCenter"></th><th data-i18n="thNtMsg"></th><th data-i18n="thNtSent"></th><th data-i18n="thNtState"></th><th></th></tr></thead><tbody id="ntLog"></tbody></table></div>
+        </div>
+      </div>
       <div id="pageManage" class="hidden">
 <div id="manageCard" class="card">
         <h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="manageTitle"></span></h2>
@@ -2449,6 +2497,8 @@ button.locked{opacity:.55;cursor:wait}
     </div>
   </div>
 </div>
+
+<div id="gate" class="gate hidden" role="alertdialog" aria-modal="true"></div>
 
 <script>
 (function () {
@@ -2507,6 +2557,16 @@ button.locked{opacity:.55;cursor:wait}
       postCounts:'جاهزة: {r} — بدون نتيجة: {n} — مُرحّلة سابقًا: {p}', postNone:'لا توجد حالات جاهزة للترحيل.', cfmPost:'ترحيل {n} حالة إلى الملف الأساسي؟', postDone:'تم ترحيل {n} حالة.', postSkipped:' وتخطي {n} (مكررة أو غير جاهزة).',
       dashTitle:'لوحة مؤشرات المراكز', sDay:'اليومي', sWeek:'الأسبوعي', sMonth:'الشهري', sCustom:'فترة محددة', dRangeLbl:'الفترة', dFootNote:'المستهدف من إعدادات البرنامج · أرقام مجمّعة بدون بيانات مستفيدات', dUpdated:'آخر تحديث', hospitalName:'مستشفى عفيف', dHospTag:'المستشفى', dCentersWord:'المراكز', dAllTitle:'الإجمالي — المستشفى والمراكز', dAchVs:'الإنجاز مقابل المستهدف', dOf:'من مستهدف', dRemain:'المتبقي للهدف', dPendShort:'بانتظار', dPerf:'أداء المستشفى والمراكز', dRanked:'مرتّبة حسب الإنجاز', dLegMet:'محقق: 96% فأكثر', dLegNear:'قريب: 85% – 95%', dLegNot:'لم يتحقق: أقل من 85%', dOthers:'مصادر أخرى غير محسوبة في الإجمالي', oClinic:'العيادات', oRad:'الأشعة', oCall:'اتصال', oOther:'أخرى', dTarget:'المستهدف', dRefs:'الإحالات', dExam:'المفحوصات', dAch:'الإنجاز', dMet:'محقق', dNear:'قريب', dNotMet:'لم يتحقق', dNoTarget:'لا يوجد مستهدف', dTotal:'الإجمالي', dPending:'بانتظار الحضور',
       eBAD_RESULT:'خيار النتيجة غير صحيح.', eNOT_ATTENDED:'يجب اعتماد الحضور أولًا.', eALREADY_POSTED:'تم ترحيل هذه الحالة للملف الأساسي، لا يمكن تعديل نتيجتها.', eMAIN_UNREACHABLE:'تعذّر الوصول إلى الملف المرجعي الأساسي. حاول لاحقًا أو تواصل مع المشرف.', xResult:'النتيجة',
+      navCtl:'الحالة والإشعارات', ctlOutTitle:'حالة الخدمة', ctlOutOnTxt:'الخدمة متوقفة: الجهاز خارج الخدمة', ctlOutOffTxt:'الخدمة تعمل: الإحالة متاحة للمراكز', ctlOutSince:'منذ {t} — بواسطة {b}',
+      ctlOutMsgLbl:'نص الرسالة التي تظهر لجميع المراكز', ctlOutMsgPh:'مثال: جهاز الماموغرام خارج الخدمة للصيانة. يُرجى عدم إحالة مستفيدات حتى إشعار آخر.', ctlOutHint:'عند الإيقاف تُحجب صفحة كل المراكز بالكامل ولا يمكنها إرسال أي إحالة حتى تعيد تشغيل الخدمة.',
+      ctlOutStop:'إيقاف الخدمة (الجهاز خارج الخدمة)', ctlOutStart:'إعادة تشغيل الخدمة', cfmOutStop:'إيقاف الخدمة وحجب صفحات كل المراكز؟', cfmOutStart:'إعادة تشغيل الخدمة وفتح الصفحات للمراكز؟',
+      outStopped:'تم إيقاف الخدمة. صفحات المراكز محجوبة الآن.', outStarted:'تمت إعادة تشغيل الخدمة.',
+      ctlNtTitle:'إرسال إشعار لمركز', ctlNtPick:'اختر المركز أو المراكز:', ctlNtAll:'كل المراكز', ctlNtMsgLbl:'نص الإشعار', ctlNtMsgPh:'اكتب الملاحظة التي ستظهر بكامل الشاشة…', ctlNtSend:'إرسال الإشعار',
+      ctlNtHint:'يظهر الإشعار بكامل الشاشة ولا تُفتح صفحة المركز حتى يؤكد أحد مستخدميه القراءة، ويُسجَّل اسمه.', ntSent:'تم إرسال الإشعار إلى {n} مركز.', ntLogTitle:'سجل الإشعارات', ntNone:'لا توجد إشعارات بعد.',
+      thNtCenter:'المركز', thNtMsg:'الإشعار', thNtSent:'أُرسل', thNtState:'الحالة', ntOpen:'بانتظار القراءة', ntRead:'تم الاستلام: {n} ({u}) — {t}', ntCancelled:'مُلغى', ntCancel:'إلغاء', cfmNtCancel:'إلغاء هذا الإشعار؟',
+      gOutTitle:'الجهاز خارج الخدمة حاليًا', gOutDefault:'إرسال الإحالات متوقف مؤقتًا. ستُفتح الصفحة تلقائيًا عند عودة الخدمة.', gSince:'منذ: {t}', gAuto:'تتحدّث هذه الصفحة تلقائيًا، لا حاجة لإعادة تحميلها.',
+      gNtTitle:'إشعار من المشرف', gNtFrom:'من: {b} — {t}', gNtCount:'إشعار {i} من {n}', gNtAck:'قرأتُ الإشعار وأؤكد الاستلام', gNtWho:'سيُسجَّل الاستلام باسم: {u}',
+      eOUTAGE:'الجهاز خارج الخدمة حاليًا، لا يمكن إرسال إحالات.', eNOTICE_PENDING:'يوجد إشعار من المشرف لم يُؤكَّد استلامه.', eBAD_NOTICE:'اكتب نص الإشعار (حتى 1000 حرف).', eBAD_CENTER:'اختر مركزًا واحدًا على الأقل.',
       pageTitle:'راقيب — بوابة المراكز الصحية', logo:'EN'
     },
     en: {
@@ -2547,6 +2607,16 @@ button.locked{opacity:.55;cursor:wait}
       postCounts:'Ready: {r} — No result: {n} — Already posted: {p}', postNone:'No cases ready to post.', cfmPost:'Post {n} case(s) to the main file?', postDone:'{n} case(s) posted.', postSkipped:' and {n} skipped (duplicate or not ready).',
       dashTitle:'Centers dashboard', sDay:'Daily', sWeek:'Weekly', sMonth:'Monthly', sCustom:'Custom', dRangeLbl:'Period', dFootNote:'Targets from app settings · aggregated numbers, no beneficiary data', dUpdated:'Last update', hospitalName:'Afif Hospital', dHospTag:'Hospital', dCentersWord:'Centers', dAllTitle:'Total — hospital & centers', dAchVs:'Achievement vs target', dOf:'of target', dRemain:'Left to target', dPendShort:'Awaiting', dPerf:'Hospital & centers performance', dRanked:'Ranked by achievement', dLegMet:'Achieved: 96% or more', dLegNear:'Close: 85% – 95%', dLegNot:'Not achieved: under 85%', dOthers:'Other sources not in the total', oClinic:'Clinics', oRad:'Radiology', oCall:'Call', oOther:'Other', dTarget:'Target', dRefs:'Referrals', dExam:'Examined', dAch:'Achievement', dMet:'Achieved', dNear:'Close', dNotMet:'Not achieved', dNoTarget:'No target set', dTotal:'Total', dPending:'Awaiting attendance',
       eBAD_RESULT:'Invalid result option.', eNOT_ATTENDED:'Approve attendance first.', eALREADY_POSTED:'This case was already posted to the main file; its result can no longer be edited.', eMAIN_UNREACHABLE:'Could not reach the main reference file. Try again later or contact the supervisor.', xResult:'Result',
+      navCtl:'Status & notices', ctlOutTitle:'Service status', ctlOutOnTxt:'Service stopped: the machine is out of service', ctlOutOffTxt:'Service running: centers can refer', ctlOutSince:'since {t} — by {b}',
+      ctlOutMsgLbl:'Message shown to all centers', ctlOutMsgPh:'e.g. The mammography machine is out of service for maintenance. Please do not refer beneficiaries until further notice.', ctlOutHint:'While stopped, every center page is fully blocked and no referral can be sent until you restart the service.',
+      ctlOutStop:'Stop service (machine out of service)', ctlOutStart:'Restart service', cfmOutStop:'Stop the service and block all centers\' pages?', cfmOutStart:'Restart the service and unblock the centers?',
+      outStopped:'Service stopped. Center pages are now blocked.', outStarted:'Service restarted.',
+      ctlNtTitle:'Send a notice to a center', ctlNtPick:'Choose one or more centers:', ctlNtAll:'All centers', ctlNtMsgLbl:'Notice text', ctlNtMsgPh:'Write the note that will fill the center\'s screen…', ctlNtSend:'Send notice',
+      ctlNtHint:'The notice fills the whole screen and the center page stays locked until one of its users confirms reading; their name is recorded.', ntSent:'Notice sent to {n} center(s).', ntLogTitle:'Notices log', ntNone:'No notices yet.',
+      thNtCenter:'Center', thNtMsg:'Notice', thNtSent:'Sent', thNtState:'Status', ntOpen:'Awaiting read', ntRead:'Received by: {n} ({u}) — {t}', ntCancelled:'Cancelled', ntCancel:'Cancel', cfmNtCancel:'Cancel this notice?',
+      gOutTitle:'The machine is currently out of service', gOutDefault:'Referrals are temporarily paused. This page will open automatically when service resumes.', gSince:'Since: {t}', gAuto:'This page updates automatically; no need to reload.',
+      gNtTitle:'Notice from the supervisor', gNtFrom:'From: {b} — {t}', gNtCount:'Notice {i} of {n}', gNtAck:'I have read the notice and confirm receipt', gNtWho:'Receipt will be recorded under: {u}',
+      eOUTAGE:'The machine is out of service; referrals cannot be sent.', eNOTICE_PENDING:'A supervisor notice is awaiting your confirmation.', eBAD_NOTICE:'Write the notice text (up to 1000 characters).', eBAD_CENTER:'Select at least one center.',
       pageTitle:'Raqeeb — Health Centers Portal', logo:'عربي'
     }
   };
@@ -2578,7 +2648,7 @@ button.locked{opacity:.55;cursor:wait}
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = T(el.getAttribute('data-i18n-ph')); });
   }
   function applyAll() {
-    applyStatic(); applyLook(); setSubKey(subKey);
+    applyStatic(); applyLook(); setSubKey(subKey); gateSig = ''; renderGate(); if (ctlOut) { renderCtlOut(); renderNtLog(); renderNtPick(); }
     if (session) { setBarTitles(session); }
     if (MODE === 'dash') $('barTitle').textContent = T('dashTitle');
     rebuildPeriods(); if (postData) renderPost(); if (dashRows) renderDash();
@@ -2641,7 +2711,7 @@ button.locked{opacity:.55;cursor:wait}
     inflight++; callSeq++;
     return fetch(APPS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { inflight--; if (!j.ok) throw new Error(j.err); return j.v; }, function (e) { inflight--; throw e; });
+      .then(function (j) { inflight--; if (!j.ok) { if (MODE === 'center' && /OUTAGE|NOTICE_PENDING/.test(String(j.err))) setTimeout(pollGate, 0); throw new Error(j.err); } return j.v; }, function (e) { inflight--; throw e; });
   }
   /* منع الضغط المتكرر: بعد الضغط على أي زر حفظ/اعتماد يُقفل حتى انتهاء الطلب */
   document.addEventListener('click', function (e) {
@@ -2656,7 +2726,7 @@ button.locked{opacity:.55;cursor:wait}
       (function w() { if (inflight === 0 || Date.now() - t0 > 40000) rel(); else setTimeout(w, 150); })();
     }, 60);
   }, true);
-  var ERRCODES = ['AUTH','LOCKED','FORBIDDEN','BAD_ID','BAD_NAME','BAD_AGE','BAD_MOBILE','BAD_TYPE','BAD_DATE','NOTES_REQUIRED','SCREENED_YEAR','BAD_RESULT','NOT_ATTENDED','ALREADY_POSTED','MAIN_UNREACHABLE','NOT_FOUND','ALREADY_DONE','NO_URL','BAD_SLUG','DUP_SLUG','DUP_NAME','BAD_USERNAME','DUP_USER','MAX_USERS','WEAK_PASSWORD'];
+  var ERRCODES = ['AUTH','LOCKED','FORBIDDEN','BAD_ID','BAD_NAME','BAD_AGE','BAD_MOBILE','BAD_TYPE','BAD_DATE','NOTES_REQUIRED','SCREENED_YEAR','BAD_RESULT','NOT_ATTENDED','ALREADY_POSTED','MAIN_UNREACHABLE','NOT_FOUND','ALREADY_DONE','NO_URL','BAD_SLUG','DUP_SLUG','DUP_NAME','BAD_USERNAME','DUP_USER','MAX_USERS','WEAK_PASSWORD','OUTAGE','NOTICE_PENDING','BAD_NOTICE','BAD_CENTER'];
   function errText(e) { var m = String((e && e.message) || e || ''); for (var i = 0; i < ERRCODES.length; i++) if (m.indexOf(ERRCODES[i]) !== -1) return T('e' + ERRCODES[i]); return T('eNET'); }
   function isAuthErr(e) { return /AUTH|LOCKED/.test(String(e && e.message)); }
   var CHECK_IC = '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -2709,7 +2779,7 @@ button.locked{opacity:.55;cursor:wait}
   }
   function enter(info) {
     $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); setBarTitles(info);
-    if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); }
+    if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); startGatePolling(); pollGate(); }
     else {
       $('techView').classList.remove('hidden');
       if (info.role === 'supervisor') { $('supCard').classList.remove('hidden'); $('supNav').classList.remove('hidden'); loadCenters(); loadStaff(); showSupPage(MODE === 'dash' ? 'dash' : (START || 'approve')); if (MODE === 'dash') { $('supNav').classList.add('hidden'); $('supCard').classList.add('hidden'); } }
@@ -2891,14 +2961,110 @@ button.locked{opacity:.55;cursor:wait}
     }).catch(function (err) { showMsg($('actMsg'), 'err', errText(err)); btns.forEach(function (x) { x.disabled = false; }); });
   };
 
-  var SUP_PAGES = [['approve', 'navApprove', 'pageApprove'], ['post', 'navPost', 'pagePost'], ['dash', 'navDash', 'pageDash'], ['export', 'navExport', 'pageExport'], ['manage', 'navManage', 'pageManage']];
+  var SUP_PAGES = [['approve', 'navApprove', 'pageApprove'], ['post', 'navPost', 'pagePost'], ['dash', 'navDash', 'pageDash'], ['export', 'navExport', 'pageExport'], ['ctl', 'navCtl', 'pageCtl'], ['manage', 'navManage', 'pageManage']];
   function showSupPage(p) {
     SUP_PAGES.forEach(function (x) { $(x[1]).className = (p === x[0] ? 'on' : '') + ''; $(x[2]).classList.toggle('hidden', p !== x[0]); });
-    if (p === 'export') renderExpList(); if (p === 'post') loadPost(); if (p === 'dash') loadDash();
+    if (p === 'export') renderExpList(); if (p === 'post') loadPost(); if (p === 'dash') loadDash(); if (p === 'ctl') loadCtl(true);
   }
   window.__goPage = showSupPage;
   SUP_PAGES.forEach(function (x) { $(x[1]).onclick = function () { showSupPage(x[0]); }; });
 
+
+
+  /* ═════════ الحجب الكامل (شاشة المركز): خارج الخدمة + إشعار المشرف ═════════ */
+  var gateState = { outage: { on: false }, notices: [], user: '' }, gateSig = '', gateTimer = null;
+  var GATE_ICO = {
+    outage: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    notice: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>'
+  };
+  function renderGate() {
+    var g = $('gate'), o = gateState.outage || { on: false }, n = gateState.notices || [];
+    var kind = o.on ? 'outage' : (n.length ? 'notice' : '');
+    var sig = kind + '|' + LANG + '|' + (kind === 'outage' ? o.msg + o.since : (n[0] ? n[0].id + n.length : ''));
+    if (sig === gateSig) return; gateSig = sig;
+    document.body.classList.toggle('gated', !!kind);
+    if (!kind) { g.className = 'gate hidden'; g.innerHTML = ''; return; }
+    g.className = 'gate ' + kind;
+    if (kind === 'outage') {
+      g.innerHTML = '<div class="gbox"><div class="gico">' + GATE_ICO.outage + '</div><h1>' + T('gOutTitle') + '</h1><p class="gmsg">' + esc(o.msg || T('gOutDefault')) + '</p>'
+        + (o.since ? '<p class="gmeta">' + T('gSince', { t: esc(o.since) }) + '</p>' : '') + '<p class="gmeta">' + T('gAuto') + '</p></div>';
+    } else {
+      var x = n[0];
+      g.innerHTML = '<div class="gbox"><div class="gico">' + GATE_ICO.notice + '</div><h1>' + T('gNtTitle') + '</h1>'
+        + (n.length > 1 ? '<p class="gmeta">' + T('gNtCount', { i: 1, n: n.length }) + '</p>' : '')
+        + '<p class="gmsg">' + esc(x.msg) + '</p><p class="gmeta">' + T('gNtFrom', { b: esc(x.by), t: esc(x.at) }) + '</p>'
+        + '<button type="button" id="gAck" class="gold gack" data-id="' + esc(x.id) + '">' + T('gNtAck') + '</button>'
+        + '<p class="gmeta">' + T('gNtWho', { u: esc(gateState.user || (session && session.name) || '') }) + '</p></div>';
+      var b = $('gAck'); if (b) b.focus();
+    }
+  }
+  function setGate(d) { gateState = d || gateState; renderGate(); }
+  function pollGate() {
+    if (MODE !== 'center') return;
+    var p = (session && session.token) ? call('centerGate', TOKEN()) : call('publicOutage').then(function (o) { return { outage: o, notices: [], user: '' }; });
+    p.then(setGate).catch(function (e) { if (session && isAuthErr(e)) logout(); });
+  }
+  function startGatePolling() {
+    if (MODE !== 'center' || gateTimer) return;
+    gateTimer = setInterval(function () { if (!document.hidden) pollGate(); }, 15000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) pollGate(); });
+  }
+  $('gate').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#gAck'); if (!b || b.disabled) return;
+    b.disabled = true;
+    call('centerAckNotice', TOKEN(), b.getAttribute('data-id')).then(function () { return call('centerGate', TOKEN()); })
+      .then(setGate).catch(function (er) { b.disabled = false; if (isAuthErr(er)) return logout(); alert(errText(er)); });
+  });
+
+  /* ═════════ المشرف: حالة الخدمة + إرسال الإشعارات + السجل ═════════ */
+  var ctlOut = null, ntRows = [];
+  function renderCtlOut() {
+    if (!ctlOut) return; var on = !!ctlOut.on;
+    $('ctlOutStatus').className = 'ctlst ' + (on ? 'off' : 'on');
+    $('ctlOutStatus').innerHTML = '<span class="dot"></span><span>' + T(on ? 'ctlOutOnTxt' : 'ctlOutOffTxt') + (on && ctlOut.since ? '<br><small style="font-weight:600">' + T('ctlOutSince', { t: esc(ctlOut.since), b: esc(ctlOut.by || '') }) + '</small>' : '') + '</span>';
+    $('ctlOutBtn').className = on ? 'okb' : 'danger'; $('ctlOutBtn').textContent = T(on ? 'ctlOutStart' : 'ctlOutStop');
+    $('ctlOutMsg').parentNode.querySelectorAll('label.l,textarea,.muted').forEach(function (x) { x.classList.toggle('hidden', on); });
+  }
+  function renderNtPick() {
+    if (!centersCache) return;
+    var keep = {}; document.querySelectorAll('.ntc:checked').forEach(function (c) { keep[c.value] = true; });
+    $('ntPick').innerHTML = centersCache.filter(function (c) { return c.active; }).map(function (c) { return '<label class="chk"><input type="checkbox" class="ntc" value="' + esc(c.centerId) + '"' + (keep[c.centerId] ? ' checked' : '') + '> ' + esc(c.name) + '</label>'; }).join('');
+  }
+  function renderNtLog() {
+    $('ntLog').innerHTML = ntRows.length ? ntRows.map(function (r) {
+      var st = r.status === 'read' ? '<span class="ntst read">' + T('ntRead', { n: esc(r.ackedByName), u: esc(r.ackedByUser), t: esc(r.ackedAt) }) + '</span>'
+        : (r.status === 'open' ? '<span class="ntst open">' + T('ntOpen') + '</span>' : '<span class="ntst cancelled">' + T('ntCancelled') + '</span>');
+      return '<tr><td>' + esc(r.center) + '</td><td style="white-space:pre-wrap;max-width:260px">' + esc(r.msg) + '</td><td>' + esc(r.at) + '<div class="muted">' + esc(r.by) + '</div></td><td>' + st + '</td><td>' + (r.status === 'open' ? '<button class="sm ntcancel" data-id="' + esc(r.id) + '">' + T('ntCancel') + '</button>' : '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="5" class="muted">' + T('ntNone') + '</td></tr>';
+  }
+  function loadCtl(full) {
+    call('supervisorGetOutage', TOKEN()).then(function (o) { ctlOut = o; renderCtlOut(); }).catch(function (e) { if (isAuthErr(e)) logout(); });
+    call('supervisorNotices', TOKEN()).then(function (rows) { ntRows = rows; renderNtLog(); }).catch(function () {});
+    if (full) {
+      if (centersCache) renderNtPick(); else call('supervisorCenters', TOKEN()).then(function (rows) { centersCache = rows; renderNtPick(); }).catch(function () {});
+    }
+  }
+  $('ctlOutBtn').onclick = function () {
+    var on = !(ctlOut && ctlOut.on), b = this;
+    if (!confirm(T(on ? 'cfmOutStop' : 'cfmOutStart'))) return;
+    b.disabled = true;
+    call('supervisorSetOutage', TOKEN(), on, $('ctlOutMsg').value).then(function (o) { ctlOut = o; renderCtlOut(); showMsg($('ctlOutMsgBox'), 'ok', T(on ? 'outStopped' : 'outStarted')); })
+      .catch(function (e) { showMsg($('ctlOutMsgBox'), 'err', errText(e)); }).then(function () { b.disabled = false; });
+  };
+  $('ntAll').onchange = function () { var on = this.checked; document.querySelectorAll('.ntc').forEach(function (c) { c.checked = on; }); };
+  $('ntSendBtn').onclick = function () {
+    var ids = []; if ($('ntAll').checked) ids = ['ALL']; else document.querySelectorAll('.ntc:checked').forEach(function (c) { ids.push(c.value); });
+    var b = this; b.disabled = true;
+    call('supervisorSendNotice', TOKEN(), ids, $('ntMsg').value).then(function (r) {
+      showMsg($('ntMsgBox'), 'ok', T('ntSent', { n: r.count })); $('ntMsg').value = ''; $('ntAll').checked = false; document.querySelectorAll('.ntc').forEach(function (c) { c.checked = false; }); loadCtl(false);
+    }).catch(function (e) { showMsg($('ntMsgBox'), 'err', errText(e)); }).then(function () { b.disabled = false; });
+  };
+  $('ntLog').onclick = function (e) {
+    var b = e.target.closest && e.target.closest('.ntcancel'); if (!b) return;
+    if (!confirm(T('cfmNtCancel'))) return;
+    call('supervisorCancelNotice', TOKEN(), b.getAttribute('data-id')).then(function () { loadCtl(false); }).catch(function (er) { showMsg($('ntMsgBox'), 'err', errText(er)); });
+  };
+  setInterval(function () { if (session && session.role === 'supervisor' && !document.hidden && $('pageCtl') && !$('pageCtl').classList.contains('hidden')) loadCtl(false); }, 20000);
 
   /* الترحيل إلى الملف الأساسي */
   var postData = null;
@@ -3135,7 +3301,7 @@ button.locked{opacity:.55;cursor:wait}
     ['supNav', 'supCard', 'pwBtn', 'logoutBtn', 'backBtn'].forEach(function (i) { if ($(i)) $(i).classList.add('hidden'); });
     $('barTitle').textContent = T('dashTitle'); $('barSub').textContent = '';
     showSupPage('dash'); setInterval(function () { if (!document.hidden) loadDash(); }, 60000);
-  } else startLogin();
+  } else { startLogin(); if (MODE === 'center') startGatePolling(); }
   if (MODE !== 'dash' && EMBED && !(session && session.token)) autoLogin();
   if (MODE !== 'dash' && session && session.token && ((MODE === 'center' && session.role === 'center') || (MODE === 'staff' && session.role !== 'center') || (MODE === 'dash' && session.role === 'supervisor'))) enter(session);
 })();
@@ -4554,7 +4720,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.64.1</span>
+  <span id="app-version">الإصدار 8.65.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
