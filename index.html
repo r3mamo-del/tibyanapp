@@ -2312,6 +2312,8 @@ button.locked{opacity:.55;cursor:wait}
   .dother{margin-top:12px;padding:10px 12px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:12.5px;text-align:center}
 
   /* ═══ الحجب الكامل: خارج الخدمة + إشعار المشرف ═══ */
+  html.emb #loginScreen { min-height:520px; }
+  html.emb body { overflow-y:hidden; }
   .gate { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; padding:22px; overflow:auto; text-align:center; background:var(--bg); }
   .gate.outage { background:radial-gradient(circle at 50% 28%, rgba(200,30,30,.20), transparent 72%), var(--bg); }
   .gate.notice { background:radial-gradient(circle at 50% 28%, rgba(233,199,131,.26), transparent 72%), var(--bg); }
@@ -3302,6 +3304,11 @@ button.locked{opacity:.55;cursor:wait}
     ['cvdBtn', 'cvdBtn2'].forEach(function (i) { $(i).onclick = toggleCvd; });
   }
   applyStatic(); applyLook();
+  if (EMBED) {   /* داخل لوحة المشرف: الإطار يأخذ طول المحتوى فتظهر الصفحة كاملة وتتمرر مع الصفحة الرئيسية */
+    var sendH = function () { try { var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); parent.__centersH && parent.__centersH(h); } catch (e) {} };
+    try { new ResizeObserver(sendH).observe(document.body); } catch (e) { setInterval(sendH, 500); }
+    setInterval(sendH, 1500); sendH();
+  }
   if (MODE === 'dash') {
     /* صفحة المؤشرات العامة: بدون دخول ولا أي محتوى آخر */
     $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); $('techView').classList.remove('hidden');
@@ -3834,7 +3841,7 @@ button.locked{opacity:.55;cursor:wait}
       </div>
 
 
-      <div id="admin-page-centers" style="display:none; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:var(--bg)"><iframe id="centers-tab-frame" title="بوابة المراكز الصحية" style="display:block; width:100%; height:calc(100vh - 170px); min-height:600px; border:0; background:var(--bg)"></iframe></div>
+      <div id="admin-page-centers" style="display:none; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:var(--bg)"><iframe id="centers-tab-frame" title="بوابة المراكز الصحية" style="display:block; width:100%; height:700px; border:0; background:var(--bg)"></iframe></div>
 
       <div id="admin-page-settings" style="display:none">
 
@@ -4727,7 +4734,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.65.2</span>
+  <span id="app-version">الإصدار 8.65.3</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -24557,6 +24564,7 @@ function loadCentersTab(start) {
   fr.srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + CENTERS_API_URL + "';").replace('var EMBED = false;', 'var EMBED = true;').replace("var START = '';", "var START = '" + (start || 'approve') + "';");
 }
 // مستهدفات عفيف (المستشفى والمراكز) لتستخدمها لوحة مراكز عفيف
+window.__centersH = function (h) { const f = document.getElementById('centers-tab-frame'); if (f && h > 300) f.style.height = Math.ceil(h) + 'px'; };
 window.getAfifTargetsForPortal = async function () { try { await loadAfifFacilityTargets(); } catch (e) {} return JSON.parse(JSON.stringify(afifFacilityTargets)); };
 function initCentersPortal() {
   const tpl = document.getElementById('centers-doc').textContent.replace(/<\\\/script>/g, '<' + '/script>');
