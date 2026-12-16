@@ -3269,17 +3269,24 @@ button.locked{opacity:.55;cursor:wait}
   /* ───── في لوحة المشرف: دخول مباشر بالبيانات المحفوظة على الجهاز ───── */
   function autoLogin() {
     var c = null; try { c = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); } catch (e) {}
-    if (!c || !c.u) return;
+    var fresh = false;
+    if (!c || !c.u) { var ap = ''; try { ap = parent.__adminPw || ''; } catch (e) {} if (!ap) return; c = { u: 'supervisor', p: ap }; fresh = true; }
     $('lcard').classList.add('hidden'); setSubKey('signingIn');
-    call('apiLogin', c.u, c.p, '').then(function (info) { if (info.role !== 'supervisor') throw new Error('AUTH'); saveSession(info); enter(info); })
-      .catch(function (e) { try { localStorage.removeItem(CRED_KEY); } catch (x) {} setSubKey('linkExpired'); $('lcard').classList.remove('hidden'); $('lerr').textContent = errText(e); });
+    call('apiLogin', c.u, c.p, '').then(function (info) {
+      if (info.role !== 'supervisor') throw new Error('AUTH');
+      if (fresh) { try { localStorage.setItem(CRED_KEY, JSON.stringify(c)); } catch (x) {} }
+      saveSession(info); enter(info);
+    }).catch(function (e) {
+      if (fresh) { setSubKey('subEmbed'); $('lcard').classList.remove('hidden'); return; }   // رقم لوحة عفيف يختلف عن رقم البوابة: يظهر الربط اليدوي
+      try { localStorage.removeItem(CRED_KEY); } catch (x) {} setSubKey('linkExpired'); $('lcard').classList.remove('hidden'); $('lerr').textContent = errText(e);
+    });
   }
 
   /* ───── التهيئة: اللغة والثيم ───── */
   if (EMBED) { $('u').classList.add('hidden'); $('uLbl').classList.add('hidden'); $('u').value = 'supervisor'; }
   if (EMBED) {
     document.querySelectorAll('#loginScreen .standalone-only').forEach(function (el) { el.classList.add('hidden'); });
-    $('backBtn').classList.remove('hidden'); $('backBtn').onclick = function () { try { parent.switchAdminPage('report'); } catch (e) {} };
+    $('backBtn').classList.add('hidden');   /* داخل لوحة المشرف: شريط التبويبات الرئيسي يبقى ظاهرًا فوق الصفحة */
     $('langBtn').onclick = function () { try { parent.toggleLanguage(); } catch (e) {} };
     $('themeBtn').onclick = function () { try { parent.toggleTheme(); } catch (e) {} };
     $('cvdBtn').onclick = function () { try { parent.toggleColorblindMode(); } catch (e) {} };
@@ -3827,7 +3834,7 @@ button.locked{opacity:.55;cursor:wait}
       </div>
 
 
-      <div id="admin-page-centers" style="display:none; position:fixed; inset:0; z-index:9000; background:var(--bg)"><iframe id="centers-tab-frame" title="بوابة المراكز الصحية" style="display:block; width:100%; height:100%; border:0; background:var(--bg)"></iframe></div>
+      <div id="admin-page-centers" style="display:none; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:var(--bg)"><iframe id="centers-tab-frame" title="بوابة المراكز الصحية" style="display:block; width:100%; height:calc(100vh - 170px); min-height:600px; border:0; background:var(--bg)"></iframe></div>
 
       <div id="admin-page-settings" style="display:none">
 
@@ -4720,7 +4727,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.65.0</span>
+  <span id="app-version">الإصدار 8.65.2</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -9557,6 +9564,7 @@ function applyAfifRestrictions() {
 
 async function doLogin() {
   const pw = normalizePassword(document.getElementById('pwInput').value);
+  window.__adminPw = document.getElementById('pwInput').value;
   await loadPassword(); // تأكد من أحدث كلمة مرور مشتركة قبل المقارنة
   // كلمة المرور الافتراضية تُقبل دائمًا كصمّام أمان — حتى لو كان هناك رقم
   // محفوظ سابقًا مختلف (تخزين قديم، اختبار سابق، إلخ)، حتى لا يُحبس أحد
@@ -24541,7 +24549,6 @@ const CENTERS_API_URL = 'https://script.google.com/macros/s/AKfycbzK4F0PDlnL9Cxs
 // تبويب «المراكز الصحية» داخل لوحة المشرف: يُحمَّل مرة واحدة عند أول فتح
 function loadCentersTab(start) {
   const pgc = document.getElementById('admin-page-centers');
-  if (pgc && pgc.parentNode !== document.body) { pgc.style.zIndex = '2147483000'; document.body.appendChild(pgc); }
   const fr = document.getElementById('centers-tab-frame');
   if (!fr) return;
   if (fr.getAttribute('data-ready')) { try { fr.contentWindow.__goPage && fr.contentWindow.__goPage(start || 'approve'); } catch (e) {} return; }
