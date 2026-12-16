@@ -2335,6 +2335,9 @@ button.locked{opacity:.55;cursor:wait}
   .ctlst .dot { width:11px; height:11px; border-radius:50%; background:currentColor; flex:none; }
   button.danger { background:linear-gradient(135deg,#A81818,var(--danger)); } button.okb { background:linear-gradient(135deg,#15803D,var(--success)); }
   .card textarea { width:100%; min-height:92px; background:var(--bg); border:1.5px solid var(--border); border-radius:10px; color:var(--text); font:inherit; font-size:15px; padding:12px 14px; outline:none; resize:vertical; }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:100000; max-width:92vw; padding:12px 18px; border-radius:14px; font-weight:800; font-size:14px; box-shadow:var(--shadow-lg); }
+  .toast.ok { background:var(--success); color:#fff; } .toast.err { background:var(--danger); color:#fff; }
+  button.armed { background:linear-gradient(135deg,#A81818,var(--danger)) !important; animation:gpulse 1s ease-in-out infinite; }
   .ntst { font-weight:800; font-size:13px; } .ntst.open { color:var(--warn); } .ntst.read { color:var(--success); } .ntst.cancelled { color:var(--muted); }
 </style>
 <body>
@@ -2502,6 +2505,7 @@ button.locked{opacity:.55;cursor:wait}
   </div>
 </div>
 
+<div id="toast" class="toast hidden" role="status"></div>
 <div id="gate" class="gate hidden" role="alertdialog" aria-modal="true"></div>
 
 <script>
@@ -2542,7 +2546,7 @@ button.locked{opacity:.55;cursor:wait}
       userPh:'اسم المستخدم (إنجليزي)', addUser:'إضافة مستخدم ({n}/3)', maxReached:'وصل المركز للحد الأقصى: 3 مستخدمين.', noCenters:'لا توجد مراكز بعد. أنشئ أول مركز من الأعلى.',
       secCenter:'المركز:', secUser:'اسم المستخدم:', secPw:'الرقم السري:', secPwNew:'الرقم السري الجديد:', secLink:'الرابط:', secNote:'انسخها الآن وسلّمها للمركز، الرقم السري لن يظهر مرة أخرى.',
       msgCenter:'مركز: ', msgLink:'رابط الدخول: ', msgUser:'اسم المستخدم: ', msgPw:'الرقم السري: ',
-      promptNewPw:'الرقم السري الجديد لـ {u} (8 خانات على الأقل):', cfmGen:'توليد رقم سري جديد لـ {u}؟ سيتوقف القديم.', cfmDel:'حذف {u} نهائيًا؟', cfmToggleC:'{a} {n}؟',
+      promptNewPw:'الرقم السري الجديد لـ {u} (8 خانات على الأقل):', cfmGen:'توليد رقم سري جديد لـ {u}؟ سيتوقف القديم.', cfmDel:'حذف {u} نهائيًا؟', cfmDelBtn:'اضغط للتأكيد', delDone:'تم حذف {u}.', eDELETE_FAILED:'تعذّر الحذف، حاول مرة أخرى.', cfmToggleC:'{a} {n}؟',
       pendTitle:'الإحالات بانتظار الاعتماد', searchPh:'بحث بالهوية أو الاسم أو المركز', liveLine:'آخر تحديث: {t}', liveNew:' — وصلت {n} إحالة جديدة',
       noPending:'لا توجد إحالات بانتظار الاعتماد.', newBadge:'جديد', lId:'الهوية', lAge:'العمر', lMobile:'الجوال', lCenter:'المركز', lExam:'الفحص', lHosp:'المستشفى', lSentAt:'أُرسلت', lNote:'ملاحظة',
       examDate:'تاريخ الفحص', noteOpt:'ملاحظة (اختياري)', approve:'اعتماد الحضور', absent:'لم تحضر', cfmApprove:'اعتماد حضور: {n} ؟', cfmAbsent:'تسجيل عدم حضور: {n} ؟',
@@ -2592,7 +2596,7 @@ button.locked{opacity:.55;cursor:wait}
       userPh:'Username (English)', addUser:'Add user ({n}/3)', maxReached:'This center reached the maximum of 3 users.', noCenters:'No centers yet. Create the first one above.',
       secCenter:'Center:', secUser:'Username:', secPw:'Password:', secPwNew:'New password:', secLink:'Link:', secNote:'Copy it now and hand it to the center. The password will not be shown again.',
       msgCenter:'Center: ', msgLink:'Sign-in link: ', msgUser:'Username: ', msgPw:'Password: ',
-      promptNewPw:'New password for {u} (at least 8 characters):', cfmGen:'Generate a new password for {u}? The old one will stop working.', cfmDel:'Permanently delete {u}?', cfmToggleC:'{a} {n}?',
+      promptNewPw:'New password for {u} (at least 8 characters):', cfmGen:'Generate a new password for {u}? The old one will stop working.', cfmDel:'Permanently delete {u}?', cfmDelBtn:'Tap to confirm', delDone:'{u} deleted.', eDELETE_FAILED:'Could not delete, try again.', cfmToggleC:'{a} {n}?',
       pendTitle:'Referrals awaiting approval', searchPh:'Search by ID, name or center', liveLine:'Last update: {t}', liveNew:' — {n} new referral(s)',
       noPending:'No referrals awaiting approval.', newBadge:'New', lId:'ID', lAge:'Age', lMobile:'Mobile', lCenter:'Center', lExam:'Exam', lHosp:'Hospital', lSentAt:'Sent', lNote:'Note',
       examDate:'Exam date', noteOpt:'Note (optional)', approve:'Approve attendance', absent:'No-show', cfmApprove:'Approve attendance: {n}?', cfmAbsent:'Record no-show: {n}?',
@@ -2730,7 +2734,7 @@ button.locked{opacity:.55;cursor:wait}
       (function w() { if (inflight === 0 || Date.now() - t0 > 40000) rel(); else setTimeout(w, 150); })();
     }, 60);
   }, true);
-  var ERRCODES = ['AUTH','LOCKED','FORBIDDEN','BAD_ID','BAD_NAME','BAD_AGE','BAD_MOBILE','BAD_TYPE','BAD_DATE','NOTES_REQUIRED','SCREENED_YEAR','BAD_RESULT','NOT_ATTENDED','ALREADY_POSTED','MAIN_UNREACHABLE','NOT_FOUND','ALREADY_DONE','NO_URL','BAD_SLUG','DUP_SLUG','DUP_NAME','BAD_USERNAME','DUP_USER','MAX_USERS','WEAK_PASSWORD','OUTAGE','NOTICE_PENDING','BAD_NOTICE','BAD_CENTER'];
+  var ERRCODES = ['AUTH','LOCKED','FORBIDDEN','BAD_ID','BAD_NAME','BAD_AGE','BAD_MOBILE','BAD_TYPE','BAD_DATE','NOTES_REQUIRED','SCREENED_YEAR','BAD_RESULT','NOT_ATTENDED','ALREADY_POSTED','MAIN_UNREACHABLE','NOT_FOUND','ALREADY_DONE','NO_URL','BAD_SLUG','DUP_SLUG','DUP_NAME','BAD_USERNAME','DUP_USER','MAX_USERS','WEAK_PASSWORD','OUTAGE','NOTICE_PENDING','BAD_NOTICE','BAD_CENTER','DELETE_FAILED'];
   function errText(e) { var m = String((e && e.message) || e || ''); for (var i = 0; i < ERRCODES.length; i++) if (m.indexOf(ERRCODES[i]) !== -1) return T('e' + ERRCODES[i]); return T('eNET'); }
   function isAuthErr(e) { return /AUTH|LOCKED/.test(String(e && e.message)); }
   var CHECK_IC = '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -3234,9 +3238,21 @@ button.locked{opacity:.55;cursor:wait}
     else if (d === 'setPw') { setUserPassword(uname, show('secPw')); }
     else if (d === 'resetPw') { if (!confirm(T('cfmGen', { u: uname }))) return; call('supervisorResetPassword', TOKEN(), uname).then(show('secPwNew')).catch(fail); }
     else if (d === 'toggleUser') { var u = center.users.filter(function (x) { return x.username === uname; })[0]; call('supervisorSetUserActive', TOKEN(), uname, !u.active).then(loadCenters).catch(fail); }
-    else if (d === 'delUser') { if (!confirm(T('cfmDel', { u: uname }))) return; call('supervisorDeleteUser', TOKEN(), uname).then(loadCenters).catch(fail); }
+    else if (d === 'delUser') { deleteUser(b, uname, loadCenters); }
   };
 
+  /* حذف بتأكيد من ضغطتين داخل الصفحة (لا يعتمد على نوافذ المتصفح التي قد تُحجب داخل الإطار) + رسالة ظاهرة */
+  var toastT = null;
+  function toast(kind, text) { var t = $('toast'); t.className = 'toast ' + kind; t.textContent = text; clearTimeout(toastT); toastT = setTimeout(function () { t.className = 'toast hidden'; }, 4500); }
+  function deleteUser(b, uname, reload) {
+    if (!b.getAttribute('data-arm')) {
+      b.setAttribute('data-arm', '1'); b.classList.add('armed'); b.textContent = T('cfmDelBtn');
+      b._t = setTimeout(function () { b.removeAttribute('data-arm'); b.classList.remove('armed'); b.textContent = T('del'); }, 4000); return;
+    }
+    clearTimeout(b._t); b.disabled = true;
+    call('supervisorDeleteUser', TOKEN(), uname).then(function () { toast('ok', T('delDone', { u: uname })); reload(); })
+      .catch(function (er) { b.disabled = false; b.removeAttribute('data-arm'); b.classList.remove('armed'); b.textContent = T('del'); toast('err', errText(er)); });
+  }
   /* ───── الموظفون ───── */
   function loadStaff() { call('supervisorStaff', TOKEN()).then(function (rows) { staffCache = rows; renderStaff(); }).catch(function () {}); }
   function renderStaff() {
@@ -3256,7 +3272,7 @@ button.locked{opacity:.55;cursor:wait}
     if (d === 'setPw') setUserPassword(uname, show('secPw'));
     else if (d === 'resetPw') { if (!confirm(T('cfmGen', { u: uname }))) return; call('supervisorResetPassword', TOKEN(), uname).then(show('secPwNew')).catch(fail); }
     else if (d === 'toggleUser') { var off = uEl.classList.contains('off'); call('supervisorSetUserActive', TOKEN(), uname, off).then(loadStaff).catch(fail); }
-    else if (d === 'delUser') { if (!confirm(T('cfmDel', { u: uname }))) return; call('supervisorDeleteUser', TOKEN(), uname).then(loadStaff).catch(fail); }
+    else if (d === 'delUser') { deleteUser(b, uname, loadStaff); }
   };
   $('addTechBtn').onclick = function () {
     call('supervisorAddTech', TOKEN(), $('ntU').value, $('ntD').value, $('ntP').value).then(function (r) {
@@ -4734,7 +4750,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.65.4</span>
+  <span id="app-version">الإصدار 8.65.5</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
