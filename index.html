@@ -2434,6 +2434,12 @@ button.locked{opacity:.55;cursor:wait}
 
     <!-- الفني / المشرف -->
     <!-- منسّق نموذج الرعاية: حالات BI-RADS 4/5 -->
+    <div id="pwCard" class="card hidden">
+      <h2><span data-i18n="pwCardTitle"></span></h2>
+      <div class="muted" data-i18n="pwCardHint"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="pwOldIn" type="password" autocomplete="current-password" data-i18n-ph="pwOld" style="flex:1;min-width:150px"><input id="pwNewIn" type="password" autocomplete="new-password" data-i18n-ph="pwNew" style="flex:1;min-width:150px"><button id="pwSaveBtn" class="sm" data-i18n="pwSave"></button></div>
+      <div id="pwMsg" class="msg hidden"></div>
+    </div>
     <!-- متابعة الحالات: عرض للنتائج فقط لقائد المسار -->
     <div id="coordRepView" class="hidden">
       <div class="stats" style="grid-template-columns:repeat(3,1fr)">
@@ -2452,12 +2458,12 @@ button.locked{opacity:.55;cursor:wait}
       </div>
     </div>
     <div id="coordView" class="hidden">
-      <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div id="cStats" class="stats" style="grid-template-columns:repeat(3,1fr)">
         <button class="stat on" data-cf="all"><b id="cAll">–</b><span data-i18n="cfAll"></span></button>
         <button class="stat" data-cf="4"><b id="c4">–</b><span>BI-RADS 4</span></button>
         <button class="stat" data-cf="5"><b id="c5" style="color:var(--danger)">–</b><span>BI-RADS 5</span></button>
       </div>
-      <div class="card">
+      <div id="cListCard" class="card">
         <input id="cq" data-i18n-ph="cSearchPh">
         <div id="cLive" class="muted" style="margin-top:6px"></div>
         <div id="cMsg" class="msg hidden"></div>
@@ -2568,9 +2574,10 @@ button.locked{opacity:.55;cursor:wait}
   var APPS_URL = '';
   var EMBED = false;
   var START = '';   // true عند فتحه داخل لوحة المشرف في عفيف
-  var CRED_KEY = 'raqeeb_sup_cred_v1';
   var COORD_REP = (START === 'coordrep');   /* تبويب «متابعة الحالات»: نتائج فقط + Excel */
-  var COORD_ONLY = (START === 'coord');   /* تبويب «منسّق نموذج الرعاية» داخل بوابة مسار: قائمة الحالات + حسابات المنسّق فقط */
+  var COORD_ONLY = (START === 'coord');
+  var MASAR_TAB = COORD_REP || COORD_ONLY;   /* تبويبا بوابة مسار: حساب «masar» بكلمة سر مستقلة عن مشرف المراكز */
+  var CRED_KEY = MASAR_TAB ? 'raqeeb_masar_cred_v1' : 'raqeeb_sup_cred_v1';   /* تبويب «منسّق نموذج الرعاية» داخل بوابة مسار: قائمة الحالات + حسابات المنسّق فقط */
   var SECBOX = COORD_ONLY ? 'caSecret' : 'secretBox';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -2578,7 +2585,7 @@ button.locked{opacity:.55;cursor:wait}
   var de = null; try { de = parent.document.documentElement; } catch (e) {}
   var MODE = de && de.getAttribute('data-cmode') || 'staff';
   var SLUG = de && de.getAttribute('data-cslug') || '';
-  var SKEY = 'raqeeb_portal_' + MODE + '_' + SLUG;
+  var SKEY = 'raqeeb_portal_' + MODE + '_' + SLUG + (MASAR_TAB ? '_' + START : '');
   var session = null; try { session = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (e) {}
   function saveSession(s) { session = s; try { if (s) sessionStorage.setItem(SKEY, JSON.stringify(s)); else sessionStorage.removeItem(SKEY); } catch (e) {} }
   var TOKEN = function () { return session ? session.token : ''; };
@@ -2587,7 +2594,7 @@ button.locked{opacity:.55;cursor:wait}
   var I18N = {
     ar: {
       username:'اسم المستخدم', password:'الرقم السري', signIn:'دخول', confidential:'بيانات المستفيدات سرّية',
-      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة', subCoord:'دخول منسّق نموذج الرعاية', roleCoord:'منسّق نموذج الرعاية', coordTitle:'منسّق نموذج الرعاية', cfAll:'الكل', cSearchPh:'بحث بالاسم أو الهوية أو الجوال', cName:'الاسم', cId:'رقم الهوية', cMobile:'رقم الجوال', cClass:'التصنيف', cEmpty:'لا توجد حالات BI-RADS 4/5 حاليًا.', cNoName:'غير مسجّل', cNew:'جديد', cLive:'آخر تحديث {t} — تحديث تلقائي كل 20 ثانية', cMainDown:'تعذّر قراءة الملف الأساسي الآن؛ تظهر حالات المراكز فقط.', addCoord:'إضافة منسّق', coordAccTitle:'حسابات منسّق نموذج الرعاية', newCoordPh:'يوزر المنسّق (إنجليزي)', coordLinkHint:'يدخل المنسّق من رابطه ليرى حالات BI-RADS 4 و5 فقط.', cFollow:'المتابعة', cAgreed:'وافقت على الحضور', cRefused:'لم توافق', cNoAns:'لم ترد', cAttempt:'المحاولة {n}', cClinicDate:'تاريخ العيادة', cSend:'إرسال', cSentLbl:'تم الإرسال', cClinicOn:'موعد العيادة', cNeedDate:'حدّد تاريخ العيادة أولًا.', cSentOk:'تم إرسال الحالة.', repTitle:'متابعة حالات منسّق الرعاية', rAll:'الكل', rNone:'لم تُتابع', rAgreed:'وافقت على الحضور', rRefused:'لم توافق', rNoAns:'لم ترد', rSent:'أُرسلت', rStatus:'حالة المتابعة', rAtt:'المحاولات', rLast:'آخر إجراء', rClinic:'موعد العيادة', rExcel:'تنزيل Excel', rNoRows:'لا توجد حالات مطابقة.', rBy:'بواسطة', rSheet:'متابعة الحالات', rSite:'الجهة', rExam:'تاريخ الفحص', rClass:'التصنيف', rSentAt:'وقت الإرسال', rA:'م{n}', rLive:'آخر تحديث {t} — تحديث تلقائي كل 30 ثانية', eCASE_SENT:'أُرسلت هذه الحالة وتم قفلها.', eBAD_STATE:'اختر «لم ترد» أولًا.', eBAD_VALUE:'اختيار غير صحيح.', eDATE_PAST:'تاريخ العيادة لا يمكن أن يكون في الماضي.', eNOT_AGREED:'الإرسال متاح بعد اختيار «وافقت على الحضور».',
+      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة', subCoord:'دخول منسّق نموذج الرعاية', roleCoord:'منسّق نموذج الرعاية', coordTitle:'منسّق نموذج الرعاية', cfAll:'الكل', cSearchPh:'بحث بالاسم أو الهوية أو الجوال', cName:'الاسم', cId:'رقم الهوية', cMobile:'رقم الجوال', cClass:'التصنيف', cEmpty:'لا توجد حالات BI-RADS 4/5 حاليًا.', cNoName:'غير مسجّل', cNew:'جديد', cLive:'آخر تحديث {t} — تحديث تلقائي كل 20 ثانية', cMainDown:'تعذّر قراءة الملف الأساسي الآن؛ تظهر حالات المراكز فقط.', addCoord:'إضافة منسّق', coordAccTitle:'حسابات منسّق نموذج الرعاية', newCoordPh:'يوزر المنسّق (إنجليزي)', coordLinkHint:'يدخل المنسّق من رابطه ليرى حالات BI-RADS 4 و5 فقط.', cFollow:'المتابعة', cAgreed:'وافقت على الحضور', cRefused:'لم توافق', cNoAns:'لم ترد', cAttempt:'المحاولة {n}', cClinicDate:'تاريخ العيادة', cSend:'إرسال', cSentLbl:'تم الإرسال', cClinicOn:'موعد العيادة', cNeedDate:'حدّد تاريخ العيادة أولًا.', cSentOk:'تم إرسال الحالة.', pwCardTitle:'تغيير كلمة المرور', pwCardHint:'كلمة مرور قائد المسار مستقلة عن كلمة مرور مشرف بوابة المراكز. 8 خانات فأكثر.', pwSave:'حفظ', pwDoneMsg:'تم تغيير كلمة المرور.', repTitle:'متابعة حالات منسّق الرعاية', rAll:'الكل', rNone:'لم تُتابع', rAgreed:'وافقت على الحضور', rRefused:'لم توافق', rNoAns:'لم ترد', rSent:'أُرسلت', rStatus:'حالة المتابعة', rAtt:'المحاولات', rLast:'آخر إجراء', rClinic:'موعد العيادة', rExcel:'تنزيل Excel', rNoRows:'لا توجد حالات مطابقة.', rBy:'بواسطة', rSheet:'متابعة الحالات', rSite:'الجهة', rExam:'تاريخ الفحص', rClass:'التصنيف', rSentAt:'وقت الإرسال', rA:'م{n}', rLive:'آخر تحديث {t} — تحديث تلقائي كل 30 ثانية', eCASE_SENT:'أُرسلت هذه الحالة وتم قفلها.', eBAD_STATE:'اختر «لم ترد» أولًا.', eBAD_VALUE:'اختيار غير صحيح.', eDATE_PAST:'تاريخ العيادة لا يمكن أن يكون في الماضي.', eNOT_AGREED:'الإرسال متاح بعد اختيار «وافقت على الحضور».',
       subEmbed:'ربط لوحة المشرف ببوابة المراكز (مرة واحدة على هذا الجهاز)', signingIn:'جارٍ الدخول…', linkExpired:'انتهت صلاحية الربط، أدخل بيانات المشرف',
       changePw:'تغيير الرقم السري', signOut:'خروج', supervisor:'المشرف', tech:'فني الأشعة',
       statRef:'الإحالات المرسلة', statExam:'تم فحصهن', statPend:'لم تحضر بعد',
@@ -2637,7 +2644,7 @@ button.locked{opacity:.55;cursor:wait}
     },
     en: {
       username:'Username', password:'Password', signIn:'Sign in', confidential:'Beneficiary data is confidential',
-      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in', subCoord:'Care model coordinator sign-in', roleCoord:'Care model coordinator', coordTitle:'Care model coordinator', cfAll:'All', cSearchPh:'Search by name, ID or mobile', cName:'Name', cId:'National ID', cMobile:'Mobile', cClass:'Class', cEmpty:'No BI-RADS 4/5 cases right now.', cNoName:'Not recorded', cNew:'New', cLive:'Last update {t} — auto-refresh every 20 s', cMainDown:'Could not read the main file now; showing center cases only.', addCoord:'Add coordinator', coordAccTitle:'Care model coordinator accounts', newCoordPh:'Coordinator username (English)', coordLinkHint:'The coordinator signs in from their link and sees BI-RADS 4/5 cases only.', cFollow:'Follow-up', cAgreed:'Agreed to attend', cRefused:'Declined', cNoAns:'No answer', cAttempt:'Attempt {n}', cClinicDate:'Clinic date', cSend:'Send', cSentLbl:'Sent', cClinicOn:'Clinic appointment', cNeedDate:'Pick the clinic date first.', cSentOk:'Case sent.', repTitle:'Care coordinator follow-up', rAll:'All', rNone:'Not followed up', rAgreed:'Agreed to attend', rRefused:'Declined', rNoAns:'No answer', rSent:'Sent', rStatus:'Follow-up status', rAtt:'Attempts', rLast:'Last action', rClinic:'Clinic appointment', rExcel:'Download Excel', rNoRows:'No matching cases.', rBy:'by', rSheet:'Follow-up', rSite:'Site', rExam:'Exam date', rClass:'Class', rSentAt:'Sent at', rA:'A{n}', rLive:'Last update {t} — auto-refresh every 30 s', eCASE_SENT:'This case was sent and is now locked.', eBAD_STATE:'Choose “No answer” first.', eBAD_VALUE:'Invalid choice.', eDATE_PAST:'The clinic date cannot be in the past.', eNOT_AGREED:'Sending is available after “Agreed to attend”.',
+      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in', subCoord:'Care model coordinator sign-in', roleCoord:'Care model coordinator', coordTitle:'Care model coordinator', cfAll:'All', cSearchPh:'Search by name, ID or mobile', cName:'Name', cId:'National ID', cMobile:'Mobile', cClass:'Class', cEmpty:'No BI-RADS 4/5 cases right now.', cNoName:'Not recorded', cNew:'New', cLive:'Last update {t} — auto-refresh every 20 s', cMainDown:'Could not read the main file now; showing center cases only.', addCoord:'Add coordinator', coordAccTitle:'Care model coordinator accounts', newCoordPh:'Coordinator username (English)', coordLinkHint:'The coordinator signs in from their link and sees BI-RADS 4/5 cases only.', cFollow:'Follow-up', cAgreed:'Agreed to attend', cRefused:'Declined', cNoAns:'No answer', cAttempt:'Attempt {n}', cClinicDate:'Clinic date', cSend:'Send', cSentLbl:'Sent', cClinicOn:'Clinic appointment', cNeedDate:'Pick the clinic date first.', cSentOk:'Case sent.', pwCardTitle:'Change password', pwCardHint:'The Masar leader password is separate from the centers supervisor password. At least 8 characters.', pwSave:'Save', pwDoneMsg:'Password changed.', repTitle:'Care coordinator follow-up', rAll:'All', rNone:'Not followed up', rAgreed:'Agreed to attend', rRefused:'Declined', rNoAns:'No answer', rSent:'Sent', rStatus:'Follow-up status', rAtt:'Attempts', rLast:'Last action', rClinic:'Clinic appointment', rExcel:'Download Excel', rNoRows:'No matching cases.', rBy:'by', rSheet:'Follow-up', rSite:'Site', rExam:'Exam date', rClass:'Class', rSentAt:'Sent at', rA:'A{n}', rLive:'Last update {t} — auto-refresh every 30 s', eCASE_SENT:'This case was sent and is now locked.', eBAD_STATE:'Choose “No answer” first.', eBAD_VALUE:'Invalid choice.', eDATE_PAST:'The clinic date cannot be in the past.', eNOT_AGREED:'Sending is available after “Agreed to attend”.',
       subEmbed:'Link the supervisor panel to the centers portal (once on this device)', signingIn:'Signing in…', linkExpired:'The link has expired, please enter the supervisor credentials',
       changePw:'Change password', signOut:'Sign out', supervisor:'Supervisor', tech:'Radiology technician',
       statRef:'Referrals sent', statExam:'Examined', statPend:'Not attended yet',
@@ -2820,14 +2827,15 @@ button.locked{opacity:.55;cursor:wait}
 
   function doLogin() {
     var b = $('loginBtn'); b.disabled = true; $('lerr').textContent = '';
-    var UN = EMBED ? 'supervisor' : $('u').value;
+    var UN = EMBED ? (MASAR_TAB ? 'masar' : 'supervisor') : $('u').value;
     call('apiLogin', UN, $('p').value, MODE === 'center' ? SLUG : '').then(function (info) {
       if (MODE === 'center' && info.role !== 'center') throw new Error('AUTH');
+      if (MASAR_TAB ? info.role !== 'masar' : info.role === 'masar') throw new Error('AUTH');
       if (MODE === 'staff' && (info.role === 'center' || info.role === 'coord')) throw new Error('AUTH');
       if (MODE === 'coord' && info.role !== 'coord' && info.role !== 'supervisor') throw new Error('AUTH');
       if (MODE !== 'coord' && info.role === 'coord') throw new Error('AUTH');
       if (MODE === 'dash' && info.role !== 'supervisor') throw new Error('AUTH');
-      if (EMBED && info.role === 'supervisor') { try { localStorage.setItem(CRED_KEY, JSON.stringify({ u: UN, p: $('p').value })); } catch (e) {} }
+      if (EMBED && (info.role === 'supervisor' || info.role === 'masar')) { try { localStorage.setItem(CRED_KEY, JSON.stringify({ u: UN, p: $('p').value })); } catch (e) {} }
       $('p').value = ''; saveSession(info); enter(info);
     }).catch(function (e) { $('lerr').textContent = errText(e); }).then(function () { b.disabled = false; });
   }
@@ -2841,15 +2849,26 @@ button.locked{opacity:.55;cursor:wait}
     call('apiChangePassword', TOKEN(), o, n).then(function () { if (EMBED) { try { var c = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); if (c) { c.p = n; localStorage.setItem(CRED_KEY, JSON.stringify(c)); } } catch (e) {} } alert(T('pwChanged')); }).catch(function (e) { alert(errText(e)); });
   };
 
+  /* تغيير كلمة مرور قائد المسار (تبويبا المنسّق ومتابعة الحالات) */
+  $('pwSaveBtn').onclick = function () {
+    var o = $('pwOldIn').value, n = $('pwNewIn').value;
+    if (!o || n.length < 8) { showMsg($('pwMsg'), 'err', T('eWEAK_PASSWORD')); return; }
+    $('pwSaveBtn').disabled = true;
+    call('apiChangePassword', TOKEN(), o, n).then(function () {
+      try { var c = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); if (c) { c.p = n; localStorage.setItem(CRED_KEY, JSON.stringify(c)); } } catch (e) {}
+      $('pwOldIn').value = ''; $('pwNewIn').value = ''; showMsg($('pwMsg'), 'ok', T('pwChanged'));
+    }).catch(function (e) { showMsg($('pwMsg'), 'err', errText(e)); }).then(function () { $('pwSaveBtn').disabled = false; });
+  };
   function setBarTitles(info) {
     if (info.role === 'center') { $('barTitle').textContent = info.centerName; $('barSub').textContent = info.name; }
     else { $('barTitle').textContent = (COORD_REP ? T('repTitle') : info.role === 'coord' ? T('coordTitle') : (info.role === 'supervisor' ? T('supervisor') : T('tech'))); $('barSub').textContent = info.name; }
   }
   function enter(info) {
     $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); setBarTitles(info);
+    if (MASAR_TAB) $('pwCard').classList.remove('hidden');
     if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); startGatePolling(); pollGate(); }
     else if (COORD_REP) { $('coordRepView').classList.remove('hidden'); repLoad(true); setInterval(function () { if (!document.hidden) repLoad(false); }, 30000); }
-    else if (COORD_ONLY) { $('coordView').classList.remove('hidden'); $('coordAdmin').classList.remove('hidden'); coordLoad(true); loadStaff(); setInterval(function () { if (!document.hidden) coordLoad(false); }, 20000); }
+    else if (COORD_ONLY) { $('coordView').classList.remove('hidden'); $('cStats').classList.add('hidden'); $('cListCard').classList.add('hidden'); $('coordAdmin').classList.remove('hidden'); loadStaff(); }   /* قائد المسار: إنشاء حسابات المنسّق وروابطهم فقط؛ الحالات تُعالَج من شاشة المنسّق */
     else if (MODE === 'coord') { $('coordView').classList.remove('hidden'); coordLoad(true); setInterval(function () { if (!document.hidden) coordLoad(false); }, 20000); }
     else {
       $('techView').classList.remove('hidden');
@@ -3491,7 +3510,7 @@ button.locked{opacity:.55;cursor:wait}
     if (!c || !c.u) return;
     $('lcard').classList.add('hidden'); setSubKey('signingIn');
     call('apiLogin', c.u, c.p, '').then(function (info) {
-      if (info.role !== 'supervisor') throw new Error('AUTH');
+      if (info.role !== (MASAR_TAB ? 'masar' : 'supervisor')) throw new Error('AUTH');
       saveSession(info); enter(info);
     }).catch(function (e) {
       if (/AUTH|LOCKED/.test(String(e && e.message))) { try { localStorage.removeItem(CRED_KEY); } catch (x) {} }   /* خطأ شبكة لا يمسح الربط */
@@ -3500,7 +3519,7 @@ button.locked{opacity:.55;cursor:wait}
   }
 
   /* ───── التهيئة: اللغة والثيم ───── */
-  if (EMBED) { $('u').classList.add('hidden'); $('uLbl').classList.add('hidden'); $('u').value = 'supervisor'; }
+  if (EMBED) { $('u').classList.add('hidden'); $('uLbl').classList.add('hidden'); $('u').value = MASAR_TAB ? 'masar' : 'supervisor'; }
   if (EMBED) {
     document.querySelectorAll('#loginScreen .standalone-only').forEach(function (el) { el.classList.add('hidden'); });
     $('backBtn').classList.add('hidden');   /* داخل لوحة المشرف: شريط التبويبات الرئيسي يبقى ظاهرًا فوق الصفحة */
@@ -3532,7 +3551,7 @@ button.locked{opacity:.55;cursor:wait}
     showSupPage('dash'); setInterval(function () { if (!document.hidden) loadDash(); }, 60000);
   } else { startLogin(); if (MODE === 'center') startGatePolling(); }
   if (MODE !== 'dash' && EMBED && !(session && session.token)) autoLogin();
-  if (MODE !== 'dash' && session && session.token && ((MODE === 'center' && session.role === 'center') || (MODE === 'staff' && session.role !== 'center' && session.role !== 'coord') || (MODE === 'coord' && (session.role === 'coord' || session.role === 'supervisor')) || (MODE === 'dash' && session.role === 'supervisor'))) enter(session);
+  if (MODE !== 'dash' && session && session.token && ((MODE === 'center' && session.role === 'center') || (MODE === 'staff' && session.role !== 'center' && session.role !== 'coord' && (MASAR_TAB ? session.role === 'masar' : session.role !== 'masar')) || (MODE === 'coord' && (session.role === 'coord' || session.role === 'supervisor')) || (MODE === 'dash' && session.role === 'supervisor'))) enter(session);
 })();
 <\/script></body></html>
 
@@ -4955,7 +4974,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.70.0</span>
+  <span id="app-version">الإصدار 8.72.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
