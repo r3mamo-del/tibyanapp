@@ -4750,7 +4750,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.65.6</span>
+  <span id="app-version">الإصدار 8.66.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -6625,9 +6625,42 @@ async function restoreLanguage() {
 // ⚠ TEMP: password gate disabled on the gateway (عفيف/المسار) and the admin
 // tab login for easier testing. Set back to false to restore normal login.
 const SKIP_LOGIN_PASSWORDS = false; // كان true بالغلط (متغيّر تجريبي) — يتجاوز كل كلمات المرور بالكامل، أي إدخال يدخل بدون تحقق فعلي
-const DEFAULT_ADMIN_PASSWORD = "admin2024";
-const PASSWORD_KEY = "duplicateSearchAdminPw_v1";
-let ADMIN_PASSWORD = DEFAULT_ADMIN_PASSWORD;
+// ── الأمان (v8.66): لا توجد كلمات مرور داخل الكود إطلاقًا. التحقق كله من الخادم
+// (Worker) الذي يرجّع رمز جلسة موقّعًا يُحفظ بالذاكرة فقط (يزول بإغلاق الصفحة).
+let _gwTok = '', _adminTok = '';
+let _tokWaiters = [];
+const _PREF_KEYS_NO_WAIT = ['raqeeb_lang_v1', 'raqeeb_theme_v1', 'raqeeb_cvd_v1'];
+const _PUBLIC_KEYS = ['raqeeb_afifFacilityTargets_v1']; // يقرؤها الجميع (لوحة ?dash)
+function proxyToken() { return _adminTok || _gwTok || ''; }
+function setGatewayToken(t) {
+  _gwTok = t || '';
+  if (_gwTok) { const w = _tokWaiters; _tokWaiters = []; w.forEach(f => f()); }
+}
+function proxyWaitToken() { return proxyToken() ? Promise.resolve() : new Promise(r => _tokWaiters.push(r)); }
+function proxyHeaders(extra) {
+  const h = Object.assign({}, extra || {}); const t = proxyToken();
+  if (t) h.Authorization = 'Bearer ' + t; return h;
+}
+// 401 بعد وجود رمز = انتهت الجلسة (12 ساعة) → رجوع آمن لشاشة الدخول
+function proxyOnUnauthorized(res) {
+  if (res && res.status === 401 && proxyToken()) {
+    _gwTok = ''; _adminTok = '';
+    try { alert('انتهت الجلسة — سجّل الدخول من جديد.'); } catch (e) {}
+    window.location.reload();
+  }
+}
+async function proxyAuth(path, body) {
+  try {
+    const r = await fetch(`${TIBYAN_PROXY_URL}/auth/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let d = null; try { d = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, data: d };
+  } catch (e) { return { ok: false, status: 0, data: null }; }
+}
+function proxyAuthMsg(r) {
+  if (r.status === 0) return currentLang === 'en' ? '⚠ Cannot reach the server' : '⚠ تعذّر الاتصال بالخادم';
+  if (r.data && r.data.code === 'LOCKED') return currentLang === 'en' ? '⚠ Too many attempts — wait 5 minutes' : '⚠ محاولات كثيرة — انتظر 5 دقائق';
+  return t('gatewayWrongPw');
+}
 // Password fields use direction:rtl (for consistent RTL layout alongside
 // other inputs), which on some Arabic keyboards/mobile IMEs silently
 // injects invisible bidi marks (U+200E/U+200F/U+200B/U+FEFF) or produces
@@ -6882,8 +6915,13 @@ async function storageGet(key) {
   // المستشفيات. لو الشبكة غير متوفرة أو الطلب فشل لأي سبب، يرجع فورًا
   // للتخزين المحلي بنفس الجهاز (بدل ما يوقف التطبيق كليًا).
   try {
-    const res = await fetch(`${TIBYAN_PROXY_URL}/storage/${encodeURIComponent(key)}?_cb=${Date.now()}`, { cache: 'no-store' });
-    if (res.ok) { const data = await res.json(); return data.value; }
+    const isPub = _PUBLIC_KEYS.includes(key), isPref = _PREF_KEYS_NO_WAIT.includes(key);
+    if (!isPub && !isPref) await proxyWaitToken();
+    if (isPub || !isPref || proxyToken()) {
+      const res = await fetch(`${TIBYAN_PROXY_URL}/storage/${encodeURIComponent(key)}?_cb=${Date.now()}`, { cache: 'no-store', headers: proxyHeaders() });
+      if (res.ok) { const data = await res.json(); return data.value; }
+      proxyOnUnauthorized(res);
+    }
   } catch (e) { /* fall through to localStorage */ }
   if (localStore) return localStore.getItem('dupcheck:' + key);
   return memoryFallback['dupcheck:' + key] ?? null;
@@ -6897,11 +6935,13 @@ async function storageSet(key, value) {
   // المحلي كمان بكل الأحوال (نسخة احتياطية فورية بنفس الجهاز، حتى لو
   // الكتابة الأونلاين فشلت أو تأخّرت).
   try {
+    if (!_PREF_KEYS_NO_WAIT.includes(key)) await proxyWaitToken();
     const res = await fetch(`${TIBYAN_PROXY_URL}/storage/${encodeURIComponent(key)}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: proxyHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ value })
     });
+    proxyOnUnauthorized(res);
     if (!res.ok) console.error('storageSet: فشلت الكتابة أونلاين، الاعتماد على النسخة المحلية بس');
   } catch (e) { console.error('storageSet: تعذّر الاتصال بالطبقة الوسيطة', e); }
   // النسخة الاحتياطية المحلية محاطة بحماية صريحة الآن — بعض القيم
@@ -7073,15 +7113,7 @@ async function writeSharedPositiveLogMerged() {
   return sharedStateWriteInFlight;
 }
 
-async function loadPassword() {
-  try {
-    const v = await storageGet(PASSWORD_KEY);
-    ADMIN_PASSWORD = v || DEFAULT_ADMIN_PASSWORD;
-  } catch(e) { ADMIN_PASSWORD = DEFAULT_ADMIN_PASSWORD; }
-}
-async function savePassword(pw) {
-  try { await storageSet(PASSWORD_KEY, pw); } catch(e){}
-}
+async function loadPassword() { /* لم تعد كلمات المرور تُحمَّل للمتصفح — التحقق من الخادم */ }
 
 // ═══════════════════════════════════════════════════════
 //  STATE
@@ -9384,8 +9416,6 @@ let gatewayPendingChoice = null;
 let gatewayLoginChoice = null; // 'afif' | 'masar' | 'moc' — يحدد نوع الدخول الفعلي (مو بس عفيف/غير عفيف)
 let afifRestrictedMode = false;
 const RESTRICTED_HOSPITAL = 'عفيف';
-const GATEWAY_PW_KEYS = { afif: 'raqeeb_gatewayPw_afif_v1', masar: 'raqeeb_gatewayPw_masar_v1', moc: 'raqeeb_gatewayPw_moc_v1' };
-const GATEWAY_PW_DEFAULTS = { afif: 'afif2024', masar: 'mamo2025', moc: 'Moc2025' };
 function gatewaySelect(choice) {
   gatewayPendingChoice = choice;
   document.getElementById('gateway-choices').style.display = 'none';
@@ -9412,14 +9442,15 @@ async function gatewaySubmit() {
   const choice = gatewayPendingChoice;
   if (!choice) return;
   const entered = normalizePassword(document.getElementById('gatewayPwInput').value);
-  let saved;
-  try { saved = await storageGet(GATEWAY_PW_KEYS[choice]); } catch (e) { saved = null; }
-  const correct = normalizePassword(saved || GATEWAY_PW_DEFAULTS[choice]);
-  const alwaysOk = normalizePassword(GATEWAY_PW_DEFAULTS[choice]);
-  if (!SKIP_LOGIN_PASSWORDS && entered !== correct && entered !== alwaysOk) {
-    document.getElementById('gateway-pw-error').textContent = t('gatewayWrongPw');
-    return;
-  }
+  const errEl = document.getElementById('gateway-pw-error');
+  errEl.textContent = '';
+  const lr = await proxyAuth('login', { role: choice, password: entered });
+  if (!(lr.ok && lr.data && lr.data.token)) { errEl.textContent = proxyAuthMsg(lr); return; }
+  setGatewayToken(lr.data.token);
+  // انتظار اكتمال تحميل البيانات الأولي (كان يكتمل قبل الدخول سابقًا)
+  errEl.style.color = 'var(--gold, #E3C27A)';
+  errEl.textContent = currentLang === 'en' ? 'Loading data…' : 'جارٍ تحميل البيانات…';
+  try { await Promise.race([window.__initAppP || Promise.resolve(), new Promise(r => setTimeout(r, 25000))]); } catch (e) {}
   afifRestrictedMode = (choice === 'afif');
   gatewayLoginChoice = choice;
   updateWelcomeBannerText();
@@ -9478,14 +9509,6 @@ async function changeGatewayPassword(choice) {
   const np  = document.getElementById(`gwNewPw-${choice}`).value;
   const cp  = document.getElementById(`gwConfirmPw-${choice}`).value;
 
-  let saved;
-  try { saved = await storageGet(GATEWAY_PW_KEYS[choice]); } catch (e) { saved = null; }
-  const currentActual = normalizePassword(saved || GATEWAY_PW_DEFAULTS[choice]);
-  if (cur !== currentActual) {
-    statusEl.style.color = 'var(--danger)';
-    statusEl.textContent = t('wrongCurrentPw');
-    return;
-  }
   if (!np || np.length < 8) {
     statusEl.style.color = 'var(--danger)';
     statusEl.textContent = t('newPwTooShort');
@@ -9496,7 +9519,12 @@ async function changeGatewayPassword(choice) {
     statusEl.textContent = t('pwMismatch');
     return;
   }
-  await storageSet(GATEWAY_PW_KEYS[choice], np);
+  const cr = await proxyAuth('change', { role: choice, current: cur, newPassword: np });
+  if (!cr.ok) {
+    statusEl.style.color = 'var(--danger)';
+    statusEl.textContent = (cr.data && cr.data.code === 'BAD_PW') ? t('wrongCurrentPw') : proxyAuthMsg(cr);
+    return;
+  }
   document.getElementById(`gwCurPw-${choice}`).value = '';
   document.getElementById(`gwNewPw-${choice}`).value = '';
   document.getElementById(`gwConfirmPw-${choice}`).value = '';
@@ -9589,11 +9617,9 @@ function applyAfifRestrictions() {
 
 async function doLogin() {
   const pw = normalizePassword(document.getElementById('pwInput').value);
-  await loadPassword(); // تأكد من أحدث كلمة مرور مشتركة قبل المقارنة
-  // كلمة المرور الافتراضية تُقبل دائمًا كصمّام أمان — حتى لو كان هناك رقم
-  // محفوظ سابقًا مختلف (تخزين قديم، اختبار سابق، إلخ)، حتى لا يُحبس أحد
-  // خارج لوحة المشرف بسبب رقم غير معروف.
-  if (SKIP_LOGIN_PASSWORDS || pw === normalizePassword(ADMIN_PASSWORD) || pw === normalizePassword(DEFAULT_ADMIN_PASSWORD)) {
+  const ar = await proxyAuth('login', { role: 'admin', password: pw });
+  if (ar.ok && ar.data && ar.data.token) {
+    _adminTok = ar.data.token;
     adminAuth = true;
     document.getElementById('login-card').style.display   = 'none';
     document.getElementById('admin-content').style.display = 'block';
@@ -9608,12 +9634,13 @@ async function doLogin() {
     // afterward. Calling it explicitly here removes the need for that.
     updateHeaderModuleBadge();
   } else {
-    document.getElementById('pw-error').textContent = t('errWrongPassword');
+    document.getElementById('pw-error').textContent = (ar.status === 0 || (ar.data && ar.data.code === 'LOCKED')) ? proxyAuthMsg(ar) : t('errWrongPassword');
   }
 }
 
 function doLogout() {
   adminAuth = false;
+  _adminTok = '';
   document.getElementById('login-card').style.display   = 'block';
   document.getElementById('admin-content').style.display = 'none';
   document.getElementById('pwInput').value = '';
@@ -9630,11 +9657,6 @@ async function changePassword() {
   const np  = document.getElementById('newPw').value;
   const cp  = document.getElementById('confirmPw').value;
 
-  if (cur !== normalizePassword(ADMIN_PASSWORD)) {
-    statusEl.style.color = 'var(--danger)';
-    statusEl.textContent = t('wrongCurrentPw');
-    return;
-  }
   if (!np || np.length < 8) {
     statusEl.style.color = 'var(--danger)';
     statusEl.textContent = t('newPwTooShort');
@@ -9646,8 +9668,12 @@ async function changePassword() {
     return;
   }
 
-  ADMIN_PASSWORD = np;
-  await savePassword(np);
+  const cr = await proxyAuth('change', { role: 'admin', current: cur, newPassword: np });
+  if (!cr.ok) {
+    statusEl.style.color = 'var(--danger)';
+    statusEl.textContent = (cr.data && cr.data.code === 'BAD_PW') ? t('wrongCurrentPw') : proxyAuthMsg(cr);
+    return;
+  }
 
   document.getElementById('curPw').value = '';
   document.getElementById('newPw').value = '';
@@ -14147,11 +14173,10 @@ async function deleteAllData() {
 
   // Extra safety gate for this destructive, irreversible action: re-enter
   // the admin password even though already logged in.
-  await loadPassword(); // تأكد من أحدث كلمة مرور مشتركة قبل المقارنة
   const rawPw = await askAdminPassword('لتأكيد حذف كل البيانات، أدخل كلمة مرور المشرف مرة أخرى:');
   if (rawPw === null) return; // cancelled
-  const pw = normalizePassword(rawPw);
-  if (pw !== normalizePassword(ADMIN_PASSWORD)) {
+  const vr = await proxyAuth('verify', { role: 'admin', password: normalizePassword(rawPw) });
+  if (!vr.ok) {
     showAlertModal('⚠ كلمة المرور غير صحيحة — تم إلغاء عملية الحذف.');
     return;
   }
@@ -19414,8 +19439,10 @@ async function fetchGitHubJson(path) {
   // سياسة CORS عندهم ما تسمح بهالرؤوس من طلبات المتصفح (تُرفض بمرحلة
   // الـpreflight قبل ما توصل أصلًا). منع التخزين المؤقت يصير بدلها عبر
   // باراميتر _cb بالرابط نفسه (آمن مع CORS).
+  await proxyWaitToken();
   const url = `${TIBYAN_PROXY_URL}/${path}?_cb=${Date.now()}`;
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await fetch(url, { cache: 'no-store', headers: proxyHeaders() });
+  proxyOnUnauthorized(res);
   if (!res.ok) {
     if (res.status === 404) { const e404 = new Error(`الملف غير موجود بالمستودع: ${path}`); e404.noData = true; throw e404; }
     if (res.status === 401 || res.status === 403) throw new Error('تعذّر الوصول لبيانات المستودع — راجع إعدادات الطبقة الوسيطة (Cloudflare Worker).');
@@ -24587,7 +24614,7 @@ function initCentersPortal() {
   const tpl = document.getElementById('centers-doc').textContent.replace(/<\\\/script>/g, '<' + '/script>');
   document.getElementById('centers-frame').srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + CENTERS_API_URL + "';");
 }
-if (document.documentElement.classList.contains('centers-only')) initCentersPortal(); else initApp();
+if (document.documentElement.classList.contains('centers-only')) initCentersPortal(); else window.__initAppP = initApp();
 </script>
 </body>
 </html>
