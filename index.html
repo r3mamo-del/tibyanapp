@@ -2273,6 +2273,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   .ccase { border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:10px; background:var(--surface); }
   .chead { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
   .cmeta { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; font-size:13.5px; }
+.vtools select, .vtools input[type=date] { width:auto; padding:6px 8px; }
   .fcell { border-top:1px dashed var(--border); padding-top:8px; }
   .frow, .fatt, .fsend { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:3px 0; }
   .fatt { padding:4px 8px; background:rgba(127,127,127,.10); border-radius:10px; }
@@ -2434,12 +2435,6 @@ button.locked{opacity:.55;cursor:wait}
 
     <!-- الفني / المشرف -->
     <!-- منسّق نموذج الرعاية: حالات BI-RADS 4/5 -->
-    <div id="pwCard" class="card hidden">
-      <h2><span data-i18n="pwCardTitle"></span></h2>
-      <div class="muted" data-i18n="pwCardHint"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="pwOldIn" type="password" autocomplete="current-password" data-i18n-ph="pwOld" style="flex:1;min-width:150px"><input id="pwNewIn" type="password" autocomplete="new-password" data-i18n-ph="pwNew" style="flex:1;min-width:150px"><button id="pwSaveBtn" class="sm" data-i18n="pwSave"></button></div>
-      <div id="pwMsg" class="msg hidden"></div>
-    </div>
     <!-- متابعة الحالات: عرض للنتائج فقط لقائد المسار -->
     <div id="coordRepView" class="hidden">
       <div class="stats" style="grid-template-columns:repeat(3,1fr)">
@@ -2452,6 +2447,7 @@ button.locked{opacity:.55;cursor:wait}
       </div>
       <div class="card">
         <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="rq" data-i18n-ph="cSearchPh" style="flex:1;min-width:180px"><button id="rExcelBtn" class="sm" data-i18n="rExcel"></button></div>
+        <div class="frow vtools" style="margin-top:8px"><select id="rsort"><option value="stage" data-i18n="soStage"></option><option value="new" data-i18n="soNew"></option><option value="old" data-i18n="soOld"></option></select><label class="muted"><span data-i18n="dFrom"></span> <input type="date" id="rfrom"></label><label class="muted"><span data-i18n="dTo"></span> <input type="date" id="rto"></label></div>
         <div id="rLive" class="muted" style="margin-top:6px"></div>
         <div id="rMsg" class="msg hidden"></div>
         <div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th data-i18n="cName"></th><th data-i18n="cId"></th><th data-i18n="cMobile"></th><th data-i18n="cClass"></th><th data-i18n="rStatus"></th><th data-i18n="rAtt"></th><th data-i18n="rLast"></th><th data-i18n="rClinic"></th></tr></thead><tbody id="rBody"></tbody></table></div>
@@ -2465,6 +2461,7 @@ button.locked{opacity:.55;cursor:wait}
       </div>
       <div id="cListCard" class="card">
         <input id="cq" data-i18n-ph="cSearchPh">
+        <div class="frow vtools" style="margin-top:8px"><select id="cstage"><option value="all" data-i18n="stAll"></option><option value="0" data-i18n="stNew"></option><option value="1" data-i18n="stProg"></option><option value="2" data-i18n="stAgreed"></option><option value="3" data-i18n="stDone"></option></select><select id="csort"><option value="stage" data-i18n="soStage"></option><option value="new" data-i18n="soNew"></option><option value="old" data-i18n="soOld"></option></select><label class="muted"><span data-i18n="dFrom"></span> <input type="date" id="cfrom"></label><label class="muted"><span data-i18n="dTo"></span> <input type="date" id="cto"></label></div>
         <div id="cLive" class="muted" style="margin-top:6px"></div>
         <div id="cMsg" class="msg hidden"></div>
         <div id="cBody" style="margin-top:8px"></div>
@@ -2594,7 +2591,7 @@ button.locked{opacity:.55;cursor:wait}
   var I18N = {
     ar: {
       username:'اسم المستخدم', password:'الرقم السري', signIn:'دخول', confidential:'بيانات المستفيدات سرّية',
-      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة', subCoord:'دخول منسّق نموذج الرعاية', roleCoord:'منسّق نموذج الرعاية', coordTitle:'منسّق نموذج الرعاية', cfAll:'الكل', cSearchPh:'بحث بالاسم أو الهوية أو الجوال', cName:'الاسم', cId:'رقم الهوية', cMobile:'رقم الجوال', cClass:'التصنيف', cEmpty:'لا توجد حالات BI-RADS 4/5 حاليًا.', cNoName:'غير مسجّل', cNew:'جديد', cLive:'آخر تحديث {t} — تحديث تلقائي كل 20 ثانية', cMainDown:'تعذّر قراءة الملف الأساسي الآن؛ تظهر حالات المراكز فقط.', addCoord:'إضافة منسّق', coordAccTitle:'حسابات منسّق نموذج الرعاية', newCoordPh:'يوزر المنسّق (إنجليزي)', coordLinkHint:'يدخل المنسّق من رابطه ليرى حالات BI-RADS 4 و5 فقط.', cFollow:'المتابعة', cAgreed:'وافقت على الحضور', cRefused:'لم توافق', cNoAns:'لم ترد', cAttempt:'المحاولة {n}', cClinicDate:'تاريخ العيادة', cSend:'إرسال', cSentLbl:'تم الإرسال', cClinicOn:'موعد العيادة', cNeedDate:'حدّد تاريخ العيادة أولًا.', cSentOk:'تم إرسال الحالة.', subMasar:'رقم قائد المسار — يجب أن يطابق رقم بوابة مسار (يُنشأ مرة واحدة بالدالة setMasarPassword في Apps Script).', pwCardTitle:'تغيير كلمة المرور', pwCardHint:'كلمة مرور قائد المسار مستقلة عن كلمة مرور مشرف بوابة المراكز. 8 خانات فأكثر.', pwSave:'حفظ', pwDoneMsg:'تم تغيير كلمة المرور.', repTitle:'متابعة حالات منسّق الرعاية', rAll:'الكل', rNone:'لم تُتابع', rAgreed:'وافقت على الحضور', rRefused:'لم توافق', rNoAns:'لم ترد', rSent:'أُرسلت', rStatus:'حالة المتابعة', rAtt:'المحاولات', rLast:'آخر إجراء', rClinic:'موعد العيادة', rExcel:'تنزيل Excel', rNoRows:'لا توجد حالات مطابقة.', rBy:'بواسطة', rSheet:'متابعة الحالات', rSite:'الجهة', rExam:'تاريخ الفحص', rClass:'التصنيف', rSentAt:'وقت الإرسال', rA:'م{n}', rLive:'آخر تحديث {t} — تحديث تلقائي كل 30 ثانية', eCASE_SENT:'أُرسلت هذه الحالة وتم قفلها.', eBAD_STATE:'اختر «لم ترد» أولًا.', eBAD_VALUE:'اختيار غير صحيح.', eDATE_PAST:'تاريخ العيادة لا يمكن أن يكون في الماضي.', eNOT_AGREED:'الإرسال متاح بعد اختيار «وافقت على الحضور».',
+      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة', subCoord:'دخول منسّق نموذج الرعاية', roleCoord:'منسّق نموذج الرعاية', coordTitle:'منسّق نموذج الرعاية', cfAll:'الكل', cSearchPh:'بحث بالاسم أو الهوية أو الجوال', cName:'الاسم', cId:'رقم الهوية', cMobile:'رقم الجوال', cClass:'التصنيف', cEmpty:'لا توجد حالات BI-RADS 4/5 حاليًا.', cNoName:'غير مسجّل', cNew:'جديد', cLive:'آخر تحديث {t} — تحديث تلقائي كل 20 ثانية', cMainDown:'تعذّر قراءة الملف الأساسي الآن؛ تظهر حالات المراكز فقط.', addCoord:'إضافة منسّق', coordAccTitle:'حسابات منسّق نموذج الرعاية', newCoordPh:'يوزر المنسّق (إنجليزي)', coordLinkHint:'يدخل المنسّق من رابطه ليرى حالات BI-RADS 4 و5 فقط.', cFollow:'المتابعة', cAgreed:'وافقت على الحضور', cRefused:'لم توافق', cNoAns:'لم ترد', cAttempt:'المحاولة {n}', cClinicDate:'تاريخ العيادة', cSend:'إرسال', cSentLbl:'تم الإرسال', cClinicOn:'موعد العيادة', cNeedDate:'حدّد تاريخ العيادة أولًا.', cSentOk:'تم إرسال الحالة.', stAll:'كل المراحل', stNew:'جديدة', stProg:'قيد المتابعة (لم ترد)', stAgreed:'وافقت — بانتظار الإرسال', stDone:'منتهية (أُرسلت / رفضت / 3 محاولات)', soStage:'ترتيب: حسب المرحلة', soNew:'ترتيب: الأحدث تاريخًا', soOld:'ترتيب: الأقدم تاريخًا', dFrom:'من', dTo:'إلى', subMasar:'رقم قائد المسار — يجب أن يطابق رقم بوابة مسار (يُنشأ مرة واحدة بالدالة setMasarPassword في Apps Script).', pwCardTitle:'تغيير كلمة المرور', pwCardHint:'كلمة مرور قائد المسار مستقلة عن كلمة مرور مشرف بوابة المراكز. 8 خانات فأكثر.', pwSave:'حفظ', pwDoneMsg:'تم تغيير كلمة المرور.', repTitle:'متابعة حالات منسّق الرعاية', rAll:'الكل', rNone:'لم تُتابع', rAgreed:'وافقت على الحضور', rRefused:'لم توافق', rNoAns:'لم ترد', rSent:'أُرسلت', rStatus:'حالة المتابعة', rAtt:'المحاولات', rLast:'آخر إجراء', rClinic:'موعد العيادة', rExcel:'تنزيل Excel', rNoRows:'لا توجد حالات مطابقة.', rBy:'بواسطة', rSheet:'متابعة الحالات', rSite:'الجهة', rExam:'تاريخ الفحص', rClass:'التصنيف', rSentAt:'وقت الإرسال', rA:'م{n}', rLive:'آخر تحديث {t} — تحديث تلقائي كل 30 ثانية', eCASE_SENT:'أُرسلت هذه الحالة وتم قفلها.', eBAD_STATE:'اختر «لم ترد» أولًا.', eBAD_VALUE:'اختيار غير صحيح.', eDATE_PAST:'تاريخ العيادة لا يمكن أن يكون في الماضي.', eNOT_AGREED:'الإرسال متاح بعد اختيار «وافقت على الحضور».',
       subEmbed:'ربط لوحة المشرف ببوابة المراكز (مرة واحدة على هذا الجهاز)', signingIn:'جارٍ الدخول…', linkExpired:'انتهت صلاحية الربط، أدخل بيانات المشرف',
       changePw:'تغيير الرقم السري', signOut:'خروج', supervisor:'المشرف', tech:'فني الأشعة',
       statRef:'الإحالات المرسلة', statExam:'تم فحصهن', statPend:'لم تحضر بعد',
@@ -2644,7 +2641,7 @@ button.locked{opacity:.55;cursor:wait}
     },
     en: {
       username:'Username', password:'Password', signIn:'Sign in', confidential:'Beneficiary data is confidential',
-      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in', subCoord:'Care model coordinator sign-in', roleCoord:'Care model coordinator', coordTitle:'Care model coordinator', cfAll:'All', cSearchPh:'Search by name, ID or mobile', cName:'Name', cId:'National ID', cMobile:'Mobile', cClass:'Class', cEmpty:'No BI-RADS 4/5 cases right now.', cNoName:'Not recorded', cNew:'New', cLive:'Last update {t} — auto-refresh every 20 s', cMainDown:'Could not read the main file now; showing center cases only.', addCoord:'Add coordinator', coordAccTitle:'Care model coordinator accounts', newCoordPh:'Coordinator username (English)', coordLinkHint:'The coordinator signs in from their link and sees BI-RADS 4/5 cases only.', cFollow:'Follow-up', cAgreed:'Agreed to attend', cRefused:'Declined', cNoAns:'No answer', cAttempt:'Attempt {n}', cClinicDate:'Clinic date', cSend:'Send', cSentLbl:'Sent', cClinicOn:'Clinic appointment', cNeedDate:'Pick the clinic date first.', cSentOk:'Case sent.', subMasar:'Masar leader password — must match the Masar gateway password (created once with setMasarPassword in Apps Script).', pwCardTitle:'Change password', pwCardHint:'The Masar leader password is separate from the centers supervisor password. At least 8 characters.', pwSave:'Save', pwDoneMsg:'Password changed.', repTitle:'Care coordinator follow-up', rAll:'All', rNone:'Not followed up', rAgreed:'Agreed to attend', rRefused:'Declined', rNoAns:'No answer', rSent:'Sent', rStatus:'Follow-up status', rAtt:'Attempts', rLast:'Last action', rClinic:'Clinic appointment', rExcel:'Download Excel', rNoRows:'No matching cases.', rBy:'by', rSheet:'Follow-up', rSite:'Site', rExam:'Exam date', rClass:'Class', rSentAt:'Sent at', rA:'A{n}', rLive:'Last update {t} — auto-refresh every 30 s', eCASE_SENT:'This case was sent and is now locked.', eBAD_STATE:'Choose “No answer” first.', eBAD_VALUE:'Invalid choice.', eDATE_PAST:'The clinic date cannot be in the past.', eNOT_AGREED:'Sending is available after “Agreed to attend”.',
+      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in', subCoord:'Care model coordinator sign-in', roleCoord:'Care model coordinator', coordTitle:'Care model coordinator', cfAll:'All', cSearchPh:'Search by name, ID or mobile', cName:'Name', cId:'National ID', cMobile:'Mobile', cClass:'Class', cEmpty:'No BI-RADS 4/5 cases right now.', cNoName:'Not recorded', cNew:'New', cLive:'Last update {t} — auto-refresh every 20 s', cMainDown:'Could not read the main file now; showing center cases only.', addCoord:'Add coordinator', coordAccTitle:'Care model coordinator accounts', newCoordPh:'Coordinator username (English)', coordLinkHint:'The coordinator signs in from their link and sees BI-RADS 4/5 cases only.', cFollow:'Follow-up', cAgreed:'Agreed to attend', cRefused:'Declined', cNoAns:'No answer', cAttempt:'Attempt {n}', cClinicDate:'Clinic date', cSend:'Send', cSentLbl:'Sent', cClinicOn:'Clinic appointment', cNeedDate:'Pick the clinic date first.', cSentOk:'Case sent.', stAll:'All stages', stNew:'New', stProg:'In progress (no answer)', stAgreed:'Agreed — awaiting send', stDone:'Finished (sent / declined / 3 attempts)', soStage:'Sort: by stage', soNew:'Sort: newest date', soOld:'Sort: oldest date', dFrom:'From', dTo:'To', subMasar:'Masar leader password — must match the Masar gateway password (created once with setMasarPassword in Apps Script).', pwCardTitle:'Change password', pwCardHint:'The Masar leader password is separate from the centers supervisor password. At least 8 characters.', pwSave:'Save', pwDoneMsg:'Password changed.', repTitle:'Care coordinator follow-up', rAll:'All', rNone:'Not followed up', rAgreed:'Agreed to attend', rRefused:'Declined', rNoAns:'No answer', rSent:'Sent', rStatus:'Follow-up status', rAtt:'Attempts', rLast:'Last action', rClinic:'Clinic appointment', rExcel:'Download Excel', rNoRows:'No matching cases.', rBy:'by', rSheet:'Follow-up', rSite:'Site', rExam:'Exam date', rClass:'Class', rSentAt:'Sent at', rA:'A{n}', rLive:'Last update {t} — auto-refresh every 30 s', eCASE_SENT:'This case was sent and is now locked.', eBAD_STATE:'Choose “No answer” first.', eBAD_VALUE:'Invalid choice.', eDATE_PAST:'The clinic date cannot be in the past.', eNOT_AGREED:'Sending is available after “Agreed to attend”.',
       subEmbed:'Link the supervisor panel to the centers portal (once on this device)', signingIn:'Signing in…', linkExpired:'The link has expired, please enter the supervisor credentials',
       changePw:'Change password', signOut:'Sign out', supervisor:'Supervisor', tech:'Radiology technician',
       statRef:'Referrals sent', statExam:'Examined', statPend:'Not attended yet',
@@ -2849,23 +2846,12 @@ button.locked{opacity:.55;cursor:wait}
     call('apiChangePassword', TOKEN(), o, n).then(function () { if (EMBED) { try { var c = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); if (c) { c.p = n; localStorage.setItem(CRED_KEY, JSON.stringify(c)); } } catch (e) {} } alert(T('pwChanged')); }).catch(function (e) { alert(errText(e)); });
   };
 
-  /* تغيير كلمة مرور قائد المسار (تبويبا المنسّق ومتابعة الحالات) */
-  $('pwSaveBtn').onclick = function () {
-    var o = $('pwOldIn').value, n = $('pwNewIn').value;
-    if (!o || n.length < 8) { showMsg($('pwMsg'), 'err', T('eWEAK_PASSWORD')); return; }
-    $('pwSaveBtn').disabled = true;
-    call('apiChangePassword', TOKEN(), o, n).then(function () {
-      try { var c = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); if (c) { c.p = n; localStorage.setItem(CRED_KEY, JSON.stringify(c)); } } catch (e) {}
-      $('pwOldIn').value = ''; $('pwNewIn').value = ''; showMsg($('pwMsg'), 'ok', T('pwChanged'));
-    }).catch(function (e) { showMsg($('pwMsg'), 'err', errText(e)); }).then(function () { $('pwSaveBtn').disabled = false; });
-  };
   function setBarTitles(info) {
     if (info.role === 'center') { $('barTitle').textContent = info.centerName; $('barSub').textContent = info.name; }
     else { $('barTitle').textContent = (COORD_REP ? T('repTitle') : info.role === 'coord' ? T('coordTitle') : (info.role === 'supervisor' ? T('supervisor') : T('tech'))); $('barSub').textContent = info.name; }
   }
   function enter(info) {
     $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); setBarTitles(info);
-    if (MASAR_TAB) $('pwCard').classList.remove('hidden');
     if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); startGatePolling(); pollGate(); }
     else if (COORD_REP) { $('coordRepView').classList.remove('hidden'); repLoad(true); setInterval(function () { if (!document.hidden) repLoad(false); }, 30000); }
     else if (COORD_ONLY) { $('coordView').classList.remove('hidden'); $('cStats').classList.add('hidden'); $('cListCard').classList.add('hidden'); $('coordAdmin').classList.remove('hidden'); loadStaff(); }   /* قائد المسار: إنشاء حسابات المنسّق وروابطهم فقط؛ الحالات تُعالَج من شاشة المنسّق */
@@ -3354,8 +3340,10 @@ button.locked{opacity:.55;cursor:wait}
   /* ───── متابعة الحالات (عرض + Excel) ───── */
   var repRows = null, repFilter = 'all', repAt = '';
   function repStatus(x) { var a = x.act || {}; return a.sent ? 'sent' : (a.final === 'agreed' ? 'agreed' : (a.final === 'refused' ? 'refused' : (a.final === 'noanswer' ? 'noanswer' : 'none'))); }
-  function repLabel(s) { return T({ none: 'rNone', agreed: 'rAgreed', refused: 'rRefused', noanswer: 'rNoAns', sent: 'rSent' }[s]); }
-  function repAtt(x) { var a = x.act || {}, o = []; [1, 2, 3].forEach(function (n) { if (a['a' + n]) o.push(T('rA', { n: n }) + ': ' + T(a['a' + n] === 'agreed' ? 'cAgreed' : 'cRefused')); }); return o.join(' · '); }
+  function repLabel(s, x) { var t = T({ none: 'rNone', agreed: 'rAgreed', refused: 'rRefused', noanswer: 'rNoAns', sent: 'rSent' }[s]); return (s === 'noanswer' && x) ? t + ' — ' + T('cAttempt', { n: attDone(x) }) : t; }
+  function attDone(x) { var a = x.act || {}; return (a.direct ? 1 : 0) + (a.a2 ? 1 : 0) + (a.a3 ? 1 : 0); }
+  function attInfo(x, n) { var a = x.act || {}, k = n === 1 ? 'direct' : 'a' + n, v = a[k]; return v ? attLabel(v) + ' (' + stamp(x, k) + ')' : ''; }
+  function repAtt(x) { var o = []; [1, 2, 3].forEach(function (n) { var t = attInfo(x, n); if (t) o.push(T('rA', { n: n }) + ': ' + t); }); return o.join(' · '); }
   function repLast(x) { var l = (x.act && x.act.log) || []; if (!l.length) return ''; var e = l[l.length - 1]; return e.t + ' (' + T('rBy') + ' ' + e.by + ')'; }
   function repLoad(first) {
     call('coordList', TOKEN()).then(function (r) {
@@ -3366,10 +3354,10 @@ button.locked{opacity:.55;cursor:wait}
   }
   function repVisible() {
     var q = ($('rq').value || '').trim().toLowerCase();
-    return (repRows || []).filter(function (x) {
+    return viewRows((repRows || []).filter(function (x) {
       if (repFilter !== 'all' && repStatus(x) !== repFilter) return false;
-      return !q || (String(x.name) + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1;
-    });
+      return !q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1;
+    }), 'all', $('rsort').value, $('rfrom').value, $('rto').value);
   }
   function renderRep() {
     if (!repRows) return;
@@ -3379,41 +3367,71 @@ button.locked{opacity:.55;cursor:wait}
     var rows = repVisible();
     $('rBody').innerHTML = rows.length ? rows.map(function (x) {
       var s = repStatus(x), a = x.act || {}, col = { none: 'var(--danger)', agreed: 'var(--success)', refused: 'var(--muted)', noanswer: 'var(--warn)', sent: 'var(--success)' }[s];
-      return '<tr><td>' + (x.name ? esc(x.name) : '<span class="muted">' + T('cNoName') + '</span>') + '<div class="muted">' + esc(x.site || '') + (x.examDate ? ' · <span dir="ltr">' + esc(x.examDate) + '</span>' : '') + '</div></td>' +
+      return '<tr><td><b>' + titleOf(x) + '</b><div class="muted">' + subOf(x) + '</div></td>' +
         '<td dir="ltr" style="text-align:start">' + esc(x.id) + '</td><td dir="ltr" style="text-align:start">' + esc(x.mobile || '–') + '</td>' +
         '<td><span class="pill" style="white-space:nowrap;background:' + (x.birad === 5 ? 'var(--danger)' : 'var(--warn)') + '">BI-RADS ' + x.birad + '</span></td>' +
-        '<td><span class="pill" style="white-space:nowrap;background:' + col + '">' + repLabel(s) + '</span></td>' +
+        '<td><span class="pill" style="white-space:nowrap;background:' + col + '">' + repLabel(s, x) + '</span></td>' +
         '<td class="muted">' + esc(repAtt(x) || '–') + '</td><td class="muted" dir="ltr" style="text-align:start">' + esc(repLast(x) || '–') + '</td>' +
         '<td dir="ltr" style="text-align:start">' + esc(a.clinicDate || '–') + '</td></tr>';
     }).join('') : '<tr><td colspan="8" class="muted">' + T('rNoRows') + '</td></tr>';
     $('rLive').textContent = T('rLive', { t: repAt });
   }
   $('rq').oninput = renderRep;
+  ['rsort', 'rfrom', 'rto'].forEach(function (i) { $(i).onchange = renderRep; });
   document.querySelectorAll('button.stat[data-rf]').forEach(function (b) { b.onclick = function () { repFilter = b.getAttribute('data-rf'); renderRep(); }; });
   $('rExcelBtn').onclick = function () {
     var rows = repVisible(); if (!rows.length) { showMsg($('rMsg'), 'info', T('rNoRows')); return; }
     var head = [T('cName'), T('cId'), T('cMobile'), T('rClass'), T('rSite'), T('rExam'), T('rStatus'), T('rA', { n: 1 }), T('rA', { n: 2 }), T('rA', { n: 3 }), T('rClinic'), T('rLast'), T('rSentAt')];
-    var lab = function (v) { return v ? T(v === 'agreed' ? 'cAgreed' : 'cRefused') : ''; };
-    var data = [head].concat(rows.map(function (x) { var a = x.act || {}; return [x.name || '', x.id, x.mobile || '', 'BI-RADS ' + x.birad, x.site || '', x.examDate || '', repLabel(repStatus(x)), lab(a.a1), lab(a.a2), lab(a.a3), a.clinicDate || '', repLast(x), a.sentAt || '']; }));
+    var data = [head].concat(rows.map(function (x) { var a = x.act || {}; return [x.name || '', x.id, x.mobile || '', 'BI-RADS ' + x.birad, x.site || '', x.examDate || '', repLabel(repStatus(x), x), attInfo(x, 1), attInfo(x, 2), attInfo(x, 3), a.clinicDate || '', repLast(x), a.sentAt || '']; }));
     var blob = makeXlsx(T('rSheet'), data, LANG === 'ar');
     var el = document.createElement('a'); el.href = URL.createObjectURL(blob); el.download = 'care_followup_' + new Date().toISOString().slice(0, 10) + '.xlsx';
     document.body.appendChild(el); el.click(); setTimeout(function () { URL.revokeObjectURL(el.href); el.remove(); }, 1500);
   };
+  /* مراحل الحالة: 0 جديدة · 1 قيد المتابعة (لم ترد) · 2 وافقت بانتظار الإرسال · 3 منتهية (أُرسلت / رفضت / 3 محاولات بلا رد) */
+  function stageOf(x) {
+    var a = x.act || {};
+    if (a.sent) return 3;
+    if (a.final === 'refused') return 3;
+    if (a.final === 'agreed') return 2;
+    if (a.direct === 'noanswer' && a.a2 === 'noanswer' && a.a3 === 'noanswer') return 3;
+    return a.direct ? 1 : 0;
+  }
+  function viewRows(rows, stage, sort, from, to) {
+    var out = rows.filter(function (x) {
+      if (stage && stage !== 'all' && String(stageOf(x)) !== stage) return false;
+      if (from && (!x.examDate || x.examDate < from)) return false;
+      if (to && (!x.examDate || x.examDate > to)) return false;
+      return true;
+    });
+    var d = function (x) { return (x.examDate || '') + ' ' + (x.at || ''); };
+    out.sort(function (a, b) {
+      if (sort === 'stage' || !sort) { var sa = stageOf(a), sb = stageOf(b); if (sa !== sb) return (sa === 3 ? 1 : 0) - (sb === 3 ? 1 : 0) || sa - sb; }
+      var da = d(a), db = d(b);
+      if (da === db) return 0;
+      return sort === 'old' ? (da < db ? -1 : 1) : (da < db ? 1 : -1);
+    });
+    return out;
+  }
+  function titleOf(x) { return x.name ? esc(x.name) : esc(x.site || T('cNoName')); }
+  function subOf(x) { return (x.name && x.site ? esc(x.site) + (x.examDate ? ' · ' : '') : '') + (x.examDate ? '<span dir="ltr">' + esc(x.examDate) + '</span>' : ''); }
   var coordDraft = {}, coordBusy = {};
   function stamp(x, kind) { var l = (x.act && x.act.log) || []; for (var i = l.length - 1; i >= 0; i--) if (l[i].k === kind) return l[i].t; return ''; }
   function fbtn(x, kind, val, cls, label, on) {
     return '<button class="sm fbtn ' + cls + (on ? ' on' : '') + '" data-id="' + esc(x.id) + '" data-d="' + esc(x.examDate) + '" data-k="' + kind + '" data-v="' + val + '"' + (coordBusy[x.id + '|' + x.examDate] ? ' disabled' : '') + '>' + label + '</button>';
   }
+  function attLabel(v) { return T(v === 'agreed' ? 'cAgreed' : (v === 'refused' ? 'cRefused' : 'cNoAns')); }
+  function attRow(x, k, n) {
+    var v = (x.act || {})[k];
+    return '<div class="fatt"><span class="fl">' + T('cAttempt', { n: n }) + '</span>' + fbtn(x, k, 'agreed', 'ok', T('cAgreed'), v === 'agreed') + fbtn(x, k, 'refused', 'no', T('cRefused'), v === 'refused') + fbtn(x, k, 'noanswer', 'na', T('cNoAns'), v === 'noanswer') + (v ? '<span class="muted fts"><span dir="ltr">' + esc(stamp(x, k)) + '</span></span>' : '') + '</div>';
+  }
   function followCell(x) {
     var a = x.act || {}, key = x.id + '|' + x.examDate;
     if (a.sent) return '<div class="fsent"><b>' + CHECK_IC + ' ' + T('cSentLbl') + '</b><div>' + T('cClinicOn') + ': <span dir="ltr">' + esc(a.clinicDate) + '</span></div><div class="muted" dir="ltr" style="text-align:start">' + esc(a.sentAt) + '</div></div>';
     var h = '<div class="frow">' + fbtn(x, 'direct', 'agreed', 'ok', T('cAgreed'), a.direct === 'agreed') + fbtn(x, 'direct', 'refused', 'no', T('cRefused'), a.direct === 'refused') + fbtn(x, 'direct', 'noanswer', 'na', T('cNoAns'), a.direct === 'noanswer') + '</div>';
-    if (a.direct) h += '<div class="muted fts" dir="ltr">' + esc(stamp(x, 'direct')) + '</div>';
+    if (a.direct) h += '<div class="muted fts">' + T('cAttempt', { n: 1 }) + ' · ' + attLabel(a.direct) + ' · <span dir="ltr">' + esc(stamp(x, 'direct')) + '</span></div>';
     if (a.direct === 'noanswer') {
-      [1, 2, 3].forEach(function (n) {
-        var k = 'a' + n, v = a[k];
-        h += '<div class="fatt"><span class="fl">' + T('cAttempt', { n: n }) + '</span>' + fbtn(x, k, 'agreed', 'ok', T('cAgreed'), v === 'agreed') + fbtn(x, k, 'refused', 'no', T('cRefused'), v === 'refused') + (v ? '<span class="muted fts" dir="ltr">' + esc(stamp(x, k)) + '</span>' : '') + '</div>';
-      });
+      h += attRow(x, 'a2', 2);
+      if (a.a2 === 'noanswer') h += attRow(x, 'a3', 3);
     }
     if (a.final === 'agreed') {
       h += '<div class="fsend"><label class="muted">' + T('cClinicDate') + '</label><input type="date" class="cdate" data-key="' + esc(key) + '" value="' + esc(coordDraft[key] || '') + '"' + (coordBusy[key] ? ' disabled' : '') + '> <button class="sm fsendbtn" data-id="' + esc(x.id) + '" data-d="' + esc(x.examDate) + '"' + (coordBusy[key] ? ' disabled' : '') + '>' + T('cSend') + '</button></div>';
@@ -3423,13 +3441,13 @@ button.locked{opacity:.55;cursor:wait}
   function renderCoord() {
     if (!coordRows) return;
     var q = ($('cq').value || '').trim().toLowerCase();
-    var rows = coordRows.filter(function (x) {
+    var rows = viewRows(coordRows.filter(function (x) {
       if (coordFilter !== 'all' && String(x.birad) !== coordFilter) return false;
-      return !q || (String(x.name) + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1;
-    });
+      return !q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1;
+    }), $('cstage').value, $('csort').value, $('cfrom').value, $('cto').value);
     $('cBody').innerHTML = rows.length ? rows.map(function (x) {
       var fresh = coordFresh[x.id + '|' + x.examDate];
-      return '<div class="ccase"><div class="chead"><div><b>' + (x.name ? esc(x.name) : '<span class="muted">' + T('cNoName') + '</span>') + '</b>' + (fresh ? ' <span class="badge">' + T('cNew') + '</span>' : '') + '<div class="muted">' + esc(x.site || '') + (x.examDate ? ' · <span dir="ltr">' + esc(x.examDate) + '</span>' : '') + '</div></div>' +
+      return '<div class="ccase"><div class="chead"><div><b>' + titleOf(x) + '</b>' + (fresh ? ' <span class="badge">' + T('cNew') + '</span>' : '') + '<div class="muted">' + subOf(x) + '</div></div>' +
         '<span class="pill" style="white-space:nowrap;background:' + (x.birad === 5 ? 'var(--danger)' : 'var(--warn)') + '">BI-RADS ' + x.birad + '</span></div>' +
         '<div class="cmeta"><span><span class="muted">' + T('cId') + '</span> <b dir="ltr">' + esc(x.id) + '</b></span><span><span class="muted">' + T('cMobile') + '</span> <b dir="ltr">' + esc(x.mobile || '–') + '</b></span></div>' +
         '<div class="fcell">' + followCell(x) + '</div></div>';
@@ -3451,6 +3469,7 @@ button.locked{opacity:.55;cursor:wait}
       .catch(function (er) { delete coordBusy[key]; if (isAuthErr(er)) { logout(); return; } toast('err', errText(er)); renderCoord(); coordLoad(false); });
   });
   $('cq').oninput = renderCoord;
+  ['cstage', 'csort', 'cfrom', 'cto'].forEach(function (i) { $(i).onchange = renderCoord; });
   document.querySelectorAll('button.stat[data-cf]').forEach(function (b) { b.onclick = function () { coordFilter = b.getAttribute('data-cf'); document.querySelectorAll('button.stat[data-cf]').forEach(function (x) { x.classList.toggle('on', x === b); }); renderCoord(); }; });
 
   function renderCoordAcc() {
@@ -4974,7 +4993,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.74.0</span>
+  <span id="app-version">الإصدار 8.77.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
