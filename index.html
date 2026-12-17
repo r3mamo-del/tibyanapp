@@ -2049,6 +2049,8 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   #centers-portal iframe { width:100%; height:100%; border:0; display:block; background:#070d1a; }
   .afif-only-tab { display:none !important; }
   html.afif-mode .afif-only-tab { display:flex !important; }
+  .masar-only-tab { display:none !important; }
+  html.masar-mode .masar-only-tab { display:flex !important; }
   html.centers-only body > *:not(#centers-portal) { display:none !important; }
   html.centers-only #centers-portal { display:block; }
 </style>
@@ -2430,6 +2432,13 @@ button.locked{opacity:.55;cursor:wait}
         <div id="cMsg" class="msg hidden"></div>
         <div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th data-i18n="cName"></th><th data-i18n="cId"></th><th data-i18n="cMobile"></th><th data-i18n="cClass"></th></tr></thead><tbody id="cBody"></tbody></table></div>
       </div>
+      <div id="coordAdmin" class="card hidden">
+        <h2><span data-i18n="coordAccTitle"></span></h2>
+        <div class="muted" data-i18n="coordLinkHint"></div>
+        <div id="caSecret" class="msg info hidden"></div>
+        <div id="coordAccList"></div>
+        <div class="row" style="margin-top:8px"><div><input id="caU" dir="ltr" data-i18n-ph="newCoordPh" autocapitalize="off"></div><div><input id="caD" data-i18n-ph="dispPh"></div><div><input id="caP" dir="ltr" data-i18n-ph="pwOptPh"></div><div style="flex:0 0 auto"><button class="sm" id="caAdd"><span data-i18n="addCoord"></span></button></div></div>
+      </div>
     </div>
 
     <div id="techView" class="hidden">
@@ -2529,6 +2538,8 @@ button.locked{opacity:.55;cursor:wait}
   var EMBED = false;
   var START = '';   // true عند فتحه داخل لوحة المشرف في عفيف
   var CRED_KEY = 'raqeeb_sup_cred_v1';
+  var COORD_ONLY = (START === 'coord');   /* تبويب «منسّق نموذج الرعاية» داخل بوابة مسار: قائمة الحالات + حسابات المنسّق فقط */
+  var SECBOX = COORD_ONLY ? 'caSecret' : 'secretBox';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var root = document.documentElement;
@@ -2544,7 +2555,7 @@ button.locked{opacity:.55;cursor:wait}
   var I18N = {
     ar: {
       username:'اسم المستخدم', password:'الرقم السري', signIn:'دخول', confidential:'بيانات المستفيدات سرّية',
-      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة', subCoord:'دخول منسّق نموذج الرعاية', roleCoord:'منسّق نموذج الرعاية', coordTitle:'منسّق نموذج الرعاية', cfAll:'الكل', cSearchPh:'بحث بالاسم أو الهوية أو الجوال', cName:'الاسم', cId:'رقم الهوية', cMobile:'رقم الجوال', cClass:'التصنيف', cEmpty:'لا توجد حالات BI-RADS 4/5 حاليًا.', cNoName:'غير مسجّل', cNew:'جديد', cLive:'آخر تحديث {t} — تحديث تلقائي كل 20 ثانية', cMainDown:'تعذّر قراءة الملف الأساسي الآن؛ تظهر حالات المراكز فقط.', addCoord:'إضافة منسّق', coordLinkHint:'يدخل المنسّق من رابطه ليرى حالات BI-RADS 4 و5 فقط.',
+      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة', subCoord:'دخول منسّق نموذج الرعاية', roleCoord:'منسّق نموذج الرعاية', coordTitle:'منسّق نموذج الرعاية', cfAll:'الكل', cSearchPh:'بحث بالاسم أو الهوية أو الجوال', cName:'الاسم', cId:'رقم الهوية', cMobile:'رقم الجوال', cClass:'التصنيف', cEmpty:'لا توجد حالات BI-RADS 4/5 حاليًا.', cNoName:'غير مسجّل', cNew:'جديد', cLive:'آخر تحديث {t} — تحديث تلقائي كل 20 ثانية', cMainDown:'تعذّر قراءة الملف الأساسي الآن؛ تظهر حالات المراكز فقط.', addCoord:'إضافة منسّق', coordAccTitle:'حسابات منسّق نموذج الرعاية', newCoordPh:'يوزر المنسّق (إنجليزي)', coordLinkHint:'يدخل المنسّق من رابطه ليرى حالات BI-RADS 4 و5 فقط.',
       subEmbed:'ربط لوحة المشرف ببوابة المراكز (مرة واحدة على هذا الجهاز)', signingIn:'جارٍ الدخول…', linkExpired:'انتهت صلاحية الربط، أدخل بيانات المشرف',
       changePw:'تغيير الرقم السري', signOut:'خروج', supervisor:'المشرف', tech:'فني الأشعة',
       statRef:'الإحالات المرسلة', statExam:'تم فحصهن', statPend:'لم تحضر بعد',
@@ -2594,7 +2605,7 @@ button.locked{opacity:.55;cursor:wait}
     },
     en: {
       username:'Username', password:'Password', signIn:'Sign in', confidential:'Beneficiary data is confidential',
-      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in', subCoord:'Care model coordinator sign-in', roleCoord:'Care model coordinator', coordTitle:'Care model coordinator', cfAll:'All', cSearchPh:'Search by name, ID or mobile', cName:'Name', cId:'National ID', cMobile:'Mobile', cClass:'Class', cEmpty:'No BI-RADS 4/5 cases right now.', cNoName:'Not recorded', cNew:'New', cLive:'Last update {t} — auto-refresh every 20 s', cMainDown:'Could not read the main file now; showing center cases only.', addCoord:'Add coordinator', coordLinkHint:'The coordinator signs in from their link and sees BI-RADS 4/5 cases only.',
+      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in', subCoord:'Care model coordinator sign-in', roleCoord:'Care model coordinator', coordTitle:'Care model coordinator', cfAll:'All', cSearchPh:'Search by name, ID or mobile', cName:'Name', cId:'National ID', cMobile:'Mobile', cClass:'Class', cEmpty:'No BI-RADS 4/5 cases right now.', cNoName:'Not recorded', cNew:'New', cLive:'Last update {t} — auto-refresh every 20 s', cMainDown:'Could not read the main file now; showing center cases only.', addCoord:'Add coordinator', coordAccTitle:'Care model coordinator accounts', newCoordPh:'Coordinator username (English)', coordLinkHint:'The coordinator signs in from their link and sees BI-RADS 4/5 cases only.',
       subEmbed:'Link the supervisor panel to the centers portal (once on this device)', signingIn:'Signing in…', linkExpired:'The link has expired, please enter the supervisor credentials',
       changePw:'Change password', signOut:'Sign out', supervisor:'Supervisor', tech:'Radiology technician',
       statRef:'Referrals sent', statExam:'Examined', statPend:'Not attended yet',
@@ -2805,6 +2816,7 @@ button.locked{opacity:.55;cursor:wait}
   function enter(info) {
     $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); setBarTitles(info);
     if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); startGatePolling(); pollGate(); }
+    else if (COORD_ONLY) { $('coordView').classList.remove('hidden'); $('coordAdmin').classList.remove('hidden'); coordLoad(true); loadStaff(); setInterval(function () { if (!document.hidden) coordLoad(false); }, 20000); }
     else if (MODE === 'coord') { $('coordView').classList.remove('hidden'); coordLoad(true); setInterval(function () { if (!document.hidden) coordLoad(false); }, 20000); }
     else {
       $('techView').classList.remove('hidden');
@@ -3206,7 +3218,7 @@ button.locked{opacity:.55;cursor:wait}
   $('copyTech').onclick = function () { var b = this; copyText($('techLink').value).then(function () { b.textContent = T('copied'); setTimeout(function () { b.textContent = T('copyTechLink'); }, 1500); }); };
   function showSecret(lines, copyFn) {
     lastSecret = { lines: lines, copyFn: copyFn };
-    var box = $('secretBox'); box.className = 'msg info secret'; setTimeout(function () { try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 50);
+    var box = $(SECBOX); box.className = 'msg info secret'; setTimeout(function () { try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 50);
     box.innerHTML = lines.map(function (l) { return esc(T(l[0])) + ' <b>' + esc(l[1]) + '</b>'; }).join('<br>') +
       '<br><span class="muted">' + T('secNote') + '</span><br><button class="sm" id="copySecret">' + T('copyCreds') + '</button>';
     $('copySecret').onclick = function () { var b = this; copyText(copyFn()).then(function () { b.textContent = T('copied'); }); };
@@ -3233,22 +3245,22 @@ button.locked{opacity:.55;cursor:wait}
     $('addCenterBtn').disabled = true;
     call('supervisorAddCenter', TOKEN(), $('newName').value, $('newSlug').value).then(function (c) {
       $('newName').value = ''; $('newSlug').value = ''; $('slugPreview').textContent = centerLink('…'); loadCenters(); lastSecret = null;
-      showMsg($('secretBox'), 'ok', T('centerCreated', { n: c.name }));
-    }).catch(function (e) { showMsg($('secretBox'), 'err', errText(e)); }).then(function () { $('addCenterBtn').disabled = false; });
+      showMsg($(SECBOX), 'ok', T('centerCreated', { n: c.name }));
+    }).catch(function (e) { showMsg($(SECBOX), 'err', errText(e)); }).then(function () { $('addCenterBtn').disabled = false; });
   };
   function setUserPassword(uname, done) {
     var n = prompt(T('promptNewPw', { u: uname })); if (n == null) return;
     call('supervisorSetPassword', TOKEN(), uname, n).then(function (r) {
       if (EMBED) { try { var c = JSON.parse(localStorage.getItem(CRED_KEY) || 'null'); if (c && String(c.u).toLowerCase() === uname) { c.p = n; localStorage.setItem(CRED_KEY, JSON.stringify(c)); } } catch (e) {} }
       done(r);
-    }).catch(function (er) { showMsg($('secretBox'), 'err', errText(er)); });
+    }).catch(function (er) { showMsg($(SECBOX), 'err', errText(er)); });
   }
   $('centersList').onclick = function (e) {
     var b = e.target.closest('button[data-do]'); if (!b) return;
     var d = b.getAttribute('data-do'), cardEl = b.closest('.ucard'), cid = cardEl.getAttribute('data-c');
     var center = (centersCache || []).filter(function (c) { return c.centerId === cid; })[0] || {};
     var uEl = b.closest('[data-u]'), uname = uEl ? uEl.getAttribute('data-u') : '';
-    var fail = function (er) { showMsg($('secretBox'), 'err', errText(er)); toast('err', errText(er)); };
+    var fail = function (er) { showMsg($(SECBOX), 'err', errText(er)); toast('err', errText(er)); };
     var show = function (pwKey) { return function (r) { toast('ok', T('userDone', { u: r.username })); loadCenters(); showSecret([['secCenter', center.name], ['secUser', r.username], [pwKey, r.password], ['secLink', centerLink(center.slug)]], credMessage(center.name, center.slug, r.username, r.password)); }; };
     if (d === 'copyLink') { copyText(b.getAttribute('data-link')).then(function () { b.textContent = T('copied'); setTimeout(function () { b.textContent = T('copyLink'); }, 1500); }); }
     else if (d === 'toggleCenter') { if (!confirm(T('cfmToggleC', { a: T(center.active ? 'stopCenter' : 'activateCenter'), n: center.name }).replace(/\s?[؟?]$/, '?'))) return; call('supervisorSetCenterActive', TOKEN(), cid, !center.active).then(loadCenters).catch(fail); }
@@ -3304,8 +3316,16 @@ button.locked{opacity:.55;cursor:wait}
   $('cq').oninput = renderCoord;
   document.querySelectorAll('button.stat[data-cf]').forEach(function (b) { b.onclick = function () { coordFilter = b.getAttribute('data-cf'); document.querySelectorAll('button.stat[data-cf]').forEach(function (x) { x.classList.toggle('on', x === b); }); renderCoord(); }; });
 
+  function renderCoordAcc() {
+    if (!staffCache || !$('coordAccList')) return;
+    $('coordAccList').innerHTML = staffCache.filter(function (u) { return u.role === 'coord'; }).map(function (u) {
+      return '<div class="urow' + (u.active ? '' : ' off') + '" data-role="coord" data-u="' + esc(u.username) + '"><span><b dir="ltr">' + esc(u.username) + '</b> <span class="muted">' + esc(u.displayName) + (u.active ? '' : ' — ' + T('inactive')) + '</span></span><span>' +
+        '<button class="ghost sm" data-do="setPw">' + T('setPw') + '</button> <button class="ghost sm" data-do="resetPw">' + T('gen') + '</button> <button class="ghost sm" data-do="toggleUser">' + T(u.active ? 'stop' : 'activate') + '</button> <button class="danger sm" data-do="delUser">' + T('del') + '</button></span></div>';
+    }).join('');
+  }
   function renderStaff() {
     if (!staffCache) return;
+    renderCoordAcc();
     $('staffList').innerHTML = staffCache.map(function (u) {
       var sup = u.role === 'supervisor';
       return '<div class="urow' + (u.active ? '' : ' off') + '" data-role="' + esc(u.role) + '" data-u="' + esc(u.username) + '"><span><b dir="ltr">' + esc(u.username) + '</b> <span class="muted">' + T(sup ? 'roleSup' : (u.role === 'coord' ? 'roleCoord' : 'roleTech')) + ' — ' + esc(u.displayName) + (u.active ? '' : ' — ' + T('inactive')) + '</span></span><span>' +
@@ -3313,27 +3333,33 @@ button.locked{opacity:.55;cursor:wait}
         (sup ? '' : ' <button class="ghost sm" data-do="resetPw">' + T('gen') + '</button> <button class="ghost sm" data-do="toggleUser">' + T(u.active ? 'stop' : 'activate') + '</button> <button class="danger sm" data-do="delUser">' + T('del') + '</button>') + '</span></div>';
     }).join('');
   }
-  $('staffList').onclick = function (e) {
+  $('staffList').onclick = $('coordAccList').onclick = function (e) {
     var b = e.target.closest('button[data-do]'); if (!b) return;
     var d = b.getAttribute('data-do'), uEl = b.closest('[data-u]'), uname = uEl.getAttribute('data-u');
-    var fail = function (er) { showMsg($('secretBox'), 'err', errText(er)); toast('err', errText(er)); };
+    var fail = function (er) { showMsg($(SECBOX), 'err', errText(er)); toast('err', errText(er)); };
     var show = function (pwKey) { return function (r) { var isC = uEl.getAttribute('data-role') === 'coord'; toast('ok', T('userDone', { u: r.username })); loadStaff(); showSecret([['secUser', r.username], [pwKey, r.password], ['secLink', baseUrl() + (isC ? '?coord' : '?staff')]], staffMessage(r.username, r.password, isC ? 'coord' : 'tech')); }; };
     if (d === 'setPw') setUserPassword(uname, show('secPw'));
     else if (d === 'resetPw') { if (!confirm(T('cfmGen', { u: uname }))) return; call('supervisorResetPassword', TOKEN(), uname).then(show('secPwNew')).catch(fail); }
     else if (d === 'toggleUser') { var off = uEl.classList.contains('off'); call('supervisorSetUserActive', TOKEN(), uname, off).then(loadStaff).catch(fail); }
     else if (d === 'delUser') { deleteUser(b, uname, loadStaff); }
   };
+  $('caAdd').onclick = function () {
+    call('supervisorAddCoord', TOKEN(), $('caU').value, $('caD').value, $('caP').value).then(function (r) {
+      $('caU').value = ''; $('caD').value = ''; $('caP').value = ''; loadStaff();
+      showSecret([['secUser', r.username], ['secPw', r.password], ['secLink', baseUrl() + '?coord']], staffMessage(r.username, r.password, 'coord'));
+    }).catch(function (er) { showMsg($(SECBOX), 'err', errText(er)); });
+  };
   $('addCoordBtn').onclick = function () {
     call('supervisorAddCoord', TOKEN(), $('ntU').value, $('ntD').value, $('ntP').value).then(function (r) {
       $('ntU').value = ''; $('ntD').value = ''; $('ntP').value = ''; loadStaff();
       showSecret([['secUser', r.username], ['secPw', r.password], ['secLink', baseUrl() + '?coord']], staffMessage(r.username, r.password, 'coord'));
-    }).catch(function (er) { showMsg($('secretBox'), 'err', errText(er)); });
+    }).catch(function (er) { showMsg($(SECBOX), 'err', errText(er)); });
   };
   $('addTechBtn').onclick = function () {
     call('supervisorAddTech', TOKEN(), $('ntU').value, $('ntD').value, $('ntP').value).then(function (r) {
       $('ntU').value = ''; $('ntD').value = ''; $('ntP').value = ''; loadStaff();
       showSecret([['secUser', r.username], ['secPw', r.password], ['secLink', baseUrl() + '?staff']], staffMessage(r.username, r.password));
-    }).catch(function (er) { showMsg($('secretBox'), 'err', errText(er)); });
+    }).catch(function (er) { showMsg($(SECBOX), 'err', errText(er)); });
   };
 
   makePeriod('cPeriod', ['all', 'week', 'month', 'lastMonth', 'custom'], 'all', function () { mineRows = null; refreshStats(); if (!$('paneMine').classList.contains('hidden')) loadMine(); });
@@ -3908,11 +3934,14 @@ button.locked{opacity:.55;cursor:wait}
         <button type="button" class="mode-btn" id="admin-page-btn-b0" onclick="switchAdminPage('b0')" style="flex:1; min-width:120px; display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span data-i18n="adminBtnB0">حالات B0</span></button>
         <button type="button" class="mode-btn afif-only-tab" id="admin-page-btn-centers" onclick="switchAdminPage('centers')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>المراكز الصحية</button>
         <button type="button" class="mode-btn afif-only-tab" id="admin-page-btn-centersdash" onclick="switchAdminPage('centersdash')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>لوحة مراكز عفيف</button>
+        <button type="button" class="mode-btn masar-only-tab" id="admin-page-btn-coord" onclick="switchAdminPage('coord')" style="flex:1; min-width:120px"><span>منسّق نموذج الرعاية</span></button>
         <button type="button" class="mode-btn" id="admin-page-btn-settings" onclick="switchAdminPage('settings')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="adminBtnSettings">الإعدادات</span></button>
       </div>
 
 
       <div id="admin-page-centers" style="display:none; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:var(--bg)"><iframe id="centers-tab-frame" title="بوابة المراكز الصحية" style="display:block; width:100%; height:700px; border:0; background:var(--bg)"></iframe></div>
+
+      <div id="admin-page-coord" style="display:none; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:var(--bg)"><iframe id="coord-tab-frame" title="منسّق نموذج الرعاية" style="display:block; width:100%; height:900px; border:0; background:var(--bg)"></iframe></div>
 
       <div id="admin-page-settings" style="display:none">
 
@@ -4805,7 +4834,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.67.0</span>
+  <span id="app-version">الإصدار 8.68.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -8074,6 +8103,7 @@ function forceFullRepaint() {
 }
 function switchAdminPage(name) {
   if ((name === 'centers' || name === 'centersdash') && !document.documentElement.classList.contains('afif-mode')) name = 'report';   // المراكز الصحية: دخول عفيف فقط
+  if (name === 'coord' && !document.documentElement.classList.contains('masar-mode')) name = 'report';   // منسّق نموذج الرعاية: بوابة مسار فقط
   document.getElementById('admin-page-positive').style.display = name === 'positive' ? '' : 'none';
   document.getElementById('admin-page-b0').style.display       = name === 'b0'       ? '' : 'none';
   document.getElementById('admin-page-report').style.display   = name === 'report'   ? '' : 'none';
@@ -8081,6 +8111,8 @@ function switchAdminPage(name) {
   document.getElementById('admin-page-settings').style.display  = name === 'settings' ? '' : 'none';
   document.getElementById('admin-page-centers').style.display   = (name === 'centers' || name === 'centersdash') ? 'block' : 'none';
   document.getElementById('admin-page-settings2').style.display = name === 'settings' ? '' : 'none';
+  document.getElementById('admin-page-coord').style.display    = name === 'coord' ? 'block' : 'none';
+  document.getElementById('admin-page-btn-coord').classList.toggle('active', name === 'coord');
   document.getElementById('admin-page-btn-positive').classList.toggle('active', name === 'positive');
   document.getElementById('admin-page-btn-b0').classList.toggle('active', name === 'b0');
   document.getElementById('admin-page-btn-report').classList.toggle('active', name === 'report');
@@ -8090,6 +8122,7 @@ function switchAdminPage(name) {
   document.getElementById('admin-page-btn-centersdash').classList.toggle('active', name === 'centersdash');
   if (name === 'centers') loadCentersTab('approve');
   if (name === 'centersdash') loadCentersTab('dash');
+  if (name === 'coord') loadCoordTab();
   if (name === 'positive') {
     renderPositiveLog();
     // يخفي بطاقة "ملخّص الفترة" مؤقتًا بدل ما يعرض رقم غلط ثم يصحّحه —
@@ -9534,6 +9567,7 @@ async function gatewaySubmit() {
     document.getElementById('login-card').style.display   = 'none';
     document.getElementById('admin-content').style.display = 'block';
     if (afifRestrictedMode) applyAfifRestrictions();
+    if (choice === 'masar') document.documentElement.classList.add('masar-mode');   // تبويب منسّق نموذج الرعاية: مسار فقط
     // يعيد رسم بانر/جرس الإشعارات الحرجة فورًا — يضمن اختفاءها فعليًا لو
     // كانت ظهرت أصلًا بشاشة التحميل الأولى (قبل ما يتحدَّد وضع عفيف
     // المقيَّد)، بدل ما تبقى عالقة إلى أي تحديث بيانات لاحق.
@@ -24661,6 +24695,14 @@ function loadCentersTab(start) {
   fr.setAttribute('data-ready', '1');
   const tpl = document.getElementById('centers-doc').textContent.replace(/<\\\/script>/g, '<' + '/script>');
   fr.srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + CENTERS_API_URL + "';").replace('var EMBED = false;', 'var EMBED = true;').replace("var START = '';", "var START = '" + (start || 'approve') + "';");
+}
+// تبويب «منسّق نموذج الرعاية» في بوابة مسار: قائمة BI-RADS 4/5 + حسابات المنسّق، من نفس خدمة المراكز
+function loadCoordTab() {
+  const fr = document.getElementById('coord-tab-frame');
+  if (!fr || fr.getAttribute('data-ready')) return;
+  fr.setAttribute('data-ready', '1');
+  const tpl = document.getElementById('centers-doc').textContent.replace(/<\\\/script>/g, '<' + '/script>');
+  fr.srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + CENTERS_API_URL + "';").replace('var EMBED = false;', 'var EMBED = true;').replace("var START = '';", "var START = 'coord';");
 }
 // مستهدفات عفيف (المستشفى والمراكز) لتستخدمها لوحة مراكز عفيف
 window.__centersH = function (h) { const f = document.getElementById('centers-tab-frame'); if (f && h > 300) f.style.height = Math.ceil(h) + 'px'; };
