@@ -2283,6 +2283,15 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   .clbanner { margin-top:8px; padding:8px 10px; border-radius:10px; font-weight:700; background:rgba(46,125,50,.12); }
   .clbanner.closed { background:rgba(107,114,128,.18); }
   .clprog { font-size:12.5px; margin-top:4px; }
+  .trk { display:flex; gap:3px; margin-top:6px; } .trk i { flex:1; height:8px; border-radius:4px; background:var(--border); display:block; }
+  .trk i.d { background:#2e7d32; } .trk i.c { background:#f9a825; } .trk i.x { background:#c62828; } .trk i.g { background:#2e7d32; }
+  .trkl { display:flex; gap:3px; font-size:10.5px; color:var(--muted); margin-top:2px; } .trkl span { flex:1; text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chead.tg { cursor:pointer; } .chev { font-size:13px; color:var(--muted); margin-inline-start:6px; }
+  .cbody { margin-top:6px; } .cbody.hidden { display:none; }
+  .sumbar { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .sumbar button { border:1.5px solid var(--border); background:transparent; color:var(--text); border-radius:10px; padding:5px 9px; font-size:12.5px; cursor:pointer; }
+  .sumbar button.on { border-color:var(--accent,#c9a227); font-weight:800; } .sumbar b { margin-inline-start:4px; }
+  .tl { list-style:none; margin:6px 0 0; padding:0; font-size:12.5px; } .tl li { padding:4px 0; border-top:1px dashed var(--border); } .tl li:first-child { border-top:none; }
+  tr.rdet td { background:rgba(120,120,120,.06); }
   .badge.late { background:#c62828; } .badge.wait { background:#b58105; }
   .nbanner { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:16px; }
   .nbanner.hidden { display:none; }
@@ -2472,10 +2481,11 @@ button.locked{opacity:.55;cursor:wait}
       </div>
       <div class="card">
         <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="rq" data-i18n-ph="cSearchPh" style="flex:1;min-width:180px"><button id="rExcelBtn" class="sm" data-i18n="rExcel"></button></div>
-        <div class="frow vtools" style="margin-top:8px"><select id="rbirad"><option value="all" data-i18n="cBirad"></option><option value="4" data-i18n="cBirad4"></option><option value="5" data-i18n="cBirad5"></option></select><select id="rcl"><option value="all" data-i18n="rcAll"></option><option value="active" data-i18n="rcActive"></option><option value="ended" data-i18n="rcEnded"></option><option value="notsent" data-i18n="rcNotSent"></option></select><select id="rsort"><option value="stage" data-i18n="soStage"></option><option value="new" data-i18n="soNew"></option><option value="old" data-i18n="soOld"></option></select><label class="muted"><span data-i18n="dFrom"></span> <input type="date" id="rfrom"></label><label class="muted"><span data-i18n="dTo"></span> <input type="date" id="rto"></label></div>
+        <div class="frow vtools" style="margin-top:8px"><select id="rbirad"><option value="all" data-i18n="cBirad"></option><option value="4" data-i18n="cBirad4"></option><option value="5" data-i18n="cBirad5"></option></select><select id="rcl"><option value="all" data-i18n="rcAll"></option><option value="active" data-i18n="rcActive"></option><option value="ended" data-i18n="rcEnded"></option><option value="completed" data-i18n="rcDone"></option><option value="closed" data-i18n="rcClosed"></option><option value="s1" data-i18n="rcS1"></option><option value="s2" data-i18n="rcS2"></option><option value="s3" data-i18n="rcS3"></option><option value="s4" data-i18n="rcS4"></option><option value="s5" data-i18n="rcS5"></option><option value="notsent" data-i18n="rcNotSent"></option></select><select id="rsort"><option value="stage" data-i18n="soStage"></option><option value="new" data-i18n="soNew"></option><option value="old" data-i18n="soOld"></option></select><label class="muted"><span data-i18n="dFrom"></span> <input type="date" id="rfrom"></label><label class="muted"><span data-i18n="dTo"></span> <input type="date" id="rto"></label></div>
         <div class="frow" style="margin-top:6px"><button id="rRefreshBtn" class="sm ghost" data-i18n="cRefresh"></button><span id="rLive" class="muted"></span></div>
         <div class="muted" style="font-size:12px;margin-top:4px" data-i18n="cLegend"></div>
         <div id="rMsg" class="msg hidden"></div>
+        <div class="muted" style="font-size:12.5px;margin-top:6px" data-i18n="clSumTitle"></div><div id="rSum" class="sumbar"></div>
         <div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th data-i18n="cName"></th><th data-i18n="cId"></th><th data-i18n="cMobile"></th><th data-i18n="cClass"></th><th data-i18n="rStatus"></th><th data-i18n="rAtt"></th><th data-i18n="rLast"></th><th data-i18n="rClinic"></th><th data-i18n="rClStage"></th></tr></thead><tbody id="rBody"></tbody></table></div>
       </div>
     </div>
@@ -2483,7 +2493,7 @@ button.locked{opacity:.55;cursor:wait}
       <div id="clNotes" class="nbanner hidden"></div>
       <div class="card">
         <input id="clq" data-i18n-ph="cSearchPh">
-        <div class="frow vtools" style="margin-top:8px"><select id="clmode"><option value="all" data-i18n="cfAll"></option><option value="date" data-i18n="clinicDated"></option><option value="clinic" data-i18n="clinicBookByClinic"></option></select></div>
+        <div class="frow vtools" style="margin-top:8px"><select id="clmode"><option value="all" data-i18n="cfAll"></option><option value="date" data-i18n="clinicDated"></option><option value="clinic" data-i18n="clinicBookByClinic"></option></select><select id="clstage"><option value="all" data-i18n="clStageF"></option><option value="active" data-i18n="rcActive"></option><option value="ended" data-i18n="rcEnded"></option><option value="completed" data-i18n="rcDone"></option><option value="closed" data-i18n="rcClosed"></option><option value="s1" data-i18n="rcS1"></option><option value="s2" data-i18n="rcS2"></option><option value="s3" data-i18n="rcS3"></option><option value="s4" data-i18n="rcS4"></option><option value="s5" data-i18n="rcS5"></option></select></div>
         <div class="frow" style="margin-top:6px"><button id="clRefreshBtn" class="sm ghost" data-i18n="cRefresh"></button><span id="clLive" class="muted"></span></div>
         <div id="clMsg" class="msg hidden"></div>
         <div id="clBody" style="margin-top:8px"></div>
@@ -2644,7 +2654,7 @@ button.locked{opacity:.55;cursor:wait}
   var I18N = {
     ar: {
       username:'اسم المستخدم', password:'الرقم السري', signIn:'دخول', confidential:'بيانات المستفيدات سرّية',
-      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة', subCoord:'دخول منسّق نموذج الرعاية', roleCoord:'منسّق نموذج الرعاية', coordTitle:'منسّق نموذج الرعاية', cfAll:'الكل', cSearchPh:'بحث بالاسم أو الهوية أو الجوال', cName:'الاسم', cId:'رقم الهوية', cMobile:'رقم الجوال', cClass:'التصنيف', cEmpty:'لا توجد حالات BI-RADS 4/5 حاليًا.', cNoName:'غير مسجّل', cNew:'جديد', cLive:'آخر تحديث {t} — تحديث تلقائي كل دقيقة', cMainDown:'تعذّر قراءة الملف الأساسي الآن؛ تظهر حالات المراكز فقط.', addCoord:'إضافة منسّق', coordAccTitle:'حسابات منسّق نموذج الرعاية', newCoordPh:'يوزر المنسّق (إنجليزي)', coordLinkHint:'يدخل المنسّق من رابطه ليرى حالات BI-RADS 4 و5 فقط.', cFollow:'المتابعة', cAgreed:'وافقت على الحضور', cRefused:'لم توافق', cNoAns:'لم ترد', cAttempt:'المحاولة {n}', cClinicDate:'تاريخ العيادة', cSend:'إرسال', cSentLbl:'تم الإرسال', cClinicOn:'موعد العيادة', cNeedDate:'حدّد تاريخ العيادة أولًا.', cSentOk:'تم إرسال الحالة.', cModeBook:'تحديد موعد للعيادة', clinicTitle:'منسّق العيادة', subClinic:'دخول منسّق العيادة', roleClinic:'منسّق العيادة', clinicAccTitle:'حسابات منسّق العيادة', clinicLinkHint:'يرى منسّق العيادة الحالات المحوَّلة من منسّق نموذج الرعاية (بموعد محدد أو لتُحجز من العيادة).', clinicLinkLbl:'رابط منسّق العيادة (ثابت — أرسليه مع اسم المستخدم والرقم السري)', newClinicPh:'يوزر منسّق العيادة (إنجليزي)', addClinic:'إضافة منسّق عيادة', clinicNone:'لا توجد حسابات منسّق عيادة بعد.', clinicEmpty:'لا توجد حالات محوّلة بعد.', clinicBookByClinic:'تُحجز من العيادة', clinicDated:'موعد محدد', clinicSentOn:'أُحيلت', clinicWaitBook:'بانتظار حجز الموعد من العيادة', clinicHint:'حجز من العيادة: يحجز منسّق العيادة الموعد.', cModeSched:'حجز من العيادة', cSoon:'قريبًا', cWhyTitle:'سبب عدم الموافقة', cWhyTransfer:'تحويل لمستشفى آخر', cWhyDeclined:'لا ترغب', cWhyOther:'أسباب أخرى', cWhyOtherPh:'اكتب السبب', cWhySave:'حفظ السبب', eBAD_REASON:'اختر السبب أولًا.', cRefresh:'تحديث الآن', noteTitle:'إشعار للمنسّقين', clNotePh:'ملاحظات (اختياري)', clNoteSave:'حفظ الملاحظة', clSaved:'تم الحفظ', clChange:'تغيير الحالة', clChangeAsk:'سيُعاد فتح الحالة وتُمسح خيارات موعد الخزعة الحالية (الملاحظات تبقى). هل تريدين المتابعة؟', clChangeYes:'نعم، غيّري الحالة', clChangeNo:'إلغاء', clBDate:'موعد الخزعة', clDoneLbl:'هل أُجريت الخزعة', clPlanLbl:'خطة العلاج', clNotSent:'لم تُرسل للعيادة', clStageOf:'المرحلة {n} من 5', clSecBiopsy:'موعد الخزعة', clSecDone:'هل أُجريت الخزعة؟', clSecPlan:'خطة العلاج', clSecDoctor:'الطبيب', clPostDate:'موعد ما بعد الخزعة', clSaveDate:'حفظ الموعد', clAttended:'حضرت', clAttendedOn:'حضرت بتاريخ', clAttempt:'محاولة التواصل', clAgreedDate:'الموعد الجديد', clConfirm:'تأكيد', clYes:'نعم', clNo:'لا', clClosedBanner:'أُغلقت الحالة وانتهت الرحلة', clDoneBanner:'اكتملت الرحلة', clWhyNo:'سبب عدم إجراء الخزعة', clOtherPh:'اكتبي التوضيح (إلزامي)', clStage:'المرحلة', clJourneyActive:'الرحلة جارية', clJourneyEnded:'الرحلة منتهية', rClStage:'مرحلة العيادة', rcAll:'كل المراحل', rcActive:'الرحلة جارية', rcEnded:'الرحلة منتهية', rcNotSent:'لم تُرسل للعيادة', eCASE_CLOSED:'الحالة مغلقة ولا يمكن تعديلها.', eBAD_PLAN_TEXT:'اكتبي التوضيح لخيار «أخرى» (حتى 200 حرف).', afifRepTab:'متابعة الحالات', noteToLbl:'إرسال إلى', noteToCoord:'منسّقو نموذج الرعاية', noteToClinic:'منسّقو العيادة', noteToAll:'الجميع', eBAD_FN:'نسخة Apps Script المنشورة قديمة: الصقي Code.gs الجديد وانشري إصدارًا جديدًا.', cTrial:'تجريبي', staffFail:'تعذّر تحميل حسابات المنسّقين (قد تكون الجلسة انتهت أو الاتصال ضعيف).', noCoords:'لا توجد حسابات منسّقين بعد.', notePh:'اكتب الإشعار للمنسّقين (حتى 400 حرف)', noteSend:'إرسال الإشعار', noteSent:'أُرسل الإشعار', noteList:'الإشعارات المرسلة (آخر 14 يومًا)', noteRead:'اطّلع {n} من {m}', noteCancel:'إلغاء', noteNone:'لا إشعارات مرسلة', noteBannerT:'إشعار من قائد المسار', noteAck:'تأكيد القراءة', noteMust:'يجب تأكيد قراءة الإشعار للمتابعة.', noteUnread:'لم يقرأ بعد', eBAD_NOTE:'اكتب نص الإشعار (حتى 400 حرف).', cLate:'متأخرة', cWait:'لم ترد', cLegend:'🔴 متأخرة أكثر من 5 أيام دون إجراء · 🟡 لم ترد (حتى انتهاء الحالة أو إرسالها)', cPulled:'آخر سحب من ملفات المستشفيات: {t}', cBirad:'التصنيف: الكل', cBirad4:'BI-RADS 4', cBirad5:'BI-RADS 5', rReason:'السبب', cSched:'حجز موعد العيادة', cClinicTime:'الوقت (اختياري)', eBAD_TIME:'الوقت غير صحيح.', cHospDown:'تعذّر فتح ملف: {h}. الحالات المعروضة من باقي المستشفيات.', coordLinkLbl:'رابط المنسّق (ثابت ويبقى دائمًا — أرسليه مع اسم المستخدم والرقم السري)', linkCopied:'تم نسخ الرابط.', stAll:'كل المراحل', stNew:'جديدة', stProg:'قيد المتابعة (لم ترد)', stAgreed:'وافقت — بانتظار الإرسال', stDone:'منتهية (أُرسلت / رفضت / 3 محاولات)', soStage:'ترتيب: الافتراضي (المرسلة بالأسفل)', soNew:'ترتيب: الأحدث تاريخًا', soOld:'ترتيب: الأقدم تاريخًا', dFrom:'من', dTo:'إلى', subMasar:'رقم قائد المسار — يجب أن يطابق رقم بوابة مسار (يُنشأ مرة واحدة بالدالة setMasarPassword في Apps Script).', pwCardTitle:'تغيير كلمة المرور', pwCardHint:'كلمة مرور قائد المسار مستقلة عن كلمة مرور مشرف بوابة المراكز. 8 خانات فأكثر.', pwSave:'حفظ', pwDoneMsg:'تم تغيير كلمة المرور.', repTitle:'متابعة حالات منسّق الرعاية', rAll:'الكل', rNone:'لم تُتابع', rAgreed:'وافقت على الحضور', rRefused:'لم توافق', rNoAns:'لم ترد', rSent:'أُرسلت', rStatus:'حالة المتابعة', rAtt:'المحاولات', rLast:'آخر إجراء', rClinic:'موعد العيادة', rExcel:'تنزيل Excel', rNoRows:'لا توجد حالات مطابقة.', rBy:'بواسطة', rSheet:'متابعة الحالات', rSite:'الجهة', rExam:'تاريخ الفحص', rClass:'التصنيف', rSentAt:'وقت الإرسال', rA:'م{n}', rLive:'آخر تحديث {t} — تحديث تلقائي كل دقيقة', eCASE_SENT:'أُرسلت هذه الحالة وتم قفلها.', eBAD_STATE:'اختر «لم ترد» أولًا.', eBAD_VALUE:'اختيار غير صحيح.', eDATE_PAST:'تاريخ العيادة لا يمكن أن يكون في الماضي.', eNOT_AGREED:'الإرسال متاح بعد اختيار «وافقت على الحضور».',
+      invalidLink:'الرابط غير صحيح أو المركز غير مفعّل. تواصل مع المشرف.', subStaff:'دخول موظف الأشعة', subCoord:'دخول منسّق نموذج الرعاية', roleCoord:'منسّق نموذج الرعاية', coordTitle:'منسّق نموذج الرعاية', cfAll:'الكل', cSearchPh:'بحث بالاسم أو الهوية أو الجوال', cName:'الاسم', cId:'رقم الهوية', cMobile:'رقم الجوال', cClass:'التصنيف', cEmpty:'لا توجد حالات BI-RADS 4/5 حاليًا.', cNoName:'غير مسجّل', cNew:'جديد', cLive:'آخر تحديث {t} — تحديث تلقائي كل دقيقة', cMainDown:'تعذّر قراءة الملف الأساسي الآن؛ تظهر حالات المراكز فقط.', addCoord:'إضافة منسّق', coordAccTitle:'حسابات منسّق نموذج الرعاية', newCoordPh:'يوزر المنسّق (إنجليزي)', coordLinkHint:'يدخل المنسّق من رابطه ليرى حالات BI-RADS 4 و5 فقط.', cFollow:'المتابعة', cAgreed:'وافق على الحضور', cRefused:'لم يوافق', cNoAns:'لم يرد', cAttempt:'المحاولة {n}', cClinicDate:'تاريخ العيادة', cSend:'إرسال', cSentLbl:'تم الإرسال', cClinicOn:'موعد العيادة', cNeedDate:'حدّد تاريخ العيادة أولًا.', cSentOk:'تم إرسال الحالة.', cModeBook:'تحديد موعد للعيادة', clinicTitle:'منسّق العيادة', subClinic:'دخول منسّق العيادة', roleClinic:'منسّق العيادة', clinicAccTitle:'حسابات منسّق العيادة', clinicLinkHint:'يرى منسّق العيادة الحالات المحوَّلة من منسّق نموذج الرعاية (بموعد محدد أو لتُحجز من العيادة).', clinicLinkLbl:'رابط منسّق العيادة (ثابت — أرسله مع اسم المستخدم والرقم السري)', newClinicPh:'يوزر منسّق العيادة (إنجليزي)', addClinic:'إضافة منسّق عيادة', clinicNone:'لا توجد حسابات منسّق عيادة بعد.', clinicEmpty:'لا توجد حالات محوّلة بعد.', clinicBookByClinic:'تُحجز من العيادة', clinicDated:'موعد محدد', clinicSentOn:'أُحيل', clinicWaitBook:'بانتظار حجز الموعد من العيادة', clinicHint:'حجز من العيادة: يحجز منسّق العيادة الموعد.', cModeSched:'حجز من العيادة', cSoon:'قريبًا', cWhyTitle:'سبب عدم الموافقة', cWhyTransfer:'تحويل لمستشفى آخر', cWhyDeclined:'لا يرغب', cWhyOther:'أسباب أخرى', cWhyOtherPh:'اكتب السبب', cWhySave:'حفظ السبب', eBAD_REASON:'اختر السبب أولًا.', cRefresh:'تحديث الآن', noteTitle:'إشعار للمنسّقين', clNotePh:'ملاحظات (اختياري)', clNoteSave:'حفظ الملاحظة', clSaved:'تم الحفظ', clStp1:'الإحالة', clStp2:'موعد الخزعة', clStp3:'الخزعة', clStp4:'ما بعد الخزعة', clStp5:'خطة العلاج', clFOpen:'فتح', clTimeline:'مسار الرحلة الكامل', clNoLog:'لا إجراءات مسجّلة بعد.', clByLbl:'بواسطة', clSumTitle:'ملخص الرحلات حسب المرحلة', rcClosed:'مغلقة', rcDone:'مكتملة', rcS1:'المرحلة 1: الإحالة', rcS2:'المرحلة 2: موعد الخزعة', rcS3:'المرحلة 3: الخزعة', rcS4:'المرحلة 4: ما بعد الخزعة', rcS5:'المرحلة 5: خطة العلاج', clChangeAsk2:'سيُعاد فتح الرحلة من البداية وتُمسح خياراتها الحالية (الملاحظات تبقى). هل تريد المتابعة؟', clStageF:'كل المراحل', clChange:'تغيير الحالة', clChangeAsk:'سيُعاد فتح الحالة وتُمسح خيارات موعد الخزعة الحالية (الملاحظات تبقى). هل تريدين المتابعة؟', clChangeYes:'نعم، غيّري الحالة', clChangeNo:'إلغاء', clBDate:'موعد الخزعة', clDoneLbl:'هل أُجريت الخزعة', clPlanLbl:'خطة العلاج', clNotSent:'غير مُرسل للعيادة', clStageOf:'المرحلة {n} من 5', clSecBiopsy:'موعد الخزعة', clSecDone:'هل أُجريت الخزعة؟', clSecPlan:'خطة العلاج', clSecDoctor:'الطبيب', clPostDate:'موعد ما بعد الخزعة', clSaveDate:'حفظ الموعد', clAttended:'حضر', clAttendedOn:'حضر بتاريخ', clAttempt:'محاولة التواصل', clAgreedDate:'الموعد الجديد', clConfirm:'تأكيد', clYes:'نعم', clNo:'لا', clClosedBanner:'أُغلقت الحالة وانتهت الرحلة', clDoneBanner:'اكتملت الرحلة', clWhyNo:'سبب عدم إجراء الخزعة', clOtherPh:'اكتب التوضيح (إلزامي)', clStage:'المرحلة', clJourneyActive:'الرحلة جارية', clJourneyEnded:'الرحلة منتهية', rClStage:'مرحلة العيادة', rcAll:'كل المراحل', rcActive:'الرحلة جارية', rcEnded:'الرحلة منتهية', rcNotSent:'غير مُرسل للعيادة', eCASE_CLOSED:'الحالة مغلقة ولا يمكن تعديلها.', eBAD_PLAN_TEXT:'اكتب التوضيح لخيار «أخرى» (حتى 200 حرف).', afifRepTab:'متابعة الحالات', noteToLbl:'إرسال إلى', noteToCoord:'منسّقو نموذج الرعاية', noteToClinic:'منسّقو العيادة', noteToAll:'الجميع', eBAD_FN:'نسخة Apps Script المنشورة قديمة: الصق Code.gs الجديد وانشر إصدارًا جديدًا.', cTrial:'تجريبي', staffFail:'تعذّر تحميل حسابات المنسّقين (قد تكون الجلسة انتهت أو الاتصال ضعيف).', noCoords:'لا توجد حسابات منسّقين بعد.', notePh:'اكتب الإشعار للمنسّقين (حتى 400 حرف)', noteSend:'إرسال الإشعار', noteSent:'أُرسل الإشعار', noteList:'الإشعارات المرسلة (آخر 14 يومًا)', noteRead:'اطّلع {n} من {m}', noteCancel:'إلغاء', noteNone:'لا إشعارات مرسلة', noteBannerT:'إشعار من قائد المسار', noteAck:'تأكيد القراءة', noteMust:'يجب تأكيد قراءة الإشعار للمتابعة.', noteUnread:'لم يقرأ بعد', eBAD_NOTE:'اكتب نص الإشعار (حتى 400 حرف).', cLate:'متأخر', cWait:'لم يرد', cLegend:'🔴 متأخر أكثر من 5 أيام دون إجراء · 🟡 لم يرد (حتى انتهاء الحالة أو إرسالها)', cPulled:'آخر سحب من ملفات المستشفيات: {t}', cBirad:'التصنيف: الكل', cBirad4:'BI-RADS 4', cBirad5:'BI-RADS 5', rReason:'السبب', cSched:'حجز موعد العيادة', cClinicTime:'الوقت (اختياري)', eBAD_TIME:'الوقت غير صحيح.', cHospDown:'تعذّر فتح ملف: {h}. الحالات المعروضة من باقي المستشفيات.', coordLinkLbl:'رابط المنسّق (ثابت ويبقى دائمًا — أرسله مع اسم المستخدم والرقم السري)', linkCopied:'تم نسخ الرابط.', stAll:'كل المراحل', stNew:'جديدة', stProg:'قيد المتابعة (لم يرد)', stAgreed:'وافق — بانتظار الإرسال', stDone:'منتهية (أُرسل / رفض / 3 محاولات)', soStage:'ترتيب: الافتراضي (المرسلة بالأسفل)', soNew:'ترتيب: الأحدث تاريخًا', soOld:'ترتيب: الأقدم تاريخًا', dFrom:'من', dTo:'إلى', subMasar:'رقم قائد المسار — يجب أن يطابق رقم بوابة مسار (يُنشأ مرة واحدة بالدالة setMasarPassword في Apps Script).', pwCardTitle:'تغيير كلمة المرور', pwCardHint:'كلمة مرور قائد المسار مستقلة عن كلمة مرور مشرف بوابة المراكز. 8 خانات فأكثر.', pwSave:'حفظ', pwDoneMsg:'تم تغيير كلمة المرور.', repTitle:'متابعة حالات منسّق الرعاية', rAll:'الكل', rNone:'لم يُتابع', rAgreed:'وافق على الحضور', rRefused:'لم يوافق', rNoAns:'لم يرد', rSent:'تم الإرسال', rStatus:'حالة المتابعة', rAtt:'المحاولات', rLast:'آخر إجراء', rClinic:'موعد العيادة', rExcel:'تنزيل Excel', rNoRows:'لا توجد حالات مطابقة.', rBy:'بواسطة', rSheet:'متابعة الحالات', rSite:'الجهة', rExam:'تاريخ الفحص', rClass:'التصنيف', rSentAt:'وقت الإرسال', rA:'م{n}', rLive:'آخر تحديث {t} — تحديث تلقائي كل دقيقة', eCASE_SENT:'تم إرسال هذه الحالة وقفلها.', eBAD_STATE:'اختر «لم يرد» أولًا.', eBAD_VALUE:'اختيار غير صحيح.', eDATE_PAST:'تاريخ العيادة لا يمكن أن يكون في الماضي.', eNOT_AGREED:'الإرسال متاح بعد اختيار «وافق على الحضور».',
       subEmbed:'ربط لوحة المشرف ببوابة المراكز (مرة واحدة على هذا الجهاز)', signingIn:'جارٍ الدخول…', linkExpired:'انتهت صلاحية الربط، أدخل بيانات المشرف',
       changePw:'تغيير الرقم السري', signOut:'خروج', supervisor:'المشرف', tech:'فني الأشعة',
       statRef:'الإحالات المرسلة', statExam:'تم فحصهن', statPend:'لم تحضر بعد',
@@ -2694,7 +2704,7 @@ button.locked{opacity:.55;cursor:wait}
     },
     en: {
       username:'Username', password:'Password', signIn:'Sign in', confidential:'Beneficiary data is confidential',
-      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in', subCoord:'Care model coordinator sign-in', roleCoord:'Care model coordinator', coordTitle:'Care model coordinator', cfAll:'All', cSearchPh:'Search by name, ID or mobile', cName:'Name', cId:'National ID', cMobile:'Mobile', cClass:'Class', cEmpty:'No BI-RADS 4/5 cases right now.', cNoName:'Not recorded', cNew:'New', cLive:'Last update {t} — auto-refresh every minute', cMainDown:'Could not read the main file now; showing center cases only.', addCoord:'Add coordinator', coordAccTitle:'Care model coordinator accounts', newCoordPh:'Coordinator username (English)', coordLinkHint:'The coordinator signs in from their link and sees BI-RADS 4/5 cases only.', cFollow:'Follow-up', cAgreed:'Agreed to attend', cRefused:'Declined', cNoAns:'No answer', cAttempt:'Attempt {n}', cClinicDate:'Clinic date', cSend:'Send', cSentLbl:'Sent', cClinicOn:'Clinic appointment', cNeedDate:'Pick the clinic date first.', cSentOk:'Case sent.', cModeBook:'Set clinic appointment', clinicTitle:'Clinic coordinator', subClinic:'Clinic coordinator sign-in', roleClinic:'Clinic coordinator', clinicAccTitle:'Clinic coordinator accounts', clinicLinkHint:'The clinic coordinator sees cases referred by the care model coordinator (with a set appointment or to be booked by the clinic).', clinicLinkLbl:'Clinic coordinator link (permanent — send it with the username and password)', newClinicPh:'Clinic coordinator username (English)', addClinic:'Add clinic coordinator', clinicNone:'No clinic coordinator accounts yet.', clinicEmpty:'No referred cases yet.', clinicBookByClinic:'To be booked by the clinic', clinicDated:'Set appointment', clinicSentOn:'Referred', clinicWaitBook:'Awaiting booking by the clinic', clinicHint:'Booked by the clinic: the clinic coordinator books the appointment.', cModeSched:'Booked by the clinic', cSoon:'soon', cWhyTitle:'Reason for declining', cWhyTransfer:'Transfer to another hospital', cWhyDeclined:'Not interested', cWhyOther:'Other reasons', cWhyOtherPh:'Write the reason', cWhySave:'Save reason', eBAD_REASON:'Choose a reason first.', cRefresh:'Refresh now', noteTitle:'Notice to coordinators', clNotePh:'Notes (optional)', clNoteSave:'Save note', clSaved:'Saved', clChange:'Change status', clChangeAsk:'The case will be reopened and the current biopsy-date choice cleared (notes are kept). Continue?', clChangeYes:'Yes, change status', clChangeNo:'Cancel', clBDate:'Biopsy Date', clDoneLbl:'Biopsy Done', clPlanLbl:'Management Plan', clNotSent:'Not sent to clinic', clStageOf:'Stage {n} of 5', clSecBiopsy:'Biopsy Date', clSecDone:'Biopsy Done', clSecPlan:'Management Plan', clSecDoctor:'Doctor', clPostDate:'Post-biopsy appointment', clSaveDate:'Save date', clAttended:'Attended', clAttendedOn:'Attended on', clAttempt:'Contact attempt', clAgreedDate:'New date', clConfirm:'Confirm', clYes:'Yes', clNo:'No', clClosedBanner:'Case closed — journey ended', clDoneBanner:'Journey completed', clWhyNo:'Reason biopsy was not done', clOtherPh:'Write the details (required)', clStage:'Stage', clJourneyActive:'Journey in progress', clJourneyEnded:'Journey ended', rClStage:'Clinic stage', rcAll:'All stages', rcActive:'In progress', rcEnded:'Ended', rcNotSent:'Not sent to clinic', eCASE_CLOSED:'This case is closed and cannot be edited.', eBAD_PLAN_TEXT:'Write the details for “Other” (up to 200 characters).', afifRepTab:'Case tracking', noteToLbl:'Send to', noteToCoord:'Care model coordinators', noteToClinic:'Clinic coordinators', noteToAll:'Everyone', eBAD_FN:'The published Apps Script is outdated: paste the new Code.gs and publish a new version.', cTrial:'Trial', staffFail:'Could not load coordinator accounts (session expired or weak connection).', noCoords:'No coordinator accounts yet.', notePh:'Write a notice to the coordinators (up to 400 characters)', noteSend:'Send notice', noteSent:'Notice sent', noteList:'Sent notices (last 14 days)', noteRead:'Read by {n} of {m}', noteCancel:'Cancel', noteNone:'No notices sent', noteBannerT:'Notice from the pathway leader', noteAck:'Confirm reading', noteMust:'Please confirm you have read the notice to continue.', noteUnread:'not read yet', eBAD_NOTE:'Enter the notice text (up to 400 characters).', cLate:'Overdue', cWait:'No answer', cLegend:'🔴 Overdue, no action for over 5 days · 🟡 No answer (until the case is finished or sent)', cPulled:'Last pull from hospital files: {t}', cBirad:'Class: all', cBirad4:'BI-RADS 4', cBirad5:'BI-RADS 5', rReason:'Reason', cSched:'Book the clinic appointment', cClinicTime:'Time (optional)', eBAD_TIME:'Invalid time.', cHospDown:'Could not open: {h}. Showing cases from the other hospitals.', coordLinkLbl:'Coordinator link (permanent — send it with the username and password)', linkCopied:'Link copied.', stAll:'All stages', stNew:'New', stProg:'In progress (no answer)', stAgreed:'Agreed — awaiting send', stDone:'Finished (sent / declined / 3 attempts)', soStage:'Sort: default (sent at bottom)', soNew:'Sort: newest date', soOld:'Sort: oldest date', dFrom:'From', dTo:'To', subMasar:'Masar leader password — must match the Masar gateway password (created once with setMasarPassword in Apps Script).', pwCardTitle:'Change password', pwCardHint:'The Masar leader password is separate from the centers supervisor password. At least 8 characters.', pwSave:'Save', pwDoneMsg:'Password changed.', repTitle:'Care coordinator follow-up', rAll:'All', rNone:'Not followed up', rAgreed:'Agreed to attend', rRefused:'Declined', rNoAns:'No answer', rSent:'Sent', rStatus:'Follow-up status', rAtt:'Attempts', rLast:'Last action', rClinic:'Clinic appointment', rExcel:'Download Excel', rNoRows:'No matching cases.', rBy:'by', rSheet:'Follow-up', rSite:'Site', rExam:'Exam date', rClass:'Class', rSentAt:'Sent at', rA:'A{n}', rLive:'Last update {t} — auto-refresh every minute', eCASE_SENT:'This case was sent and is now locked.', eBAD_STATE:'Choose “No answer” first.', eBAD_VALUE:'Invalid choice.', eDATE_PAST:'The clinic date cannot be in the past.', eNOT_AGREED:'Sending is available after “Agreed to attend”.',
+      invalidLink:'This link is invalid or the center is inactive. Please contact the supervisor.', subStaff:'Radiology staff sign-in', subCoord:'Care model coordinator sign-in', roleCoord:'Care model coordinator', coordTitle:'Care model coordinator', cfAll:'All', cSearchPh:'Search by name, ID or mobile', cName:'Name', cId:'National ID', cMobile:'Mobile', cClass:'Class', cEmpty:'No BI-RADS 4/5 cases right now.', cNoName:'Not recorded', cNew:'New', cLive:'Last update {t} — auto-refresh every minute', cMainDown:'Could not read the main file now; showing center cases only.', addCoord:'Add coordinator', coordAccTitle:'Care model coordinator accounts', newCoordPh:'Coordinator username (English)', coordLinkHint:'The coordinator signs in from their link and sees BI-RADS 4/5 cases only.', cFollow:'Follow-up', cAgreed:'Agreed to attend', cRefused:'Declined', cNoAns:'No answer', cAttempt:'Attempt {n}', cClinicDate:'Clinic date', cSend:'Send', cSentLbl:'Sent', cClinicOn:'Clinic appointment', cNeedDate:'Pick the clinic date first.', cSentOk:'Case sent.', cModeBook:'Set clinic appointment', clinicTitle:'Clinic coordinator', subClinic:'Clinic coordinator sign-in', roleClinic:'Clinic coordinator', clinicAccTitle:'Clinic coordinator accounts', clinicLinkHint:'The clinic coordinator sees cases referred by the care model coordinator (with a set appointment or to be booked by the clinic).', clinicLinkLbl:'Clinic coordinator link (permanent — send it with the username and password)', newClinicPh:'Clinic coordinator username (English)', addClinic:'Add clinic coordinator', clinicNone:'No clinic coordinator accounts yet.', clinicEmpty:'No referred cases yet.', clinicBookByClinic:'To be booked by the clinic', clinicDated:'Set appointment', clinicSentOn:'Referred', clinicWaitBook:'Awaiting booking by the clinic', clinicHint:'Booked by the clinic: the clinic coordinator books the appointment.', cModeSched:'Booked by the clinic', cSoon:'soon', cWhyTitle:'Reason for declining', cWhyTransfer:'Transfer to another hospital', cWhyDeclined:'Not interested', cWhyOther:'Other reasons', cWhyOtherPh:'Write the reason', cWhySave:'Save reason', eBAD_REASON:'Choose a reason first.', cRefresh:'Refresh now', noteTitle:'Notice to coordinators', clNotePh:'Notes (optional)', clNoteSave:'Save note', clSaved:'Saved', clStp1:'Referral', clStp2:'Biopsy date', clStp3:'Biopsy', clStp4:'Post-biopsy', clStp5:'Management plan', clFOpen:'Open', clTimeline:'Full journey timeline', clNoLog:'No actions recorded yet.', clByLbl:'by', clSumTitle:'Journeys by stage', rcClosed:'Closed', rcDone:'Completed', rcS1:'Stage 1: Referral', rcS2:'Stage 2: Biopsy date', rcS3:'Stage 3: Biopsy', rcS4:'Stage 4: Post-biopsy', rcS5:'Stage 5: Management plan', clChangeAsk2:'The journey will be reopened from the start and its current choices cleared (notes are kept). Continue?', clStageF:'All stages', clChange:'Change status', clChangeAsk:'The case will be reopened and the current biopsy-date choice cleared (notes are kept). Continue?', clChangeYes:'Yes, change status', clChangeNo:'Cancel', clBDate:'Biopsy Date', clDoneLbl:'Biopsy Done', clPlanLbl:'Management Plan', clNotSent:'Not sent to clinic', clStageOf:'Stage {n} of 5', clSecBiopsy:'Biopsy Date', clSecDone:'Biopsy Done', clSecPlan:'Management Plan', clSecDoctor:'Doctor', clPostDate:'Post-biopsy appointment', clSaveDate:'Save date', clAttended:'Attended', clAttendedOn:'Attended on', clAttempt:'Contact attempt', clAgreedDate:'New date', clConfirm:'Confirm', clYes:'Yes', clNo:'No', clClosedBanner:'Case closed — journey ended', clDoneBanner:'Journey completed', clWhyNo:'Reason biopsy was not done', clOtherPh:'Write the details (required)', clStage:'Stage', clJourneyActive:'Journey in progress', clJourneyEnded:'Journey ended', rClStage:'Clinic stage', rcAll:'All stages', rcActive:'In progress', rcEnded:'Ended', rcNotSent:'Not sent to clinic', eCASE_CLOSED:'This case is closed and cannot be edited.', eBAD_PLAN_TEXT:'Write the details for “Other” (up to 200 characters).', afifRepTab:'Case tracking', noteToLbl:'Send to', noteToCoord:'Care model coordinators', noteToClinic:'Clinic coordinators', noteToAll:'Everyone', eBAD_FN:'The published Apps Script is outdated: paste the new Code.gs and publish a new version.', cTrial:'Trial', staffFail:'Could not load coordinator accounts (session expired or weak connection).', noCoords:'No coordinator accounts yet.', notePh:'Write a notice to the coordinators (up to 400 characters)', noteSend:'Send notice', noteSent:'Notice sent', noteList:'Sent notices (last 14 days)', noteRead:'Read by {n} of {m}', noteCancel:'Cancel', noteNone:'No notices sent', noteBannerT:'Notice from the pathway leader', noteAck:'Confirm reading', noteMust:'Please confirm you have read the notice to continue.', noteUnread:'not read yet', eBAD_NOTE:'Enter the notice text (up to 400 characters).', cLate:'Overdue', cWait:'No answer', cLegend:'🔴 Overdue, no action for over 5 days · 🟡 No answer (until the case is finished or sent)', cPulled:'Last pull from hospital files: {t}', cBirad:'Class: all', cBirad4:'BI-RADS 4', cBirad5:'BI-RADS 5', rReason:'Reason', cSched:'Book the clinic appointment', cClinicTime:'Time (optional)', eBAD_TIME:'Invalid time.', cHospDown:'Could not open: {h}. Showing cases from the other hospitals.', coordLinkLbl:'Coordinator link (permanent — send it with the username and password)', linkCopied:'Link copied.', stAll:'All stages', stNew:'New', stProg:'In progress (no answer)', stAgreed:'Agreed — awaiting send', stDone:'Finished (sent / declined / 3 attempts)', soStage:'Sort: default (sent at bottom)', soNew:'Sort: newest date', soOld:'Sort: oldest date', dFrom:'From', dTo:'To', subMasar:'Masar leader password — must match the Masar gateway password (created once with setMasarPassword in Apps Script).', pwCardTitle:'Change password', pwCardHint:'The Masar leader password is separate from the centers supervisor password. At least 8 characters.', pwSave:'Save', pwDoneMsg:'Password changed.', repTitle:'Care coordinator follow-up', rAll:'All', rNone:'Not followed up', rAgreed:'Agreed to attend', rRefused:'Declined', rNoAns:'No answer', rSent:'Sent', rStatus:'Follow-up status', rAtt:'Attempts', rLast:'Last action', rClinic:'Clinic appointment', rExcel:'Download Excel', rNoRows:'No matching cases.', rBy:'by', rSheet:'Follow-up', rSite:'Site', rExam:'Exam date', rClass:'Class', rSentAt:'Sent at', rA:'A{n}', rLive:'Last update {t} — auto-refresh every minute', eCASE_SENT:'This case was sent and is now locked.', eBAD_STATE:'Choose “No answer” first.', eBAD_VALUE:'Invalid choice.', eDATE_PAST:'The clinic date cannot be in the past.', eNOT_AGREED:'Sending is available after “Agreed to attend”.',
       subEmbed:'Link the supervisor panel to the centers portal (once on this device)', signingIn:'Signing in…', linkExpired:'The link has expired, please enter the supervisor credentials',
       changePw:'Change password', signOut:'Sign out', supervisor:'Supervisor', tech:'Radiology technician',
       statRef:'Referrals sent', statExam:'Examined', statPend:'Not attended yet',
@@ -2908,7 +2918,7 @@ button.locked{opacity:.55;cursor:wait}
   function enter(info) {
     $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); setBarTitles(info);
     if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); startGatePolling(); pollGate(); }
-    else if (COORD_REP) { $('coordRepView').classList.remove('hidden'); repLoad(true); setInterval(function () { if (!document.hidden) repLoad(false); }, 60000); }
+    else if (COORD_REP) { $('coordRepView').classList.remove('hidden'); repLoad(true); setInterval(function () { if (!document.hidden) repLoad(false); }, 30000); }
     else if (COORD_ONLY) { $('coordLinkIn').value = baseUrl() + '?coord'; $('clinicLinkIn').value = baseUrl() + '?clinic'; $('coordView').classList.remove('hidden'); $('cStats').classList.add('hidden'); $('cListCard').classList.add('hidden'); $('coordAdmin').classList.remove('hidden'); loadStaff(); noteLoadLead(); setInterval(function () { if (!document.hidden) { noteLoadLead(); if (staffErr) loadStaff(); } }, 60000); }   /* قائد المسار: إنشاء حسابات المنسّق وروابطهم فقط؛ الحالات تُعالَج من شاشة المنسّق */
     else if (MODE === 'clinic') { $('clinicView').classList.remove('hidden'); clinicLoad(true); setInterval(function () { if (!document.hidden) clinicLoad(false); }, 30000); noteLoadCoord(); setInterval(function () { if (!document.hidden) noteLoadCoord(); }, 15000); }
     else if (MODE === 'coord') { $('coordView').classList.remove('hidden'); coordLoad(true); setInterval(function () { if (!document.hidden) coordLoad(false); }, 60000); noteLoadCoord(); setInterval(function () { if (!document.hidden) noteLoadCoord(); }, 15000); }
@@ -3400,19 +3410,60 @@ button.locked{opacity:.55;cursor:wait}
   }
   /* ───── رحلة منسّق العيادة: الخيارات والمراحل ───── */
   function clMk(d) { var o = {}; Object.keys(d).forEach(function (k) { Object.defineProperty(o, k, { enumerable: true, get: function () { return d[k][LANG === 'en' ? 1 : 0]; } }); }); return o; }
-  var CL_LBL = clMk({ date: ['موعد الخزعة', 'Biopsy Date'], waiting: ['قائمة الانتظار', 'Waiting list'], postponed: ['تأجيل', 'Postponed'], noshow: ['لم تحضر الموعد', 'No show'],
-    refused: ['رفضت الخزعة', 'Refused Biopsy'], outside: ['أُجريت خارجيًا', 'Done outside'], referral: ['تحويل', 'Referral'], iqama: ['مشكلة إقامة', 'IQAMA ISSUE'] });
+  var CL_LBL = clMk({ date: ['موعد الخزعة', 'Biopsy Date'], waiting: ['قائمة الانتظار', 'Waiting list'], postponed: ['تأجيل', 'Postponed'], noshow: ['لم يحضر الموعد', 'No show'],
+    refused: ['رفض الخزعة', 'Refused Biopsy'], outside: ['أُجريت الخزعة خارجيًا', 'Done outside'], referral: ['تحويل', 'Referral'], iqama: ['مشكلة إقامة', 'IQAMA ISSUE'] });
   var CL_OPT_ORDER = ['date', 'waiting', 'postponed', 'noshow', 'refused', 'outside', 'referral', 'iqama'];
-  var CL_NOREASON = clMk({ noteligible: ['غير مؤهلة', 'Not eligible'], nocontact: ['تعذّر التواصل للحجز', 'Unable to Contact for Booking'], stereotactic: ['خزعة إبرة قلبية موجّهة بالتصوير التجسيمي', 'Stereotactic-guided core needle biopsy'] });
+  var CL_NOREASON = clMk({ noteligible: ['غير مؤهل', 'Not eligible'], nocontact: ['تعذّر التواصل للحجز', 'Unable to Contact for Booking'], stereotactic: ['خزعة إبرة قلبية موجّهة بالتصوير التجسيمي', 'Stereotactic-guided core needle biopsy'] });
   var CL_PLAN = clMk({ OR: ['عملية جراحية (OR)', 'OR'], referral: ['تحويل', 'Referral'], other: ['أخرى', 'Other'], followup: ['متابعة', 'Follow up'] });
   var CL_DOC = clMk({ ruqaya: ['د. رقية', 'Dr. Ruqaya'], tahani: ['د. تهاني', 'Dr. Tahani'] });
-  var CL_STAGE = clMk({ 'new': ['أُحيلت — بانتظار إجراء العيادة', 'Referred — awaiting clinic action'], booked: ['موعد الخزعة محدد', 'Biopsy appointment set'], waiting: ['في قائمة الانتظار', 'On waiting list'],
-    attended: ['حضرت — بانتظار تسجيل الخزعة', 'Attended — awaiting biopsy record'], noshow: ['لم تحضر — جارٍ التواصل', 'No show — contacting'], notdone: ['لم تُجرَ الخزعة', 'Biopsy not done'],
+  var CL_STAGE = clMk({ 'new': ['أُحيل — بانتظار إجراء العيادة', 'Referred — awaiting clinic action'], booked: ['موعد الخزعة محدد', 'Biopsy appointment set'], waiting: ['في قائمة الانتظار', 'On waiting list'],
+    attended: ['حضر — بانتظار تسجيل الخزعة', 'Attended — awaiting biopsy record'], noshow: ['لم يحضر — جارٍ التواصل', 'No show — contacting'], notdone: ['لم تُجرَ الخزعة', 'Biopsy not done'],
     biopsy: ['أُجريت الخزعة — بانتظار موعد ما بعد الخزعة', 'Biopsy done — awaiting post-biopsy appointment'], post: ['موعد ما بعد الخزعة محدد — بانتظار خطة العلاج', 'Post-biopsy appointment set — awaiting management plan'],
     plan: ['خطة العلاج محددة — بانتظار الطبيب', 'Management plan set — awaiting doctor'], completed: ['اكتملت الرحلة', 'Journey completed'],
-    closed_refused: ['أُغلقت: رفضت الخزعة', 'Closed: refused biopsy'], closed_outside: ['أُغلقت: أُجريت خارجيًا', 'Closed: done outside'], closed_referral: ['أُغلقت: تحويل', 'Closed: referral'],
-    closed_iqama: ['أُغلقت: مشكلة إقامة', 'Closed: iqama issue'], closed_noshow: ['أُغلقت: لم تحضر ورفضت', 'Closed: no show, declined'] });
+    closed_refused: ['أُغلقت: رفض الخزعة', 'Closed: refused biopsy'], closed_outside: ['أُغلقت: أُجريت الخزعة خارجيًا', 'Closed: done outside'], closed_referral: ['أُغلقت: تحويل', 'Closed: referral'],
+    closed_iqama: ['أُغلقت: مشكلة إقامة', 'Closed: iqama issue'], closed_noshow: ['أُغلقت: لم يحضر ورفض', 'Closed: no show, declined'] });
   var CL_STEP = { 'new': 1, booked: 2, waiting: 2, attended: 2, noshow: 2, notdone: 3, biopsy: 3, post: 4, plan: 5, completed: 6 };
+  function clTrack(cl, labels) {
+    var step = cl ? Math.min(CL_STEP[cl.stage] || 1, 6) : 0, h = '<div class="trk">';
+    for (var i = 1; i <= 5; i++) {
+      var k = !cl ? '' : (cl.closed ? (i < step ? 'd' : (i === step ? 'x' : '')) : (step === 6 || i < step ? 'd' : (i === step ? 'c' : '')));
+      h += '<i class="' + k + '" title="' + esc(T('clStp' + i)) + '"></i>';
+    }
+    h += '</div>';
+    if (labels) { h += '<div class="trkl">'; for (var j = 1; j <= 5; j++) h += '<span>' + esc(T('clStp' + j)) + '</span>'; h += '</div>'; }
+    return h;
+  }
+  function clLogText(e) {
+    var k = String(e.k || ''), p = String(e.v || '').split('|'), v = p[0], x = p[1] || '', r = '';
+    if (k === 'opt') r = (CL_LBL[v] || v) + (x ? ' ' + x : '');
+    else if (k === 'attend') r = T('clAttended');
+    else if (/^ns[123]$/.test(k)) r = T('clAttempt') + ' ' + k.slice(2) + ': ' + ({ agreed: T('rAgreed'), refused: T('rRefused'), noanswer: T('rNoAns') }[v] || v) + (x ? ' ' + x : '');
+    else if (k === 'done') r = T('clDoneLbl') + ': ' + (v === 'yes' ? T('clYes') : T('clNo'));
+    else if (k === 'noreason') r = CL_NOREASON[v] || v;
+    else if (k === 'postdate') r = T('clPostDate') + ': ' + v;
+    else if (k === 'plan') r = T('clPlanLbl') + ': ' + (CL_PLAN[v] || v) + (x ? ' — ' + x : '');
+    else if (k === 'doctor') r = T('clSecDoctor') + ': ' + (CL_DOC[v] || v);
+    else if (k === 'reopen') r = T('clChange');
+    else if (/^note/.test(k)) r = '📝 ' + T('clNoteSave');
+    else r = k;
+    return r;
+  }
+  function clTimeline(cl) {
+    var log = (cl && cl.log) || [];
+    return '<div class="muted" style="margin-top:6px"><b>' + T('clTimeline') + '</b></div>' + (log.length ? '<ul class="tl">' + log.slice().reverse().map(function (e) { return '<li><span class="muted" dir="ltr">' + esc(e.t || '') + '</span> · ' + esc(clLogText(e)) + ' <span class="muted">(' + T('clByLbl') + ' ' + esc(e.by || '') + ')</span></li>'; }).join('') + '</ul>' : '<div class="muted">' + T('clNoLog') + '</div>');
+  }
+  function clFilterMatch(cl, f) {
+    if (f === 'all') return true;
+    if (f === 'notsent') return !cl;
+    if (!cl) return false;
+    var s = CL_STEP[cl.stage] || 1;
+    if (f === 'active') return !cl.ended;
+    if (f === 'ended') return !!cl.ended;
+    if (f === 'closed') return !!cl.closed;
+    if (f === 'completed') return !!cl.completed;
+    if (/^s[1-5]$/.test(f)) return !cl.ended && s === Number(f.slice(1));
+    return true;
+  }
   function clStageLbl(cl) { return cl ? (CL_STAGE[cl.stage] || cl.stage) : T('clNotSent'); }
   function clProg(cl) { if (!cl) return ''; if (cl.closed) return T('clJourneyEnded'); if (cl.completed) return T('clJourneyEnded'); return T('clStageOf', { n: Math.min(CL_STEP[cl.stage] || 1, 5) }) + ' · ' + T('clJourneyActive'); }
   function clDetails(cl) {
@@ -3432,7 +3483,7 @@ button.locked{opacity:.55;cursor:wait}
   function clCell(x) {
     if (!x.cl) return '<span class="muted">–</span>';
     var cl = x.cl, col = cl.closed ? 'var(--muted)' : (cl.completed ? 'var(--success)' : 'var(--warn)');
-    return '<span class="pill" style="white-space:normal;background:' + col + '">' + esc(clStageLbl(cl)) + '</span><div class="muted clprog">' + esc(clProg(cl)) + '</div>' +
+    return '<span class="pill" style="white-space:normal;background:' + col + '">' + esc(clStageLbl(cl)) + '</span><div class="muted clprog">' + esc(clProg(cl)) + '</div>' + clTrack(cl, false) +
       (clDetails(cl).length ? '<div class="muted" style="font-size:12px;margin-top:3px">' + clDetails(cl).map(esc).join(' · ') + '</div>' : '') + (clNotesText(cl) ? '<div class="muted" style="font-size:12px">📝 ' + esc(clNotesText(cl)) + '</div>' : '');
   }
   function clExcel(x) {
@@ -3447,10 +3498,11 @@ button.locked{opacity:.55;cursor:wait}
       clinicPulled = r.pulledAt || '';
       if (clinicSeen) r.rows.forEach(function (x) { var k = x.id + '|' + x.examDate; if (!clinicSeen[k]) clinicFresh[k] = 1; });
       clinicSeen = clinicSeen || {}; r.rows.forEach(function (x) { clinicSeen[x.id + '|' + x.examDate] = 1; });
+      if (clInflight) return;
       clinicRows = r.rows; clinicAt = timeStr(); if (!clTypingNow() || first) renderClinic();
     }).catch(function (e) { if (isAuthErr(e)) { logout(); return; } if (first) showMsg($('clMsg'), 'err', errText(e)); });
   }
-  var clDraft = {}, clBusy = {};
+  var clDraft = {}, clBusy = {}, clOpen = {}, clSeq = {}, clInflight = 0;
   function clKey(x) { return x.id + '|' + x.examDate; }
   function clAttr(x, a, v) { return ' data-id="' + esc(x.id) + '" data-d="' + esc(x.examDate) + '" data-a="' + a + '"' + (v != null ? ' data-v="' + esc(v) + '"' : ''); }
   function clBtn(x, a, v, label, on, off) { return '<button class="sm clb' + (on ? ' on' : '') + '"' + clAttr(x, a, v) + (off || clBusy[clKey(x)] ? ' disabled' : '') + '>' + label + '</button>'; }
@@ -3499,21 +3551,27 @@ button.locked{opacity:.55;cursor:wait}
       if (cl.plan) h += clNote(x, 'plan') + '<div class="muted" style="margin-top:8px">' + T('clSecDoctor') + '</div><div class="clopts">' + Object.keys(CL_DOC).map(function (k) { return clBtn(x, 'doctor', k, CL_DOC[k], cl.doctor === k); }).join('') + '</div>';
       h += '</div>';
     }
-    if (cl.completed) h += '<div class="clbanner">' + T('clDoneBanner') + '</div>';
+if (cl.completed) {
+      var ask2 = clDraft[key + '|chg'];
+      h += '<div class="clbanner">' + T('clDoneBanner') + '</div>' + (ask2 ? '<div class="clsec"><div class="muted">' + T('clChangeAsk2') + '</div><div class="clopts"><button class="sm"' + clAttr(x, 'reopen', '') + (clBusy[key] ? ' disabled' : '') + '>' + T('clChangeYes') + '</button><button class="sm ghost"' + clAttr(x, 'chgno', '') + '>' + T('clChangeNo') + '</button></div></div>'
+        : '<div class="clopts" style="margin-top:8px"><button class="sm ghost"' + clAttr(x, 'chg', '') + '>' + T('clChange') + '</button></div>');
+    }
     return h;
   }
   function renderClinic() {
     if (!clinicRows) return;
     var q = ($('clq').value || '').trim().toLowerCase(), m = $('clmode').value;
-    var rows = clinicRows.filter(function (x) { return (m === 'all' || x.mode === m) && (!q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); });
+    var rows = clinicRows.filter(function (x) { return (m === 'all' || x.mode === m) && clFilterMatch(x.cl, $('clstage').value) && (!q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); });
     $('clBody').innerHTML = rows.length ? rows.map(function (x) {
       var fresh = clinicFresh[x.id + '|' + x.examDate], cl = x.cl || {};
       var appt = x.mode === 'clinic' ? '<b>' + T('clinicWaitBook') + '</b>' : '<span class="muted">' + T('cClinicOn') + '</span> <b dir="ltr">' + esc(x.clinicDate) + '</b>';
-      return '<div class="ccase' + (x.mode === 'clinic' && !cl.opt ? ' wait' : '') + '"><div class="chead"><div><b>' + titleOf(x) + '</b>' + (fresh ? ' <span class="badge">' + T('cNew') + '</span>' : '') + (x.trial ? ' <span class="badge trial">' + T('cTrial') + '</span>' : '') + '<div class="muted">' + subOf(x) + '</div></div>' +
-        '<span class="pill" style="white-space:nowrap;background:' + (x.birad === 5 ? 'var(--danger)' : 'var(--warn)') + '">BI-RADS ' + x.birad + '</span></div>' +
+      var key = clKey(x), open = !!clOpen[key];
+      return '<div class="ccase' + (x.mode === 'clinic' && !cl.opt ? ' wait' : '') + '"><div class="chead tg"' + clAttr(x, 'tog') + '><div><b>' + titleOf(x) + '</b>' + (fresh ? ' <span class="badge">' + T('cNew') + '</span>' : '') + (x.trial ? ' <span class="badge trial">' + T('cTrial') + '</span>' : '') + '<div class="muted">' + subOf(x) + '</div></div>' +
+        '<div style="white-space:nowrap"><span class="pill" style="background:' + (x.birad === 5 ? 'var(--danger)' : 'var(--warn)') + '">BI-RADS ' + x.birad + '</span><span class="chev">' + (open ? '▴' : '▾') + '</span></div></div>' +
+        '<div class="clprog"><b>' + esc(clStageLbl(cl)) + '</b> · ' + esc(clProg(cl)) + '</div>' + clTrack(x.cl, true) +
+        '<div class="cbody' + (open ? '' : ' hidden') + '">' +
         '<div class="cmeta"><span><span class="muted">' + T('cId') + '</span> <b dir="ltr">' + esc(x.id) + '</b></span><span><span class="muted">' + T('cMobile') + '</span> <b dir="ltr">' + esc(x.mobile || '–') + '</b></span></div>' +
-        '<div class="fcell"><div>' + appt + '</div><div class="muted fts">' + T('clinicSentOn') + ': <span dir="ltr">' + esc(x.sentAt) + '</span></div>' +
-        '<div class="clprog"><b>' + esc(clStageLbl(cl)) + '</b> · ' + esc(clProg(cl)) + '</div></div>' + clBody(x) + '</div>';
+        '<div class="fcell"><div>' + appt + '</div><div class="muted fts">' + T('clinicSentOn') + ': <span dir="ltr">' + esc(x.sentAt) + '</span></div></div>' + clBody(x) + '</div></div>';
     }).join('') : '<div class="muted">' + T('clinicEmpty') + '</div>';
     $('clLive').textContent = T('cLive', { t: clinicAt }) + (clinicPulled ? ' · ' + T('cPulled', { t: clinicPulled }) : '');
   }
@@ -3521,9 +3579,10 @@ button.locked{opacity:.55;cursor:wait}
   function clTypingNow() { var a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && $('clBody').contains(a)); }
   $('clBody').addEventListener('input', function (e) { var t = e.target, dk = t.getAttribute && t.getAttribute('data-dk'); if (dk) clDraft[dk] = t.value; });
   $('clBody').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-a]'); if (!b || b.disabled) return;
+    var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     var id = b.getAttribute('data-id'), d = b.getAttribute('data-d'), a = b.getAttribute('data-a'), v = b.getAttribute('data-v') || '', key = id + '|' + d, x = clRowOf(id, d); if (!x) return;
     var kind, val = v, extra = '', clear = [];
+    if (a === 'tog') { clOpen[key] = !clOpen[key]; renderClinic(); return; }
     if (a === 'chg') { clDraft[key + '|chg'] = 1; renderClinic(); return; }
     if (a === 'chgno') { delete clDraft[key + '|chg']; renderClinic(); return; }
     if (a === 'opt') {
@@ -3553,12 +3612,15 @@ button.locked{opacity:.55;cursor:wait}
     else if (a === 'reopen') { kind = 'reopen'; clear = [key + '|chg']; }
     else if (a === 'note') { kind = 'note'; extra = v; val = clDraft[key + '|n_' + v] != null ? clDraft[key + '|n_' + v] : ((x.cl && x.cl.notes && x.cl.notes[v]) || ''); clear = [key + '|n_' + v]; }
     else return;
-    clBusy[key] = 1; renderClinic();
+    /* استجابة فورية: يُلوَّن الزر المضغوط حالًا دون تجميد بقية الأزرار، ثم تُطبَّق نتيجة الخادم */
+    b.classList.add('on'); b.style.opacity = '.65'; b.setAttribute('aria-busy', 'true');
+    var seq = (clSeq[key] = (clSeq[key] || 0) + 1); clInflight++;
     call('clinicSet', TOKEN(), id, d, kind, val, extra).then(function (r) {
-      x.cl = r; delete clBusy[key]; clear.forEach(function (k) { delete clDraft[k]; }); renderClinic(); toast('ok', T('clSaved'));
-    }).catch(function (er) { delete clBusy[key]; if (isAuthErr(er)) { logout(); return; } toast('err', errText(er)); renderClinic(); clinicLoad(false); });
+      clInflight--; if (seq === clSeq[key]) { x.cl = r; clear.forEach(function (k) { delete clDraft[k]; }); if (!clTypingNow()) renderClinic(); }
+      toast('ok', T('clSaved'));
+    }).catch(function (er) { clInflight--; if (isAuthErr(er)) { logout(); return; } toast('err', errText(er)); renderClinic(); if (!clInflight) clinicLoad(false); });
   });
-  $('clq').oninput = renderClinic; $('clmode').onchange = renderClinic; $('clRefreshBtn').onclick = function () { clinicLoad(true, true); };
+  $('clq').oninput = renderClinic; $('clmode').onchange = renderClinic; $('clstage').onchange = renderClinic; $('clRefreshBtn').onclick = function () { clinicLoad(true, true); };
   /* ───── إشعارات قائد المسار ───── */
   function noteEl() { return MODE === 'clinic' ? $('clNotes') : $('cNotes'); }
   function noteLoadCoord() {
@@ -3598,7 +3660,7 @@ button.locked{opacity:.55;cursor:wait}
       b.disabled = true; call('coordNoteCancel', TOKEN(), b.getAttribute('data-ncancel')).then(noteLoadLead).catch(function (er) { b.disabled = false; toast('err', errText(er)); });
     });
   }
-  /* لون البطاقة: أحمر = متأخرة أكثر من 5 أيام دون أي إجراء · أصفر = لم ترد حتى انتهاء الحالة أو إرسالها */
+  /* لون البطاقة: أحمر = متأخرة أكثر من 5 أيام دون أي إجراء · أصفر = لم يرد حتى انتهاء الحالة أو إرسالها */
   function caseTone(x) {
     var a = x.act || {};
     if (a.sent) return '';
@@ -3614,7 +3676,11 @@ button.locked{opacity:.55;cursor:wait}
   function attInfo(x, n) { var a = x.act || {}, k = n === 1 ? 'direct' : 'a' + n, v = a[k]; return v ? attLabel(v) + ' (' + stamp(x, k) + ')' : ''; }
   function reasonText(x) { var a = x.act || {}; return a.reason ? (a.reason === 'other' ? T('cWhyOther') + (a.reasonText ? ': ' + a.reasonText : '') : T(a.reason === 'transfer' ? 'cWhyTransfer' : 'cWhyDeclined')) : ''; }
   function repAtt(x) { var o = []; [1, 2, 3].forEach(function (n) { var t = attInfo(x, n); if (t) o.push(T('rA', { n: n }) + ': ' + t); }); if (reasonText(x)) o.push(T('rReason') + ': ' + reasonText(x)); return o.join(' · '); }
-  function repLast(x) { var l = (x.act && x.act.log) || []; if (!l.length) return ''; var e = l[l.length - 1]; return e.t + ' (' + T('rBy') + ' ' + e.by + ')'; }
+  function repLast(x) {
+    var l = (x.act && x.act.log) || [], e = l.length ? l[l.length - 1] : null, cl = (x.cl && x.cl.log) || [], ce = cl.length ? cl[cl.length - 1] : null;
+    if (ce && (!e || String(ce.t) >= String(e.t))) return ce.t + ' · ' + clLogText(ce) + ' (' + T('rBy') + ' ' + ce.by + ')';
+    return e ? e.t + ' (' + T('rBy') + ' ' + e.by + ')' : '';
+  }
   function repLoad(first, force) {
     call('caseTrack', TOKEN(), force ? 1 : 0).then(function (r) {
       repPulled = r.pulledAt || '';
@@ -3629,9 +3695,7 @@ button.locked{opacity:.55;cursor:wait}
       if (repFilter !== 'all' && repStatus(x) !== repFilter) return false;
       if ($('rbirad').value !== 'all' && String(x.birad) !== $('rbirad').value) return false;
       var cf = $('rcl').value;
-      if (cf === 'notsent' && x.act && x.act.sent) return false;
-      if (cf === 'active' && !(x.cl && !x.cl.ended)) return false;
-      if (cf === 'ended' && !(x.cl && x.cl.ended)) return false;
+      if (cf === 'notsent' ? (x.act && x.act.sent) : !clFilterMatch(x.cl, cf)) return false;
       return !q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1;
     }), 'all', $('rsort').value, $('rfrom').value, $('rto').value);
   }
@@ -3640,6 +3704,12 @@ button.locked{opacity:.55;cursor:wait}
     var c = { all: repRows.length, none: 0, agreed: 0, refused: 0, noanswer: 0, sent: 0 }; repRows.forEach(function (x) { c[repStatus(x)]++; });
     $('rAllN').textContent = c.all; $('rNoneN').textContent = c.none; $('rAgreedN').textContent = c.agreed; $('rRefusedN').textContent = c.refused; $('rNoAnsN').textContent = c.noanswer; $('rSentN').textContent = c.sent;
     document.querySelectorAll('button.stat[data-rf]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-rf') === repFilter); });
+    var sb = $('rSum'); if (sb) {
+      var cnt = { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, completed: 0, closed: 0, notsent: 0 };
+      repRows.forEach(function (x) { if (!x.cl) { cnt.notsent++; return; } if (x.cl.completed) cnt.completed++; else if (x.cl.closed) cnt.closed++; else cnt['s' + Math.min(CL_STEP[x.cl.stage] || 1, 5)]++; });
+      var cf0 = $('rcl').value, cols = { s1: '#f9a825', s2: '#f9a825', s3: '#f9a825', s4: '#f9a825', s5: '#f9a825', completed: '#2e7d32', closed: '#c62828', notsent: '#6b7280' };
+      sb.innerHTML = ['s1', 's2', 's3', 's4', 's5', 'completed', 'closed', 'notsent'].map(function (k) { return '<button type="button" data-sf="' + k + '"' + (cf0 === k ? ' class="on"' : '') + ' style="border-inline-start:5px solid ' + cols[k] + '">' + T({ completed: 'rcDone', closed: 'rcClosed', notsent: 'rcNotSent' }[k] || ('rcS' + k.slice(1))) + '<b>' + cnt[k] + '</b></button>'; }).join('');
+    }
     var rows = repVisible();
     $('rBody').innerHTML = rows.length ? rows.map(function (x) {
       var s = repStatus(x), a = x.act || {}, col = { none: 'var(--danger)', agreed: 'var(--success)', refused: 'var(--muted)', noanswer: 'var(--warn)', sent: 'var(--success)' }[s];
@@ -3649,10 +3719,14 @@ button.locked{opacity:.55;cursor:wait}
         '<td><span class="pill" style="white-space:nowrap;background:' + (x.birad === 5 ? 'var(--danger)' : 'var(--warn)') + '">BI-RADS ' + x.birad + '</span></td>' +
         '<td><span class="pill" style="white-space:nowrap;background:' + col + '">' + repLabel(s, x) + '</span>' + (tone === 'late' ? ' <span class="badge late">' + T('cLate') + '</span>' : '') + '</td>' +
         '<td class="muted">' + esc(repAtt(x) || '–') + '</td><td class="muted" dir="ltr" style="text-align:start">' + esc(repLast(x) || '–') + '</td>' +
-        '<td dir="ltr" style="text-align:start">' + esc(a.mode === 'clinic' ? T('clinicBookByClinic') : (a.clinicDate || '–')) + '</td><td>' + clCell(x) + '</td></tr>';
+        '<td dir="ltr" style="text-align:start">' + esc(a.mode === 'clinic' ? T('clinicBookByClinic') : (a.clinicDate || '–')) + '</td><td>' + clCell(x) + (x.cl ? '<div><button type="button" class="sm ghost" data-rd="' + esc(x.id + '|' + x.examDate) + '">' + (repOpenD[x.id + '|' + x.examDate] ? '▴ ' : '▾ ') + T('clTimeline') + '</button></div>' : '') + '</td></tr>' +
+        (x.cl && repOpenD[x.id + '|' + x.examDate] ? '<tr class="rdet"><td colspan="9">' + clTrack(x.cl, true) + clTimeline(x.cl) + '</td></tr>' : '');
     }).join('') : '<tr><td colspan="9" class="muted">' + T('rNoRows') + '</td></tr>';
     $('rLive').textContent = T('rLive', { t: repAt }) + (repPulled ? ' · ' + T('cPulled', { t: repPulled }) : '');
   }
+  var repOpenD = {};
+  $('rBody').addEventListener('click', function (e) { var b = e.target.closest('button[data-rd]'); if (!b) return; var k = b.getAttribute('data-rd'); repOpenD[k] = !repOpenD[k]; renderRep(); });
+  $('rSum').addEventListener('click', function (e) { var b = e.target.closest('button[data-sf]'); if (!b) return; var k = b.getAttribute('data-sf'); $('rcl').value = ($('rcl').value === k ? 'all' : k); renderRep(); });
   $('rq').oninput = renderRep;
   ['rsort', 'rfrom', 'rto', 'rcl'].forEach(function (i) { $(i).onchange = renderRep; });
   document.querySelectorAll('button.stat[data-rf]').forEach(function (b) { b.onclick = function () { repFilter = b.getAttribute('data-rf'); renderRep(); }; });
@@ -5338,7 +5412,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.87.2</span>
+  <span id="app-version">الإصدار 8.88.1</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
