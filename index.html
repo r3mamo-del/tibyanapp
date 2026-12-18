@@ -4461,7 +4461,7 @@ button.locked{opacity:.55;cursor:wait}
   var root = document.documentElement;
   var de = null; try { de = parent.document.documentElement; } catch (e) {}
   var cm = (de && de.getAttribute('data-cmode')) || '';
-  var MODE = START === 'lead' ? 'lead' : (cm === 'colonclinic' ? 'cclinic' : 'ccoord');
+  var MODE = START.indexOf('lead') === 0 ? 'lead' : (cm === 'colonclinic' ? 'cclinic' : 'ccoord');
   var ROLE = { lead: 'masar', ccoord: 'ccoord', cclinic: 'cclinic' }[MODE];
   if (EMBED) root.classList.add('emb');
   var SKEY = 'colon_sess_' + MODE, CRED_KEY = 'raqeeb_masar_cred_v1';
@@ -4891,7 +4891,9 @@ button.locked{opacity:.55;cursor:wait}
   }
   $('addC').onclick = function () { addAcc(this, 'supervisorAddColonCoord', 'nuC', 'ndC', 'npC', 'lnkCoord'); };
   $('addL').onclick = function () { addAcc(this, 'supervisorAddColonClinic', 'nuL', 'ndL', 'npL', 'lnkClinic'); };
-  document.querySelectorAll('#leadTabs button').forEach(function (b) { b.onclick = function () { var t = b.getAttribute('data-lt'); document.querySelectorAll('#leadTabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); $('leadAcc').classList.toggle('hidden', t !== 'acc'); $('leadRep').classList.toggle('hidden', t !== 'rep'); sendH(); }; });
+  function goLead(t) { document.querySelectorAll('#leadTabs button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-lt') === t); }); $('leadAcc').classList.toggle('hidden', t !== 'acc'); $('leadRep').classList.toggle('hidden', t !== 'rep'); sendH(); }
+  document.querySelectorAll('#leadTabs button').forEach(function (b) { b.onclick = function () { goLead(b.getAttribute('data-lt')); }; });
+  window.__goPage = goLead; if (EMBED && MODE === 'lead') { $('leadTabs').classList.add('hidden'); goLead(START.split(':')[1] === 'rep' ? 'rep' : 'acc'); }
 
   /* ═════ قائد المسار: المتابعة ═════ */
   var repRows = null, repAt = '', repPulled = '', repFilter = 'all', repOpen = {};
@@ -5518,9 +5520,10 @@ button.locked{opacity:.55;cursor:wait}
         <button type="button" class="mode-btn afif-only-tab" id="admin-page-btn-centers" onclick="switchAdminPage('centers')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>المراكز الصحية</button>
         <button type="button" class="mode-btn afif-only-tab" id="admin-page-btn-centersdash" onclick="switchAdminPage('centersdash')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>لوحة مراكز عفيف</button>
         <button type="button" class="mode-btn afif-only-tab" id="admin-page-btn-afifrep" onclick="switchAdminPage('afifrep')" style="flex:1; min-width:120px"><span>متابعة الحالات</span></button>
-        <button type="button" class="mode-btn masar-only-tab" id="admin-page-btn-coord" onclick="switchAdminPage('coord')" style="flex:1; min-width:120px"><span>المنسقون</span></button>
-        <button type="button" class="mode-btn masar-only-tab" id="admin-page-btn-coordrep" onclick="switchAdminPage('coordrep')" style="flex:1; min-width:120px"><span>متابعة الحالات</span></button>
-        <button type="button" class="mode-btn masar-only-tab" id="admin-page-btn-colon" onclick="switchAdminPage('colon')" style="flex:1; min-width:120px"><span>القولون</span></button>
+        <button type="button" class="mode-btn masar-only-tab" id="admin-page-btn-coord" onclick="switchAdminPage('coord')" style="flex:1; min-width:120px"><span>المنسقون — الثدي</span></button>
+        <button type="button" class="mode-btn masar-only-tab" id="admin-page-btn-coordrep" onclick="switchAdminPage('coordrep')" style="flex:1; min-width:120px"><span>متابعة الحالات — الثدي</span></button>
+        <button type="button" class="mode-btn masar-only-tab" id="admin-page-btn-colonacc" onclick="switchAdminPage('colonacc')" style="flex:1; min-width:120px"><span>المنسقون — القولون</span></button>
+        <button type="button" class="mode-btn masar-only-tab" id="admin-page-btn-colonrep" onclick="switchAdminPage('colonrep')" style="flex:1; min-width:120px"><span>متابعة الحالات — القولون</span></button>
         <button type="button" class="mode-btn" id="admin-page-btn-settings" onclick="switchAdminPage('settings')" style="flex:1; min-width:120px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-inline-end:4px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="adminBtnSettings">الإعدادات</span></button>
       </div>
 
@@ -6426,7 +6429,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.92.0</span>
+  <span id="app-version">الإصدار 8.92.1</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -9695,7 +9698,7 @@ function forceFullRepaint() {
 }
 function switchAdminPage(name) {
   if ((name === 'centers' || name === 'centersdash' || name === 'afifrep') && !document.documentElement.classList.contains('afif-mode')) name = 'report';   // المراكز الصحية: دخول عفيف فقط
-  if ((name === 'coord' || name === 'coordrep' || name === 'colon') && !document.documentElement.classList.contains('masar-mode')) name = 'report';   // منسّق نموذج الرعاية: بوابة مسار فقط
+  if ((name === 'coord' || name === 'coordrep' || name === 'colonacc' || name === 'colonrep') && !document.documentElement.classList.contains('masar-mode')) name = 'report';   // منسّق نموذج الرعاية: بوابة مسار فقط
   document.getElementById('admin-page-positive').style.display = name === 'positive' ? '' : 'none';
   document.getElementById('admin-page-b0').style.display       = name === 'b0'       ? '' : 'none';
   document.getElementById('admin-page-report').style.display   = name === 'report'   ? '' : 'none';
@@ -9707,8 +9710,9 @@ function switchAdminPage(name) {
   document.getElementById('admin-page-btn-coord').classList.toggle('active', name === 'coord');
   document.getElementById('admin-page-afifrep').style.display = name === 'afifrep' ? 'block' : 'none';
   document.getElementById('admin-page-btn-afifrep').classList.toggle('active', name === 'afifrep');
-  document.getElementById('admin-page-colon').style.display = name === 'colon' ? 'block' : 'none';
-  document.getElementById('admin-page-btn-colon').classList.toggle('active', name === 'colon');
+  document.getElementById('admin-page-colon').style.display = (name === 'colonacc' || name === 'colonrep') ? 'block' : 'none';
+  document.getElementById('admin-page-btn-colonacc').classList.toggle('active', name === 'colonacc');
+  document.getElementById('admin-page-btn-colonrep').classList.toggle('active', name === 'colonrep');
   document.getElementById('admin-page-coordrep').style.display = name === 'coordrep' ? 'block' : 'none';
   document.getElementById('admin-page-btn-coordrep').classList.toggle('active', name === 'coordrep');
   document.getElementById('admin-page-btn-positive').classList.toggle('active', name === 'positive');
@@ -9722,7 +9726,8 @@ function switchAdminPage(name) {
   if (name === 'centersdash') loadCentersTab('dash');
   if (name === 'coord') loadCoordTab();
   if (name === 'coordrep') loadCoordRepTab();
-  if (name === 'colon') loadColonTab();
+  if (name === 'colonacc') loadColonTab('acc');
+  if (name === 'colonrep') loadColonTab('rep');
   if (name === 'afifrep') loadAfifRepTab();
   if (name === 'positive') {
     renderPositiveLog();
@@ -26318,12 +26323,13 @@ function loadCoordRepTab() {
   fr.srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + CENTERS_API_URL + "';").replace('var EMBED = false;', 'var EMBED = true;').replace("var START = '';", "var START = 'coordrep';");
 }
 // تبويب «القولون» في بوابة مسار: حسابات منسّقي القولون + متابعة الحالات + Excel
-function loadColonTab() {
+function loadColonTab(page) {
   const fr = document.getElementById('colon-tab-frame');
-  if (!fr || fr.getAttribute('data-ready')) return;
+  if (!fr) return;
+  if (fr.getAttribute('data-ready')) { try { fr.contentWindow.__goPage && fr.contentWindow.__goPage(page || 'acc'); } catch (e) {} return; }
   fr.setAttribute('data-ready', '1');
   const tpl = document.getElementById('colon-doc').textContent.replace(/<\\\/script>/g, '<' + '/script>');
-  fr.srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + CENTERS_API_URL + "';").replace('var EMBED = false;', 'var EMBED = true;').replace("var START = '';", "var START = 'lead';");
+  fr.srcdoc = tpl.replace("var APPS_URL = '';", "var APPS_URL = '" + CENTERS_API_URL + "';").replace('var EMBED = false;', 'var EMBED = true;').replace("var START = '';", "var START = 'lead:" + (page || 'acc') + "';");
 }
 // تبويب «متابعة الحالات» في بوابة عفيف: حالات عفيف فقط (قراءة)، بحساب مشرف المراكز
 function loadAfifRepTab() {
