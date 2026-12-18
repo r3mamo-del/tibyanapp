@@ -2050,6 +2050,7 @@ VdICDRfEXD7c7pPURR9EWJkH0Vff7+o25/71vp6Mu12jTFGq/feax8CLYDwc343rgiIoq+ZmAGIoq+vF
   .afif-only-tab { display:none !important; }
   html.afif-mode .afif-only-tab { display:flex !important; }
   .masar-only-tab { display:none !important; }
+  body:not(.module-colon) #admin-page-btn-colonacc, body:not(.module-colon) #admin-page-btn-colonrep, body.module-colon #admin-page-btn-coord, body.module-colon #admin-page-btn-coordrep { display:none !important; }   /* الثدي تظهر في الثدي فقط والقولون في القولون فقط */
   html.masar-mode .masar-only-tab { display:flex !important; }
   html.centers-only body > *:not(#centers-portal) { display:none !important; }
   html.centers-only #centers-portal { display:block; }
@@ -6429,7 +6430,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.92.1</span>
+  <span id="app-version">الإصدار 8.92.2</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
@@ -26194,6 +26195,9 @@ async function switchModule(m) {
     b0Btn.style.display = m === 'breast' ? '' : 'none';
     if (m !== 'breast' && document.getElementById('admin-page-b0').style.display !== 'none') switchAdminPage('report');
   }
+  // تبويبات قائد المسار: الثدي تظهر في وحدة الثدي فقط، والقولون في وحدة القولون فقط
+  { const pg = { coord: 'breast', coordrep: 'breast', colonacc: 'colon', colonrep: 'colon' };
+    Object.keys(pg).forEach(function (k) { const b = document.getElementById('admin-page-btn-' + k); if (b && pg[k] !== m && b.classList.contains('active')) switchAdminPage('report'); }); }
   renderPositiveLog();
   {
     const summaryBox = document.getElementById('positive-dashboard-card');
