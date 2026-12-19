@@ -2499,6 +2499,7 @@ button.locked{opacity:.55;cursor:wait}
     </div>
     <div id="clinicView" class="hidden">
       <div id="clNotes" class="nbanner hidden"></div>
+      <div id="clStageStats" class="stats" style="grid-template-columns:repeat(auto-fit,minmax(78px,1fr))"></div>
       <div class="card">
         <input id="clq" data-i18n-ph="cSearchPh">
         <div class="frow vtools" style="margin-top:8px"><select id="clmode"><option value="all" data-i18n="cfAll"></option><option value="date" data-i18n="clinicDated"></option><option value="clinic" data-i18n="clinicBookByClinic"></option></select><select id="clhosp"><option value="all" data-i18n="hospAll"></option><option value="مستشفى الدرعية">الدرعية</option><option value="مستشفى عفيف">عفيف</option><option value="مستشفى شقراء">شقراء</option><option value="مستشفى الدوادمي">الدوادمي</option><option value="مستشفى حريملاء">حريملاء</option></select><select id="clsort"><option value="new" data-i18n="soNew"></option><option value="old" data-i18n="soOld"></option></select><select id="clstage"><option value="all" data-i18n="clStageF"></option><option value="active" data-i18n="rcActive"></option><option value="ended" data-i18n="rcEnded"></option><option value="completed" data-i18n="rcDone"></option><option value="closed" data-i18n="rcClosed"></option><option value="s1" data-i18n="rcS1"></option><option value="s2" data-i18n="rcS2"></option><option value="s3" data-i18n="rcS3"></option><option value="s4" data-i18n="rcS4"></option><option value="s5" data-i18n="rcS5"></option></select></div>
@@ -2515,6 +2516,7 @@ button.locked{opacity:.55;cursor:wait}
         <button class="stat" data-cf="5"><b id="c5" style="color:var(--danger)">–</b><span>BI-RADS 5</span></button>
         <button class="stat" data-cf="6"><b id="c6" style="color:#7b1fa2">–</b><span>BI-RADS 6</span></button>
       </div>
+      <div id="cStageStats" class="stats" style="grid-template-columns:repeat(auto-fit,minmax(78px,1fr))"></div>
       <div id="cListCard" class="card">
         <input id="cq" data-i18n-ph="cSearchPh">
         <div class="frow vtools" style="margin-top:8px"><select id="chosp"><option value="all" data-i18n="hospAll"></option><option value="مستشفى الدرعية">الدرعية</option><option value="مستشفى عفيف">عفيف</option><option value="مستشفى شقراء">شقراء</option><option value="مستشفى الدوادمي">الدوادمي</option><option value="مستشفى حريملاء">حريملاء</option></select><select id="cbirad"><option value="all" data-i18n="cBirad"></option><option value="4" data-i18n="cBirad4"></option><option value="5" data-i18n="cBirad5"></option><option value="6" data-i18n="cBirad6"></option></select><select id="cstage"><option value="all" data-i18n="stAll"></option><option value="0" data-i18n="stNew"></option><option value="1" data-i18n="stProg"></option><option value="2" data-i18n="stAgreed"></option><option value="3" data-i18n="stDone"></option></select><select id="csort"><option value="stage" data-i18n="soStage"></option><option value="new" data-i18n="soNew"></option><option value="old" data-i18n="soOld"></option></select><label class="muted"><span data-i18n="dFrom"></span> <input type="date" id="cfrom"></label><label class="muted"><span data-i18n="dTo"></span> <input type="date" id="cto"></label></div>
@@ -2862,12 +2864,20 @@ button.locked{opacity:.55;cursor:wait}
   function rebuildPeriods() { Object.keys(PERIODS).forEach(renderPeriod); }
 
   var inflight = 0, callSeq = 0;
+  /* انقطاع الاتصال العابر (Failed to fetch) أو ردّ غير مفهوم من الخادم: إعادة المحاولة تلقائيًا (حتى 4 مرات) قبل إظهار الخطأ */
+  function fetchRetry(body) {
+    var n = 0;
+    return (function go() {
+      return fetch(APPS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+        .then(function (r) { return r.json(); })
+        .catch(function (e) { if (n++ >= 4) throw e; window.__retried = true; return new Promise(function (ok) { setTimeout(ok, n * 1500); }).then(go); });
+    })();
+  }
   function call(fn) {
     var args = Array.prototype.slice.call(arguments, 1);
     if (!APPS_URL) return Promise.reject(new Error('NO_URL'));
-    inflight++; callSeq++;
-    return fetch(APPS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
-      .then(function (r) { return r.json(); })
+    inflight++; callSeq++; window.__retried = false;
+    return fetchRetry(JSON.stringify({ fn: fn, args: args }))
       .then(function (j) { inflight--; if (!j.ok) { if (MODE === 'center' && /OUTAGE|NOTICE_PENDING/.test(String(j.err))) setTimeout(pollGate, 0); throw new Error(j.err); } return j.v; }, function (e) { inflight--; throw e; });
   }
   /* منع الضغط المتكرر: بعد الضغط على أي زر حفظ/اعتماد يُقفل حتى انتهاء الطلب */
@@ -2992,9 +3002,18 @@ button.locked{opacity:.55;cursor:wait}
     return call('centerSubmit', TOKEN(), payload()).then(function (r) {
       if (r.ok) { showMsg($('formMsg'), 'ok', T('sentOk', { id: r.referralId })); clearForm(); refreshStats(); return; }
       $('submitBtn').disabled = false;
+      if (r.reason === 'PENDING' && window.__retried) { showMsg($('formMsg'), 'ok', T('sentOk', { id: '' })); clearForm(); refreshStats(); return; }   /* وصل الطلب الأول رغم انقطاع الرد */
       if (r.reason === 'PENDING') { showIdResult({ pending: true }); return showMsg($('formMsg'), 'err', T('dupPending')); }
       if (r.reason === 'SCREENED_YEAR') { showIdResult({ blocked: true, date: r.date }); return showMsg($('formMsg'), 'err', T('eSCREENED_YEAR')); }
-    }).catch(function (e) { $('submitBtn').disabled = idBlocked; if (isAuthErr(e)) return logout(); showMsg($('formMsg'), 'err', errText(e)); });
+    }).catch(function (e) {
+      if (isAuthErr(e)) return logout();
+      /* فشل الاتصال بعد كل المحاولات: قد تكون الإحالة سُجّلت فعلًا، نتحقق قبل أن نطلب الإعادة */
+      var cid = $('f_id').value;
+      call('centerCheckId', TOKEN(), cid).then(function (c) {
+        if (c && c.pending) { showMsg($('formMsg'), 'ok', T('sentOk', { id: '' })); clearForm(); refreshStats(); }
+        else { $('submitBtn').disabled = idBlocked; showMsg($('formMsg'), 'err', errText(e)); }
+      }).catch(function () { $('submitBtn').disabled = idBlocked; showMsg($('formMsg'), 'err', errText(e)); });
+    });
   }
   $('submitBtn').onclick = send;
   $('checkBtn').onclick = function () {
@@ -3118,9 +3137,19 @@ button.locked{opacity:.55;cursor:wait}
       call('staffSubmit', TOKEN(), { id: $('s_id').value, name: $('s_name').value, age: $('s_age').value, mobile: $('s_mobile').value, notes: $('s_notes').value, dept: $('s_dept').value }).then(function (r) {
         if (r.ok) { sMsg('s_msg', 'ok', T('sentOk', { id: r.referralId })); sClear(); refresh(true); return; }
         $('s_btn').disabled = false;
+        if (r.reason === 'PENDING' && window.__retried) { sMsg('s_msg', 'ok', T('sentOk', { id: '' })); sClear(); refresh(true); return; }
+        if (r.reason === 'PENDING' && window.__retried) { sMsg('s_msg', 'ok', T('sentOk', { id: '' })); sClear(); refresh(true); return; }   /* وصل الطلب الأول رغم انقطاع الرد */
         if (r.reason === 'PENDING') { sShow({ pending: true }); return sMsg('s_msg', 'err', T('dupPending')); }
         if (r.reason === 'SCREENED_YEAR') { sShow({ blocked: true, date: r.date }); return sMsg('s_msg', 'err', T('eSCREENED_YEAR')); }
-      }).catch(function (e) { $('s_btn').disabled = idBlk; if (isAuthErr(e)) return logout(); sMsg('s_msg', 'err', errText(e)); });
+      }).catch(function (e) {
+        if (isAuthErr(e)) return logout();
+        /* فشل الاتصال بعد كل المحاولات: قد تكون الحالة سُجّلت فعلًا، نتحقق قبل أن نطلب الإعادة */
+        var sid = $('s_id').value;
+        call('staffCheckId', TOKEN(), sid).then(function (c) {
+          if (c && c.pending) { sMsg('s_msg', 'ok', T('sentOk', { id: '' })); sClear(); refresh(true); }
+          else { $('s_btn').disabled = idBlk; sMsg('s_msg', 'err', errText(e)); }
+        }).catch(function () { $('s_btn').disabled = idBlk; sMsg('s_msg', 'err', errText(e)); });
+      });
     };
   })();
   function renderRecent() {
@@ -3622,6 +3651,8 @@ if (cl.completed) {
   function renderClinic() {
     if (!clinicRows) return;
     var q = ($('clq').value || '').trim().toLowerCase(), m = $('clmode').value;
+    var clBaseOk = function (x) { return (m === 'all' || x.mode === m) && ($('clhosp').value === 'all' || x.site === $('clhosp').value) && (!q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); };
+    stageTiles('clStageStats', 'clstage', /^(s[1-5]|completed|closed)$/, function (v) { return clinicRows.filter(function (x) { return clBaseOk(x) && clFilterMatch(x.cl, v); }).length; });
     var rows = clinicRows.filter(function (x) { return (m === 'all' || x.mode === m) && ($('clhosp').value === 'all' || x.site === $('clhosp').value) && clFilterMatch(x.cl, $('clstage').value) && (!q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); });
     var cso = $('clsort').value; var clDone = function (z) { var c = z.cl || {}; return (c.completed || c.closed || c.ended) ? 1 : 0; }; rows = rows.slice().sort(function (a, b) { var ka = clDone(a), kb = clDone(b); if (ka !== kb) return ka - kb; return cso === 'old' ? (String(a.sentAt || a.examDate) < String(b.sentAt || b.examDate) ? -1 : 1) : (String(b.sentAt || b.examDate) < String(a.sentAt || a.examDate) ? -1 : 1); });
     $('clBody').innerHTML = rows.length ? rows.map(function (x) {
@@ -3876,9 +3907,26 @@ if (cl.completed) {
     }
     return h;
   }
+  /* بطاقات المراحل: أرقام قابلة للضغط تفرز القائمة (تعيد الضغط لإلغاء الفرز) */
+  function stageTiles(boxId, selId, only, countOf) {
+    var box = $(boxId), sel = $(selId); if (!box || !sel) return;
+    var cur = sel.value, html = '';
+    [].forEach.call(sel.options, function (o) {
+      if (!only.test(o.value)) return;
+      html += '<button class="stat' + (cur === o.value ? ' on' : '') + '" data-sv="' + o.value + '"><b>' + countOf(o.value) + '</b><span>' + esc(o.textContent) + '</span></button>';
+    });
+    box.innerHTML = html;
+    box.onclick = function (e) { var b = e.target.closest('button[data-sv]'); if (!b) return; var v = b.getAttribute('data-sv'); sel.value = (sel.value === v) ? 'all' : v; if (sel.onchange) sel.onchange(); };
+  }
   function renderCoord() {
     if (!coordRows) return;
     var q = ($('cq').value || '').trim().toLowerCase();
+    var cBase = coordRows.filter(function (x) {
+      if (coordFilter !== 'all' && String(x.birad) !== coordFilter) return false;
+      if ($('chosp').value !== 'all' && x.site !== $('chosp').value) return false;
+      return !q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1;
+    });
+    stageTiles('cStageStats', 'cstage', /^[0-3]$/, function (v) { return viewRows(cBase, v, 'stage', $('cfrom').value, $('cto').value).length; });
     var rows = viewRows(coordRows.filter(function (x) {
       if (coordFilter !== 'all' && String(x.birad) !== coordFilter) return false;
       if ($('chosp').value !== 'all' && x.site !== $('chosp').value) return false;
@@ -4447,11 +4495,12 @@ button.locked{opacity:.55;cursor:wait}
     <div id="nbox" class="nbanner hidden"></div>
     <!-- منسّق الحالات -->
     <div id="coordView" class="hidden">
-      <div id="cStats" class="stats" style="grid-template-columns:repeat(4,1fr)">
+      <div id="cStats" class="stats" style="grid-template-columns:repeat(5,1fr)">
         <button class="stat on" data-cf="all"><b id="cAll">–</b><span data-i18n="stAll"></span></button>
         <button class="stat" data-cf="new"><b id="cNew">–</b><span data-i18n="stNew"></span></button>
         <button class="stat" data-cf="prog"><b id="cProg" style="color:var(--warn)">–</b><span data-i18n="stProg"></span></button>
         <button class="stat" data-cf="agreed"><b id="cAgr" style="color:var(--success)">–</b><span data-i18n="stAgreed"></span></button>
+        <button class="stat" data-cf="done"><b id="cDone">–</b><span data-i18n="stDone"></span></button>
       </div>
       <div class="card">
         <input id="cq" data-i18n-ph="searchPh">
@@ -4464,6 +4513,7 @@ button.locked{opacity:.55;cursor:wait}
     </div>
     <!-- منسّق العيادة -->
     <div id="clinicView" class="hidden">
+      <div id="lStageStats" class="stats" style="grid-template-columns:repeat(auto-fit,minmax(78px,1fr))"></div>
       <div class="card">
         <input id="lq" data-i18n-ph="searchPh">
         <div class="frow vtools" style="margin-top:8px"><select id="lhosp"></select><select id="lstage"><option value="all" data-i18n="stAll"></option><option value="active" data-i18n="fActive"></option><option value="completed" data-i18n="fCompleted"></option><option value="s1" data-i18n="step1"></option><option value="s2" data-i18n="step2"></option><option value="s3" data-i18n="step3"></option><option value="s4" data-i18n="step4"></option><option value="s5" data-i18n="step5"></option></select><select id="lsort"><option value="new" data-i18n="soNew"></option><option value="old" data-i18n="soOld"></option></select></div>
@@ -4760,10 +4810,21 @@ button.locked{opacity:.55;cursor:wait}
     });
     return rows;
   }
+  /* بطاقات المراحل: أرقام قابلة للضغط تفرز القائمة (تعيد الضغط لإلغاء الفرز) */
+  function stageTiles(boxId, selId, only, countOf) {
+    var box = $(boxId), sel = $(selId); if (!box || !sel) return;
+    var cur = sel.value, html = '';
+    [].forEach.call(sel.options, function (o) {
+      if (!only.test(o.value)) return;
+      html += '<button class="stat' + (cur === o.value ? ' on' : '') + '" data-sv="' + o.value + '"><b>' + countOf(o.value) + '</b><span>' + esc(o.textContent) + '</span></button>';
+    });
+    box.innerHTML = html;
+    box.onclick = function (e) { var b = e.target.closest('button[data-sv]'); if (!b) return; var v = b.getAttribute('data-sv'); sel.value = (sel.value === v) ? 'all' : v; if (sel.onchange) sel.onchange(); };
+  }
   function renderCoord() {
     if (!coordRows) return;
-    var cnt = { new: 0, prog: 0, agreed: 0 }; coordRows.forEach(function (x) { var s = cStage(x); if (cnt[s] != null) cnt[s]++; });
-    $('cAll').textContent = coordRows.length; $('cNew').textContent = cnt.new; $('cProg').textContent = cnt.prog; $('cAgr').textContent = cnt.agreed;
+    var cnt = { new: 0, prog: 0, agreed: 0, done: 0 }; coordRows.forEach(function (x) { var s = cStage(x); if (cnt[s] != null) cnt[s]++; });
+    $('cAll').textContent = coordRows.length; $('cNew').textContent = cnt.new; $('cProg').textContent = cnt.prog; $('cAgr').textContent = cnt.agreed; $('cDone').textContent = cnt.done;
     document.querySelectorAll('#cStats .stat').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cf') === coordFilter); });
     var rows = coordVisible();
     $('cBody').innerHTML = rows.length ? rows.map(function (x) {
@@ -4881,6 +4942,8 @@ button.locked{opacity:.55;cursor:wait}
   function renderClinic() {
     if (!clinicRows) return;
     var q = ($('lq').value || '').trim().toLowerCase(), hs = $('lhosp').value, sg = $('lstage').value, so = $('lsort').value;
+    var lBaseOk = function (x) { return (hs === 'all' || x.site === hs) && (!q || (x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); };
+    stageTiles('lStageStats', 'lstage', /^(s[1-5]|completed)$/, function (v) { return clinicRows.filter(function (x) { return lBaseOk(x) && clFilterMatch(x, v); }).length; });
     var rows = clinicRows.filter(function (x) { return (hs === 'all' || x.site === hs) && clFilterMatch(x, sg) && (!q || (x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); });
     rows.sort(function (a, b) { var ca = a.cl && a.cl.completed ? 1 : 0, cb = b.cl && b.cl.completed ? 1 : 0; if (ca !== cb) return ca - cb; var ka = String(a.sentAt || a.examDate || ''), kb = String(b.sentAt || b.examDate || ''); return so === 'old' ? (ka < kb ? -1 : 1) : (ka < kb ? 1 : -1); });
     $('lBody').innerHTML = rows.length ? rows.map(function (x) {
@@ -6483,7 +6546,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.93.1</span>
+  <span id="app-version">الإصدار 8.93.3</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
