@@ -3789,11 +3789,17 @@ if (cl.completed) {
   }
   function repLoad(first, force) {
     call('caseTrack', TOKEN(), force ? 1 : 0).then(function (r) {
+      try { sessionStorage.removeItem('raqeeb_rep_retry'); } catch (x) {}
       repPulled = r.pulledAt || '';
-      repRows = r.rows; repAt = timeStr();
+      repRows = r.rows; if (AFIF_REP) repRows = (repRows || []).filter(function (x) { return String(x.site || '').indexOf('عفيف') !== -1; }); repAt = timeStr();
       if (r.mainOk === false) showMsg($('rMsg'), 'info', T('cHospDown', { h: (r.failed || []).join('، ') })); else $('rMsg').classList.add('hidden');
       renderRep();
-    }).catch(function (e) { if (isAuthErr(e)) { logout(); return; } if (first) showMsg($('rMsg'), 'err', errText(e)); });
+    }).catch(function (e) {
+      if (isAuthErr(e)) { logout(); return; }
+      /* جلسة قديمة بدور غير المشرف (مثلًا من تبويب آخر في المتصفح): نُسقطها ونُعيد الدخول تلقائيًا بحساب المشرف */
+      if (EMBED && /FORBIDDEN/.test(String(e && e.message))) { try { sessionStorage.removeItem(SKEY); } catch (x) {} if (!sessionStorage.getItem('raqeeb_rep_retry')) { sessionStorage.setItem('raqeeb_rep_retry', '1'); location.reload(); return; } }
+      if (first) showMsg($('rMsg'), 'err', errText(e));
+    });
   }
   function repVisible() {
     var q = ($('rq').value || '').trim().toLowerCase();
@@ -6546,7 +6552,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.93.3</span>
+  <span id="app-version">الإصدار 8.93.4</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
