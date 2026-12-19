@@ -3572,7 +3572,7 @@ if (cl.completed) {
     if (!clinicRows) return;
     var q = ($('clq').value || '').trim().toLowerCase(), m = $('clmode').value;
     var rows = clinicRows.filter(function (x) { return (m === 'all' || x.mode === m) && ($('clhosp').value === 'all' || x.site === $('clhosp').value) && clFilterMatch(x.cl, $('clstage').value) && (!q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); });
-    var cso = $('clsort').value; var clDone = function (z) { var c = z.cl || {}; return (c.completed || c.closed || c.ended) ? 1 : 0; }; rows = rows.slice().sort(function (a, b) { var ka = clDone(a), kb = clDone(b); if (ka !== kb) return ka - kb; return cso === 'old' ? (String(a.sentAt) < String(b.sentAt) ? -1 : 1) : (String(b.sentAt) < String(a.sentAt) ? -1 : 1); });
+    var cso = $('clsort').value; var clDone = function (z) { var c = z.cl || {}; return (c.completed || c.closed || c.ended) ? 1 : 0; }; rows = rows.slice().sort(function (a, b) { var ka = clDone(a), kb = clDone(b); if (ka !== kb) return ka - kb; return cso === 'old' ? (String(a.sentAt || a.examDate) < String(b.sentAt || b.examDate) ? -1 : 1) : (String(b.sentAt || b.examDate) < String(a.sentAt || a.examDate) ? -1 : 1); });
     $('clBody').innerHTML = rows.length ? rows.map(function (x) {
       var fresh = clinicFresh[x.id + '|' + x.examDate], cl = x.cl || {};
       var appt = x.mode === 'clinic' ? '<b>' + T('clinicWaitBook') + '</b>' : '<span class="muted">' + T('cClinicOn') + '</span> <b dir="ltr">' + esc(x.clinicDate) + '</b>';
@@ -3688,9 +3688,10 @@ if (cl.completed) {
     var d = (Date.now() - startMs) / 86400000, r = d / limitDays, left = Math.ceil(limitDays - d);
     return { cls: 'pl' + (r >= 1 ? 4 : r >= 0.67 ? 3 : r >= 0.34 ? 2 : 1), txt: r >= 1 ? T('dlOver', { n: Math.max(0, Math.floor(d - limitDays)) }) : (left <= 1 ? T('dlLeft1') : T('dlLeft', { n: left })), over: r >= 1 };
   }
+  function tsOf(v) { var t = String(v || '').trim(); if (!t) return NaN; var m = Date.parse(t.replace(' ', 'T')); return isNaN(m) ? Date.parse(t) : m; }
   function dlHtml(p) { return p ? '<div class="dl' + (p.over ? ' over' : '') + '">' + esc(p.txt) + '</div>' : ''; }
   function coordPulse(x) { var a = x.act || {}; if (a.sent || a.direct || a.final) return null; return pulseOf(Date.parse((x.examDate || '') + 'T00:00:00'), PULSE_COORD_DAYS); }
-  function clinicPulse(x) { var cl = x.cl || {}; if (cl.completed || cl.closed || cl.ended) return null; return pulseOf(Date.parse(String(x.sentAt || '').replace(' ', 'T')), PULSE_CLINIC_DAYS);   /* كل حالة مفتوحة تنبض حتى تُغلق */ }
+  function clinicPulse(x) { var cl = x.cl || {}; if (cl.completed || cl.closed || cl.ended) return null; var t2 = tsOf(x.sentAt); return pulseOf(isNaN(t2) ? tsOf(x.examDate) : t2, PULSE_CLINIC_DAYS);   /* من وقت الإرسال، وإن لم يكن هناك إرسال فمن تاريخ ظهور النتيجة */   /* كل حالة مفتوحة تنبض حتى تُغلق */ }
   /* ───── متابعة الحالات (عرض + Excel) ───── */
   var repRows = null, repFilter = 'all', repAt = '', repPulled = '';
   function repStatus(x) { var a = x.act || {}; return a.sent ? 'sent' : (a.final === 'agreed' ? 'agreed' : (a.final === 'refused' ? 'refused' : (a.final === 'noanswer' ? 'noanswer' : 'none'))); }
@@ -4591,9 +4592,10 @@ button.locked{opacity:.55;cursor:wait}
     var d = (Date.now() - startMs) / 86400000, r = d / limit, left = Math.ceil(limit - d);
     return { cls: 'pl' + (r >= 1 ? 4 : r >= 0.67 ? 3 : r >= 0.34 ? 2 : 1), txt: r >= 1 ? T('dlOver', { n: Math.max(0, Math.floor(d - limit)) }) : (left <= 1 ? T('dlLeft1') : T('dlLeft', { n: left })), over: r >= 1 };
   }
+  function tsOf(v) { var t = String(v || '').trim(); if (!t) return NaN; var m = Date.parse(t.replace(' ', 'T')); return isNaN(m) ? Date.parse(t) : m; }
   function dlHtml(p) { return p ? '<div class="dl' + (p.over ? ' over' : '') + '">' + esc(p.txt) + '</div>' : ''; }
   function coordPulse(x) { var a = x.act || {}; if (a.sent || a.direct || a.final) return null; return pulseOf(Date.parse((x.examDate || '') + 'T00:00:00'), LIM_COORD); }
-  function clinicPulse(x) { var cl = x.cl || {}; if (cl.completed) return null; return pulseOf(Date.parse(String(x.sentAt || '').replace(' ', 'T')), LIM_CLINIC); }
+  function clinicPulse(x) { var cl = x.cl || {}; if (cl.completed) return null; var t2 = tsOf(x.sentAt); return pulseOf(isNaN(t2) ? tsOf(x.examDate) : t2, LIM_CLINIC);   /* من وقت الإرسال، وإن لم يكن هناك إرسال فمن تاريخ ظهور النتيجة */ }
   function caseTone(x) {
     var a = x.act || {};
     if (a.sent) return '';
@@ -4829,7 +4831,7 @@ button.locked{opacity:.55;cursor:wait}
     if (!clinicRows) return;
     var q = ($('lq').value || '').trim().toLowerCase(), hs = $('lhosp').value, sg = $('lstage').value, so = $('lsort').value;
     var rows = clinicRows.filter(function (x) { return (hs === 'all' || x.site === hs) && clFilterMatch(x, sg) && (!q || (x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); });
-    rows.sort(function (a, b) { var ca = a.cl && a.cl.completed ? 1 : 0, cb = b.cl && b.cl.completed ? 1 : 0; if (ca !== cb) return ca - cb; return so === 'old' ? (String(a.sentAt) < String(b.sentAt) ? -1 : 1) : (String(a.sentAt) < String(b.sentAt) ? 1 : -1); });
+    rows.sort(function (a, b) { var ca = a.cl && a.cl.completed ? 1 : 0, cb = b.cl && b.cl.completed ? 1 : 0; if (ca !== cb) return ca - cb; var ka = String(a.sentAt || a.examDate || ''), kb = String(b.sentAt || b.examDate || ''); return so === 'old' ? (ka < kb ? -1 : 1) : (ka < kb ? 1 : -1); });
     $('lBody').innerHTML = rows.length ? rows.map(function (x) {
       var cl = x.cl, key = clKey(x), open = !!clOpen[key], pu = clinicPulse(x), lbl = (cl.stage === 'new' && x.mode === 'clinic') ? T('awaitBook') : T(STL[cl.stage] || 'sNew');
       var head = '<div class="ccase' + (pu ? ' ' + pu.cls : '') + '"><div class="chead tg" data-a="tog" data-id="' + esc(x.id) + '" data-d="' + esc(x.examDate) + '"><div><b>' + esc(hospName(x.site)) + '</b>' + (x.trial ? ' <span class="badge trial">' + T('cTrial') + '</span>' : '') + '<div class="muted">' + subOf(x) + '</div></div><div style="text-align:end"><span class="pill" style="background:' + (cl.completed ? '#2e7d32' : (cl.stage === 'new' ? 'var(--warn)' : '#5a7bbd')) + '">' + esc(lbl) + '</span><span class="chev">' + (open ? '▲' : '▼') + '</span></div></div>';
@@ -6430,7 +6432,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.92.4</span>
+  <span id="app-version">الإصدار 8.92.8</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
