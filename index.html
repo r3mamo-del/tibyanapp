@@ -4592,9 +4592,9 @@ button.locked{opacity:.55;cursor:wait}
     var d = (Date.now() - startMs) / 86400000, r = d / limit, left = Math.ceil(limit - d);
     return { cls: 'pl' + (r >= 1 ? 4 : r >= 0.67 ? 3 : r >= 0.34 ? 2 : 1), txt: r >= 1 ? T('dlOver', { n: Math.max(0, Math.floor(d - limit)) }) : (left <= 1 ? T('dlLeft1') : T('dlLeft', { n: left })), over: r >= 1 };
   }
-  function tsOf(v) { var t = String(v || '').trim(); if (!t) return NaN; var m = Date.parse(t.replace(' ', 'T')); return isNaN(m) ? Date.parse(t) : m; }
+  function tsOf(v) { var t = String(v || '').trim(); if (!t) return NaN; var q = t.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})(.*)$/); if (q) t = q[3] + '-' + pad(+q[2]) + '-' + pad(+q[1]) + q[4]; var m = Date.parse(t.replace(' ', 'T')); return isNaN(m) ? Date.parse(t) : m; }
   function dlHtml(p) { return p ? '<div class="dl' + (p.over ? ' over' : '') + '">' + esc(p.txt) + '</div>' : ''; }
-  function coordPulse(x) { var a = x.act || {}; if (a.sent || a.direct || a.final) return null; return pulseOf(Date.parse((x.examDate || '') + 'T00:00:00'), LIM_COORD); }
+  function coordPulse(x) { var a = x.act || {}; if (a.sent || a.direct || a.final) return null; return pulseOf(tsOf(x.examDate), LIM_COORD); }
   function clinicPulse(x) { var cl = x.cl || {}; if (cl.completed) return null; var t2 = tsOf(x.sentAt); return pulseOf(isNaN(t2) ? tsOf(x.examDate) : t2, LIM_CLINIC);   /* من وقت الإرسال، وإن لم يكن هناك إرسال فمن تاريخ ظهور النتيجة */ }
   function caseTone(x) {
     var a = x.act || {};
@@ -6432,7 +6432,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.92.8</span>
+  <span id="app-version">الإصدار 8.92.9</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
