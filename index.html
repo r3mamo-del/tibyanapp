@@ -2927,7 +2927,7 @@ button.locked{opacity:.55;cursor:wait}
   function enter(info) {
     $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); setBarTitles(info);
     if (info.role === 'center') { $('centerView').classList.remove('hidden'); refreshStats(); startGatePolling(); pollGate(); }
-    else if (COORD_REP) { $('coordRepView').classList.remove('hidden'); repLoad(true); setInterval(function () { if (!document.hidden) repLoad(false); }, 30000); }
+    else if (COORD_REP) { if (AFIF_REP) { var rh = $('rhosp'); if (rh) rh.style.display = 'none'; } $('coordRepView').classList.remove('hidden'); repLoad(true); setInterval(function () { if (!document.hidden) repLoad(false); }, 30000); }
     else if (COORD_ONLY) { $('coordLinkIn').value = baseUrl() + '?coord'; $('clinicLinkIn').value = baseUrl() + '?clinic'; $('coordView').classList.remove('hidden'); $('cStats').classList.add('hidden'); $('cListCard').classList.add('hidden'); $('coordAdmin').classList.remove('hidden'); loadStaff(); noteLoadLead(); setInterval(function () { if (!document.hidden) { noteLoadLead(); if (staffErr) loadStaff(); } }, 60000); }   /* قائد المسار: إنشاء حسابات المنسّق وروابطهم فقط؛ الحالات تُعالَج من شاشة المنسّق */
     else if (MODE === 'clinic') { $('clinicView').classList.remove('hidden'); clinicLoad(true); setInterval(function () { if (!document.hidden) clinicLoad(false); }, 30000); noteLoadCoord(); setInterval(function () { if (!document.hidden) noteLoadCoord(); }, 15000); }
     else if (MODE === 'coord') { $('coordView').classList.remove('hidden'); coordLoad(true); setInterval(function () { if (!document.hidden) coordLoad(false); }, 60000); noteLoadCoord(); setInterval(function () { if (!document.hidden) noteLoadCoord(); }, 15000); }
@@ -3572,7 +3572,7 @@ if (cl.completed) {
     if (!clinicRows) return;
     var q = ($('clq').value || '').trim().toLowerCase(), m = $('clmode').value;
     var rows = clinicRows.filter(function (x) { return (m === 'all' || x.mode === m) && ($('clhosp').value === 'all' || x.site === $('clhosp').value) && clFilterMatch(x.cl, $('clstage').value) && (!q || (String(x.name) + ' ' + x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); });
-    var cso = $('clsort').value; if (cso !== 'new') rows = rows.slice().sort(function (a, b) { return cso === 'old' ? (String(a.sentAt) < String(b.sentAt) ? -1 : 1) : (String(b.sentAt) < String(a.sentAt) ? -1 : 1); });
+    var cso = $('clsort').value; var clDone = function (z) { var c = z.cl || {}; return (c.completed || c.closed || c.ended) ? 1 : 0; }; rows = rows.slice().sort(function (a, b) { var ka = clDone(a), kb = clDone(b); if (ka !== kb) return ka - kb; return cso === 'old' ? (String(a.sentAt) < String(b.sentAt) ? -1 : 1) : (String(b.sentAt) < String(a.sentAt) ? -1 : 1); });
     $('clBody').innerHTML = rows.length ? rows.map(function (x) {
       var fresh = clinicFresh[x.id + '|' + x.examDate], cl = x.cl || {};
       var appt = x.mode === 'clinic' ? '<b>' + T('clinicWaitBook') + '</b>' : '<span class="muted">' + T('cClinicOn') + '</span> <b dir="ltr">' + esc(x.clinicDate) + '</b>';
@@ -3690,7 +3690,7 @@ if (cl.completed) {
   }
   function dlHtml(p) { return p ? '<div class="dl' + (p.over ? ' over' : '') + '">' + esc(p.txt) + '</div>' : ''; }
   function coordPulse(x) { var a = x.act || {}; if (a.sent || a.direct || a.final) return null; return pulseOf(Date.parse((x.examDate || '') + 'T00:00:00'), PULSE_COORD_DAYS); }
-  function clinicPulse(x) { var cl = x.cl || {}; if ((cl.stage && cl.stage !== 'new') || cl.closed) return null; return pulseOf(Date.parse(String(x.sentAt || '').replace(' ', 'T')), PULSE_CLINIC_DAYS); }
+  function clinicPulse(x) { var cl = x.cl || {}; if (cl.completed || cl.closed || cl.ended) return null; return pulseOf(Date.parse(String(x.sentAt || '').replace(' ', 'T')), PULSE_CLINIC_DAYS);   /* كل حالة مفتوحة تنبض حتى تُغلق */ }
   /* ───── متابعة الحالات (عرض + Excel) ───── */
   var repRows = null, repFilter = 'all', repAt = '', repPulled = '';
   function repStatus(x) { var a = x.act || {}; return a.sent ? 'sent' : (a.final === 'agreed' ? 'agreed' : (a.final === 'refused' ? 'refused' : (a.final === 'noanswer' ? 'noanswer' : 'none'))); }
@@ -3780,7 +3780,7 @@ if (cl.completed) {
     });
     var d = function (x) { return (x.examDate || '') + ' ' + (x.at || ''); };
     out.sort(function (a, b) {
-      if (sort === 'stage' || !sort) { var sa = (a.act && a.act.sent) ? 1 : 0, sb = (b.act && b.act.sent) ? 1 : 0; if (sa !== sb) return sa - sb; }   /* الافتراضي: لا تتحرك البطاقة بعد أي اختيار؛ المرسلة فقط تنزل للأسفل */
+      { var sa = (a.act && a.act.sent) ? 1 : 0, sb = (b.act && b.act.sent) ? 1 : 0; if (sa !== sb) return sa - sb; }   /* المغلقة (المرسلة للعيادة) فقط تنزل للأسفل، مهما كان الفرز */   /* الافتراضي: لا تتحرك البطاقة بعد أي اختيار؛ المرسلة فقط تنزل للأسفل */
       var da = d(a), db = d(b);
       if (da === db) return 0;
       return sort === 'old' ? (da < db ? -1 : 1) : (da < db ? 1 : -1);
@@ -4479,7 +4479,7 @@ button.locked{opacity:.55;cursor:wait}
     sCcoord: ['دخول منسّق حالات القولون', 'Colon cases coordinator sign-in'], sCclinic: ['دخول منسّق عيادة القولون', 'Colon clinic coordinator sign-in'], sLead: ['دخول قائد المسار', 'Pathway leader sign-in'],
     searchPh: ['بحث بالهوية أو الجوال أو المستشفى', 'Search by ID, mobile or hospital'], refresh: ['تحديث الآن', 'Refresh now'], excel: ['تنزيل Excel', 'Download Excel'],
     stAll: ['الكل', 'All'], stNew: ['جديدة', 'New'], stProg: ['قيد المتابعة', 'In follow-up'], stAgreed: ['وافق وبانتظار الإرسال', 'Agreed — to send'], stDone: ['منتهية', 'Finished'],
-    soStage: ['حسب المرحلة', 'By stage'], soNew: ['الأحدث أولًا', 'Newest first'], soOld: ['الأقدم أولًا', 'Oldest first'], hospAll: ['كل المستشفيات', 'All hospitals'],
+    soStage: ['الأحدث أولًا (المغلقة أسفل)', 'Newest first (closed last)'], soNew: ['الأحدث أولًا', 'Newest first'], soOld: ['الأقدم أولًا', 'Oldest first'], hospAll: ['كل المستشفيات', 'All hospitals'],
     cLegend: ['أحمر: بلا إجراء منذ أكثر من 3 أيام · أصفر: لم يرد · النبض يتصاعد كلما اقتربت مهلة الأيام الثلاثة', 'Red: no action for over 3 days · Yellow: no answer · The pulse intensifies as the 3-day deadline nears'],
     cLive: ['آخر تحديث {t}', 'Updated {t}'], cPulled: ['السحب من الملفات {t}', 'Pulled from files {t}'], cEmpty: ['لا توجد حالات.', 'No cases.'], hospDown: ['تعذّر قراءة ملفات: {h}. تظهر الحالات المتاحة فقط.', 'Could not read files: {h}. Showing available cases only.'],
     cTrial: ['تجريبي', 'Trial'], cNewB: ['جديدة', 'New'], cLate: ['متأخر', 'Late'], cWait: ['لم يرد', 'No answer'], cId: ['الهوية', 'ID'], cMobile: ['الجوال', 'Mobile'], cExam: ['تاريخ النتيجة', 'Result date'],
@@ -4585,7 +4585,7 @@ button.locked{opacity:.55;cursor:wait}
   function subOf(x) { var p = [T('cExam') + ' ' + (x.examDate || '–')]; if (x.gender) p.push(/^(f|أنث)/i.test(x.gender) ? T('female') : (/^(m|ذكر)/i.test(x.gender) ? T('male') : x.gender)); if (x.age) p.push(T('ageY', { n: x.age })); return esc(p.join(' · ')); }
 
   /* ═════ النبض والمهل ═════ */
-  var LIM_COORD = 3, LIM_CLINIC = 14;
+  var LIM_COORD = 3, LIM_CLINIC = 28; /* مدة رحلة القولون كاملة 28 يومًا من الإرسال للعيادة */
   function pulseOf(startMs, limit) {
     if (isNaN(startMs)) return null;
     var d = (Date.now() - startMs) / 86400000, r = d / limit, left = Math.ceil(limit - d);
@@ -4593,7 +4593,7 @@ button.locked{opacity:.55;cursor:wait}
   }
   function dlHtml(p) { return p ? '<div class="dl' + (p.over ? ' over' : '') + '">' + esc(p.txt) + '</div>' : ''; }
   function coordPulse(x) { var a = x.act || {}; if (a.sent || a.direct || a.final) return null; return pulseOf(Date.parse((x.examDate || '') + 'T00:00:00'), LIM_COORD); }
-  function clinicPulse(x) { var cl = x.cl || {}; if (cl.stage !== 'new') return null; return pulseOf(Date.parse(String(x.sentAt || '').replace(' ', 'T')), LIM_CLINIC); }
+  function clinicPulse(x) { var cl = x.cl || {}; if (cl.completed) return null; return pulseOf(Date.parse(String(x.sentAt || '').replace(' ', 'T')), LIM_CLINIC); }
   function caseTone(x) {
     var a = x.act || {};
     if (a.sent) return '';
@@ -4702,7 +4702,7 @@ button.locked{opacity:.55;cursor:wait}
       return !q || (x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1;
     });
     rows.sort(function (a, b) {
-      if (so === 'stage') { var d = C_RANK[cStage(a)] - C_RANK[cStage(b)]; if (d) return d; }
+      var da = cStage(a) === 'done' ? 1 : 0, db = cStage(b) === 'done' ? 1 : 0; if (da !== db) return da - db; /* المغلقة فقط تنزل للأسفل */
       var ka = a.examDate || a.at || '', kb = b.examDate || b.at || ''; return so === 'old' ? (ka < kb ? -1 : 1) : (ka < kb ? 1 : -1);
     });
     return rows;
@@ -4829,7 +4829,7 @@ button.locked{opacity:.55;cursor:wait}
     if (!clinicRows) return;
     var q = ($('lq').value || '').trim().toLowerCase(), hs = $('lhosp').value, sg = $('lstage').value, so = $('lsort').value;
     var rows = clinicRows.filter(function (x) { return (hs === 'all' || x.site === hs) && clFilterMatch(x, sg) && (!q || (x.site + ' ' + x.id + ' ' + x.mobile).toLowerCase().indexOf(q) !== -1); });
-    rows.sort(function (a, b) { return so === 'old' ? (String(a.sentAt) < String(b.sentAt) ? -1 : 1) : (String(a.sentAt) < String(b.sentAt) ? 1 : -1); });
+    rows.sort(function (a, b) { var ca = a.cl && a.cl.completed ? 1 : 0, cb = b.cl && b.cl.completed ? 1 : 0; if (ca !== cb) return ca - cb; return so === 'old' ? (String(a.sentAt) < String(b.sentAt) ? -1 : 1) : (String(a.sentAt) < String(b.sentAt) ? 1 : -1); });
     $('lBody').innerHTML = rows.length ? rows.map(function (x) {
       var cl = x.cl, key = clKey(x), open = !!clOpen[key], pu = clinicPulse(x), lbl = (cl.stage === 'new' && x.mode === 'clinic') ? T('awaitBook') : T(STL[cl.stage] || 'sNew');
       var head = '<div class="ccase' + (pu ? ' ' + pu.cls : '') + '"><div class="chead tg" data-a="tog" data-id="' + esc(x.id) + '" data-d="' + esc(x.examDate) + '"><div><b>' + esc(hospName(x.site)) + '</b>' + (x.trial ? ' <span class="badge trial">' + T('cTrial') + '</span>' : '') + '<div class="muted">' + subOf(x) + '</div></div><div style="text-align:end"><span class="pill" style="background:' + (cl.completed ? '#2e7d32' : (cl.stage === 'new' ? 'var(--warn)' : '#5a7bbd')) + '">' + esc(lbl) + '</span><span class="chev">' + (open ? '▲' : '▼') + '</span></div></div>';
@@ -6430,7 +6430,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.92.2</span>
+  <span id="app-version">الإصدار 8.92.4</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
