@@ -2550,6 +2550,21 @@ button.locked{opacity:.55;cursor:wait}
       <div id="supNav" class="tabs hidden"><button id="navApprove" class="on"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="navApprove"></span></button><button id="navPost"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span data-i18n="navPost"></span></button><button id="navDash"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="navDash"></span></button><button id="navExport"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="navExport"></span></button><button id="navCtl"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span data-i18n="navCtl"></span></button><button id="navManage"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="navManage"></span></button></div>
       <div id="pageApprove">
         <div id="aPeriod" class="period card"></div>
+        <div id="staffAddCard" class="card">
+          <h2 style="cursor:pointer" id="staffAddHead"><span data-i18n="staffAddTitle"></span> <span id="staffAddChev" class="muted">▼</span></h2>
+          <div id="staffAddBody" class="hidden">
+            <p class="muted" data-i18n="staffAddInfo"></p>
+            <label class="l" for="s_dept" data-i18n="staffDept"></label><select id="s_dept"><option value="rad" data-i18n="dRad"></option><option value="clinics" data-i18n="dCln"></option><option value="edu" data-i18n="dEdu"></option><option value="other" data-i18n="dOth"></option></select>
+            <label class="l" for="s_id" data-i18n="fId"></label><input id="s_id" inputmode="numeric" maxlength="10" dir="ltr" autocomplete="off">
+            <div id="s_idMsg" class="msg hidden"></div>
+            <div class="row"><div><label class="l" for="s_name" data-i18n="fName"></label><input id="s_name"></div>
+            <div><label class="l" for="s_age" data-i18n="fAge"></label><input id="s_age" inputmode="numeric" maxlength="3" dir="ltr"></div></div>
+            <label class="l" for="s_mobile" data-i18n="fMobile"></label><input id="s_mobile" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx">
+            <label class="l" for="s_notes"><span data-i18n="fNotes"></span> <b id="s_notesReq" class="hidden" style="color:#E4573D" data-i18n="notesRequired"></b></label><input id="s_notes">
+            <div id="s_msg" class="msg hidden"></div>
+            <p><button id="s_btn"><span data-i18n="send"></span></button></p>
+          </div>
+        </div>
       <div id="supCard" class="card hidden"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span data-i18n="supTitle"></span></h2>
         <table><thead><tr><th data-i18n="thCenter"></th><th data-i18n="thSent"></th><th data-i18n="thAtt"></th><th data-i18n="thAbs"></th><th data-i18n="thPend"></th></tr></thead><tbody id="supBody"></tbody></table></div>
             <div class="card"><h2><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="pendTitle"></span> <span id="pendCount" class="muted"></span></h2>
@@ -2667,7 +2682,7 @@ button.locked{opacity:.55;cursor:wait}
       subEmbed:'ربط لوحة المشرف ببوابة المراكز (مرة واحدة على هذا الجهاز)', signingIn:'جارٍ الدخول…', linkExpired:'انتهت صلاحية الربط، أدخل بيانات المشرف',
       changePw:'تغيير الرقم السري', signOut:'خروج', supervisor:'المشرف', tech:'فني الأشعة',
       statRef:'الإحالات المرسلة', statExam:'تم فحصهن', statPend:'لم تحضر بعد',
-      tabNew:'إحالة جديدة', tabCheck:'هل فُحصت سابقًا؟', refTitle:'تحويل مستفيدة', fId:'رقم الهوية (10 أرقام)', fIdShort:'رقم الهوية', fName:'الاسم', fAge:'العمر', fMobile:'رقم الجوال',
+      staffDept:'القسم', dRad:'الأشعة', dCln:'العيادات', dEdu:'التثقيف', dOth:'أخرى', staffAddTitle:'إدخال حالة جديدة', staffAddInfo:'تُسجَّل الحالة باسم «مستشفى عفيف» مع القسم المختار، وتظهر مباشرة في قائمة الاعتماد وفي التقارير كإحالات المراكز.', tabNew:'إحالة جديدة', tabCheck:'هل فُحصت سابقًا؟', refTitle:'تحويل مستفيدة', fId:'رقم الهوية (10 أرقام)', fIdShort:'رقم الهوية', fName:'الاسم', fAge:'العمر', fMobile:'رقم الجوال',
       fType:'نوع الفحص', choose:'اختر…', typeBreastFull:'ثدي (ماموغرام)', typeBreast:'ثدي', typeColon:'قولون', fHosp:'المستشفى الوجهة', hospPh:'اختر أو اكتب', fNotes:'ملاحظات (اختياري)', send:'إرسال الإحالة',
       checkTitle:'فحص الهوية', checkHint:'يُظهر فقط هل فُحصت المستفيدة سابقًا أم لا.', check:'فحص',
       sentOk:'تم إرسال الإحالة ({id}).', dupPending:'هذه المستفيدة محوّلة مسبقًا لنفس الفحص وبانتظار الحضور.', alreadyConfirm:'هذه المستفيدة فُحصت سابقًا بتاريخ {d}.\nهل تريد إرسال الإحالة رغم ذلك؟', notSent:'لم تُرسل الإحالة.',
@@ -2717,7 +2732,7 @@ button.locked{opacity:.55;cursor:wait}
       subEmbed:'Link the supervisor panel to the centers portal (once on this device)', signingIn:'Signing in…', linkExpired:'The link has expired, please enter the supervisor credentials',
       changePw:'Change password', signOut:'Sign out', supervisor:'Supervisor', tech:'Radiology technician',
       statRef:'Referrals sent', statExam:'Examined', statPend:'Not attended yet',
-      tabNew:'New referral', tabCheck:'Screened before?', refTitle:'Refer a beneficiary', fId:'National ID (10 digits)', fIdShort:'National ID', fName:'Name', fAge:'Age', fMobile:'Mobile number',
+      staffDept:'Department', dRad:'Radiology', dCln:'Clinics', dEdu:'Health education', dOth:'Other', staffAddTitle:'Add a case', staffAddInfo:'The case is recorded as “Afif Hospital” with the chosen department and appears in the approval list and reports like center referrals.', tabNew:'New referral', tabCheck:'Screened before?', refTitle:'Refer a beneficiary', fId:'National ID (10 digits)', fIdShort:'National ID', fName:'Name', fAge:'Age', fMobile:'Mobile number',
       fType:'Exam type', choose:'Choose…', typeBreastFull:'Breast (mammography)', typeBreast:'Breast', typeColon:'Colon', fHosp:'Target hospital', hospPh:'Choose or type', fNotes:'Notes (optional)', send:'Send referral',
       checkTitle:'ID check', checkHint:'Only shows whether the beneficiary has been screened before.', check:'Check',
       sentOk:'Referral sent ({id}).', dupPending:'This beneficiary is already referred for the same exam and awaiting attendance.', alreadyConfirm:'This beneficiary was screened before on {d}.\nSend the referral anyway?', notSent:'Referral not sent.',
@@ -3072,6 +3087,42 @@ button.locked{opacity:.55;cursor:wait}
     call('techRecent', t).then(function (rows) { recentRows = rows; renderRecent(); }).catch(function () {});
     if (session && session.role === 'supervisor') call('supervisorSummary', t, pv('aPeriod')[0], pv('aPeriod')[1]).then(function (rows) { supRows = rows; renderSup(); }).catch(function () {});
   }
+  /* إدخال حالة من فني الأشعة / المشرف (تنعكس كإحالات المراكز) */
+  (function () {
+    var idBlk = false, sSeq = 0;
+    function sMsg(el, k, t) { showMsg($(el), k, t); }
+    function ageNote() { var a = Number($('s_age').value); return $('s_age').value !== '' && (a < 40 || a > 69); }
+    function sAge() { $('s_notesReq').classList.toggle('hidden', !ageNote()); }
+    function sClear() { ['s_id', 's_name', 's_age', 's_mobile', 's_notes'].forEach(function (i) { $(i).value = ''; }); idBlk = false; $('s_idMsg').className = 'msg hidden'; $('s_btn').disabled = false; sAge(); }
+    function sShow(r) {
+      idBlk = !!(r.blocked || r.pending);
+      if (r.pending) sMsg('s_idMsg', 'err', T('idPending'));
+      else if (r.inAudit && !r.date) sMsg('s_idMsg', 'err', T('idAuditNoDate'));
+      else if (r.blocked) sMsg('s_idMsg', 'err', T('idBlocked', { d: r.date }));
+      else if (r.screened) sMsg('s_idMsg', 'info', T('idOkOld', { d: r.date }));
+      else sMsg('s_idMsg', 'ok', T('idOk'));
+      $('s_btn').disabled = idBlk;
+    }
+    $('staffAddHead').onclick = function () { var b = $('staffAddBody'); b.classList.toggle('hidden'); $('staffAddChev').textContent = b.classList.contains('hidden') ? '▼' : '▲'; };
+    $('s_id').oninput = function () {
+      var v = this.value.replace(/\D/g, ''); if (v !== this.value) this.value = v;
+      if (v.length !== 10) { idBlk = false; $('s_idMsg').className = 'msg hidden'; $('s_btn').disabled = false; return; }
+      var n = ++sSeq;
+      call('staffCheckId', TOKEN(), v).then(function (r) { if (n === sSeq) sShow(r); }).catch(function (e) { if (isAuthErr(e)) return logout(); sMsg('s_idMsg', 'err', errText(e)); });
+    };
+    $('s_age').oninput = function () { var v = this.value.replace(/\D/g, ''); if (v !== this.value) this.value = v; sAge(); };
+    $('s_btn').onclick = function () {
+      if (idBlk) return;
+      if (ageNote() && !$('s_notes').value.trim()) { sMsg('s_msg', 'err', T('ageOut')); $('s_notes').focus(); return; }
+      $('s_btn').disabled = true;
+      call('staffSubmit', TOKEN(), { id: $('s_id').value, name: $('s_name').value, age: $('s_age').value, mobile: $('s_mobile').value, notes: $('s_notes').value, dept: $('s_dept').value }).then(function (r) {
+        if (r.ok) { sMsg('s_msg', 'ok', T('sentOk', { id: r.referralId })); sClear(); refresh(true); return; }
+        $('s_btn').disabled = false;
+        if (r.reason === 'PENDING') { sShow({ pending: true }); return sMsg('s_msg', 'err', T('dupPending')); }
+        if (r.reason === 'SCREENED_YEAR') { sShow({ blocked: true, date: r.date }); return sMsg('s_msg', 'err', T('eSCREENED_YEAR')); }
+      }).catch(function (e) { $('s_btn').disabled = idBlk; if (isAuthErr(e)) return logout(); sMsg('s_msg', 'err', errText(e)); });
+    };
+  })();
   function renderRecent() {
     if (!recentRows) return;
     $('recent').innerHTML = recentRows.length ? recentRows.map(function (r) {
@@ -6432,7 +6483,7 @@ button.locked{opacity:.55;cursor:wait}
 
 <!-- ═══ FOOTER ═══ -->
 <footer id="app-footer">
-  <span id="app-version">الإصدار 8.92.9</span>
+  <span id="app-version">الإصدار 8.93.0</span>
   <button type="button" id="datefix-btn" onclick="showDateFixLog()" style="display:none"></button>
   <button type="button" id="help-btn" onclick="showHelpModal()" data-i18n="helpBtnFull">❓ المساعدة</button>
 </footer>
